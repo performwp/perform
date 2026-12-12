@@ -9,8 +9,7 @@
 
 namespace Perform\Modules\Basic;
 
-use Perform\Includes\Helpers;
-use Perform\Modules\ModuleInterface;
+use Perform\Modules\AbstractModule;
 
 // Bailout, if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 2.0.0
  */
-class Heartbeat implements ModuleInterface {
+class Heartbeat extends AbstractModule {
 
 	/**
 	 * Determine whether this module should be loaded.
@@ -30,7 +29,7 @@ class Heartbeat implements ModuleInterface {
 	 * @return bool
 	 */
 	public function should_load(): bool {
-		return ! empty( Helpers::get_option( 'disable_heartbeat', 'perform_settings' ) ) || ! empty( Helpers::get_option( 'heartbeat_frequency', 'perform_settings' ) );
+		return ! empty( $this->settings['disable_heartbeat'] ) || ! empty( $this->settings['heartbeat_frequency'] );
 	}
 
 	/**
@@ -39,10 +38,16 @@ class Heartbeat implements ModuleInterface {
 	 * @return void
 	 */
 	public function register(): void {
-		$this->disable_heartbeat();
+		$mode = $this->settings['disable_heartbeat'] ?? '';
+		if ( '' !== $mode ) {
+			// Deregister only when scripts are available, never during plugins_loaded.
+			foreach ( [ 'admin_enqueue_scripts', 'wp_enqueue_scripts', 'login_enqueue_scripts' ] as $hook ) {
+				add_action( $hook, [ $this, 'disable_heartbeat' ], 100 );
+			}
+		}
 
 		// Limit Heartbeat frequency when appropriate.
-		if ( 'disable_everywhere' !== Helpers::get_option( 'disable_heartbeat', 'perform_settings' ) ) {
+		if ( 'disable_everywhere' !== $mode && ! empty( $this->settings['heartbeat_frequency'] ) ) {
 			add_filter( 'heartbeat_settings', [ $this, 'heartbeat_frequency' ] );
 		}
 	}
@@ -56,14 +61,14 @@ class Heartbeat implements ModuleInterface {
 	 * @return void
 	 */
 	public function disable_heartbeat() {
-		$disable_heartbeat = Helpers::get_option( 'disable_heartbeat', 'perform_settings' );
+		$disable_heartbeat = $this->settings['disable_heartbeat'] ?? '';
 
 		if ( 'disable_everywhere' === $disable_heartbeat ) {
 			wp_deregister_script( 'heartbeat' );
 		} elseif ( 'disable_on_dashboard_page' === $disable_heartbeat ) {
 			global $pagenow;
 
-			if ( 'index.php' === $pagenow ) {
+			if ( is_admin() && 'index.php' === $pagenow ) {
 				wp_deregister_script( 'heartbeat' );
 			}
 		} elseif ( 'allow_only_on_post_edit_pages' === $disable_heartbeat || 'allow_posts' === $disable_heartbeat ) {
@@ -86,7 +91,7 @@ class Heartbeat implements ModuleInterface {
 	 * @return array
 	 */
 	public function heartbeat_frequency( $settings ) {
-		$heartbeat_frequency = Helpers::get_option( 'heartbeat_frequency', 'perform_settings' );
+		$heartbeat_frequency = $this->settings['heartbeat_frequency'] ?? '';
 
 		if ( ! empty( $heartbeat_frequency ) ) {
 			$settings['interval'] = intval( $heartbeat_frequency );

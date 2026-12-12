@@ -50,33 +50,49 @@ final class Plugin {
 		// Ensure legacy settings are migrated to perform_settings.
 		Settings\Migrator::maybe_migrate_legacy_settings();
 
-		// Load Admin Files.
-		new Settings\Menu();
-		new Settings\AutoloadOptionsAuditController();
-		new Settings\AutoloadOptionsManagerController();
+		// REST routes and the frontend toolbar are also needed outside wp-admin.
 		new Settings\SiteInventoryController();
-		new Settings\AdminPerformanceMonitorController();
-		new Settings\AdminAssetAuditController();
-		new Settings\CronPressureAuditController();
-		new Settings\ActionSchedulerAuditController();
 		new Admin\Actions();
-		new Admin\Filters();
 
 		// Load Frontend Files.
 		new Includes\Actions();
 		new Includes\Filters();
 
-		// Centralized module loader - preserves backward compatibility with
-		// modules that still register hooks in their constructors while
-		// supporting new modules implementing ModuleInterface.
 		$settings = Helpers::get_settings();
 		$settings = is_array( $settings ) ? $settings : [];
-		new Settings\AdminPerformanceMonitor( $settings );
-		new Settings\AdminAssetAudit( $settings );
+		if ( is_admin() ) {
+			$this->register_admin_services( $settings );
+		}
+		// The opt-in monitor also captures REST and cron requests.
+		if ( ! empty( $settings['enable_admin_performance_monitor'] ) ) {
+			new Settings\AdminPerformanceMonitor( $settings );
+		}
 
 		$loader = new Modules\Loader( $settings );
 
 		$loader->register_modules( Modules\Registry::all() );
+	}
+
+	/**
+	 * Register admin screens and their authenticated AJAX handlers.
+	 *
+	 * @param array<string, mixed> $settings Current site settings.
+	 */
+	private function register_admin_services( array $settings ): void {
+		new Settings\Menu();
+		new Admin\Filters();
+		if ( ! empty( $settings['enable_admin_asset_audit'] ) ) {
+			new Settings\AdminAssetAudit( $settings );
+		}
+
+		if ( wp_doing_ajax() ) {
+			new Settings\AutoloadOptionsAuditController();
+			new Settings\AutoloadOptionsManagerController();
+			new Settings\AdminPerformanceMonitorController();
+			new Settings\AdminAssetAuditController();
+			new Settings\CronPressureAuditController();
+			new Settings\ActionSchedulerAuditController();
+		}
 	}
 
 	/**
@@ -129,5 +145,7 @@ final class Plugin {
 	 *
 	 * @return void
 	 */
-	public function deactivate() {}
+	public function deactivate() {
+		Modules\Cache\PreloadScheduler::clear();
+	}
 }

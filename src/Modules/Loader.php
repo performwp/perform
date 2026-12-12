@@ -35,8 +35,8 @@ class Loader {
 	private $registered_modules = [];
 
 	public function __construct( array $settings = [] ) {
-		$stored_settings = Helpers::get_settings();
-		$this->settings  = ! empty( $settings ) ? $settings : ( is_array( $stored_settings ) ? $stored_settings : [] );
+		$settings       = ! empty( $settings ) ? $settings : Helpers::get_settings();
+		$this->settings = is_array( $settings ) ? $settings : [];
 	}
 
 	/**
@@ -60,7 +60,7 @@ class Loader {
 			try {
 				// Modules extending AbstractModule support settings injection.
 				if ( is_subclass_of( $module_class, AbstractModule::class ) ) {
-					$module = new $module_class( $this->settings );
+					$module = new $module_class( $this->settings, true );
 				} else {
 					$module = new $module_class();
 				}

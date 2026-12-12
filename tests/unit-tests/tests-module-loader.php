@@ -71,6 +71,29 @@ final class Tests_Module_Loader extends TestCase {
 		$this->assertSame( 1, Perform_Test_Enabled_Module::$registrations );
 	}
 
+	public function test_legacy_empty_constructor_arguments_still_read_saved_settings(): void {
+		$GLOBALS['perform_test_options']['perform_settings'] = [ 'enabled_module' => 1 ];
+		( new Loader( [] ) )->register_modules( [ Perform_Test_Enabled_Module::class ] );
+		$this->assertSame( 1, Perform_Test_Enabled_Module::$registrations );
+		$this->assertTrue( ( new Perform_Test_Enabled_Module( [] ) )->should_load() );
+	}
+
+	public function test_empty_snapshot_does_not_reread_storage_for_each_module(): void {
+		$GLOBALS['perform_test_get_option_counts'] = [];
+		$loader                                    = new Loader();
+		$loader->register_modules( [ Perform_Test_Enabled_Module::class, Perform_Test_Disabled_Module::class ] );
+		$this->assertSame( 1, $GLOBALS['perform_test_get_option_counts']['perform_settings'] );
+	}
+
+	public function test_explicit_snapshot_skips_storage_while_default_constructor_reads_it(): void {
+		$GLOBALS['perform_test_get_option_counts']           = [];
+		$GLOBALS['perform_test_options']['perform_settings'] = [ 'enabled_module' => 1 ];
+		( new Loader( [ 'disabled_module' => 1 ] ) )->register_modules( [ Perform_Test_Enabled_Module::class ] );
+		$this->assertArrayNotHasKey( 'perform_settings', $GLOBALS['perform_test_get_option_counts'] );
+		$this->assertSame( 0, Perform_Test_Enabled_Module::$registrations );
+		$this->assertTrue( ( new Perform_Test_Enabled_Module() )->should_load() );
+	}
+
 	public function test_does_not_register_disabled_module(): void {
 		$loader = new Loader( [ 'disabled_module' => 0 ] );
 

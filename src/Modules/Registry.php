@@ -38,6 +38,7 @@ final class Registry {
 			Basic\DisableDashicons::class,
 			Basic\DisablePasswordStrengthMeter::class,
 			Basic\LimitPostRevisions::class,
+			Basic\AutosaveInterval::class,
 			Basic\DnsPrefetch::class,
 			Basic\Preconnect::class,
 			Basic\Heartbeat::class,

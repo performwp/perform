@@ -35,10 +35,14 @@ abstract class AbstractModule implements ModuleInterface {
 	/**
 	 * Constructor.
 	 *
-	 * @param array $settings Optional settings to use (injected by loader).
+	 * @param array $settings    Optional settings. Direct callers passing [] still load saved settings.
+	 * @param bool  $is_snapshot Whether the loader has already read settings, even when empty.
 	 */
-	public function __construct( array $settings = [] ) {
-		$this->settings = ! empty( $settings ) ? $settings : Helpers::get_settings();
+	public function __construct( array $settings = [], bool $is_snapshot = false ) {
+		if ( ! $is_snapshot && empty( $settings ) ) {
+			$settings = Helpers::get_settings();
+		}
+		$this->settings = is_array( $settings ) ? $settings : [];
 	}
 
 	/**
