@@ -5,6 +5,15 @@ import CacheWorkspace from './CacheWorkspace';
 import CleanupWorkspace from './CleanupWorkspace';
 
 describe( 'workspace copy', () => {
+	it( 'shows cache metrics only after activity is recorded, including a real zero hit rate', () => {
+		const { rerender } = render(
+			<CacheWorkspace fieldValues={ {} } dashboard={ { cache: { hasStats: false } } } />
+		);
+		expect( screen.queryByText( 'Hit rate' ) ).not.toBeInTheDocument();
+		rerender( <CacheWorkspace fieldValues={ {} } dashboard={ { cache: { hasStats: true, hitRatio: 0 } } } /> );
+		expect( screen.getByText( '0%' ) ).toBeVisible();
+	} );
+
 	it( 'describes the database button as navigation, not an audit that has already run', () => {
 		const onNavigate = jest.fn();
 		render( <CleanupWorkspace fieldValues={ {} } onNavigate={ onNavigate } /> );

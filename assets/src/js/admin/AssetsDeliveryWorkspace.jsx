@@ -66,16 +66,20 @@ const AssetsDeliveryWorkspace = ( {
 					icon={ BoltIcon }
 				/>
 			</div>
-			<MetricStrip
-				label={ __( 'Configured coverage', 'perform' ) }
-				metrics={ [
-					{ label: __( 'JavaScript rules', 'perform' ), value: assets.disabledJsHandles || 0 },
-					{ label: __( 'CSS rules', 'perform' ), value: assets.disabledCssHandles || 0 },
-					{ label: __( 'Group rules', 'perform' ), value: assets.groupDisabledRules || 0 },
-					{ label: __( 'Page-specific exceptions', 'perform' ), value: assets.currentPageExceptions || 0 },
-				] }
-				note={ __( 'Configured rules only; Perform does not claim unmeasured byte savings.', 'perform' ) }
-			/>
+			{ ( configuredRules > 0 || assets.currentPageExceptions > 0 ) && (
+				<MetricStrip
+					label={ __( 'Configured coverage', 'perform' ) }
+					metrics={ [
+						{ label: __( 'JavaScript rules', 'perform' ), value: assets.disabledJsHandles || 0 },
+						{ label: __( 'CSS rules', 'perform' ), value: assets.disabledCssHandles || 0 },
+						{ label: __( 'Group rules', 'perform' ), value: assets.groupDisabledRules || 0 },
+						{
+							label: __( 'Page-specific exceptions', 'perform' ),
+							value: assets.currentPageExceptions || 0,
+						},
+					] }
+				/>
+			) }
 		</div>
 	);
 };

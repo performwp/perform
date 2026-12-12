@@ -16,17 +16,16 @@ const GROUP_ICONS = [ GlobeAltIcon, CloudIcon, ShieldCheckIcon, ComputerDesktopI
 
 const CleanupWorkspace = ( { sections = [], databaseAudit = {}, fieldValues, onFieldChange, onNavigate } ) => {
 	const auditReady = 'ready' === databaseAudit.status;
-	const totalSize = auditReady ? formatBytes( databaseAudit.totals?.sizeBytes || 0 ) : '—';
-	const optionCount = auditReady ? databaseAudit.totals?.count || 0 : '—';
-	let objectCache = '—';
+	const totalSize = formatBytes( databaseAudit.totals?.sizeBytes || 0 );
+	const optionCount = databaseAudit.totals?.count || 0;
+	const objectCache = databaseAudit.objectCache?.persistent
+		? __( 'Detected', 'perform' )
+		: __( 'Not detected', 'perform' );
 	let auditStatus = __( 'Database not checked', 'perform' );
 	if ( auditReady ) {
 		auditStatus = databaseAudit.isStale
 			? __( 'Refresh recommended', 'perform' )
 			: __( 'Database checked', 'perform' );
-		objectCache = databaseAudit.objectCache?.persistent
-			? __( 'Detected', 'perform' )
-			: __( 'Not detected', 'perform' );
 	}
 
 	return (
@@ -45,22 +44,24 @@ const CleanupWorkspace = ( { sections = [], databaseAudit = {}, fieldValues, onF
 					</Button>
 				}
 			/>
-			<MetricStrip
-				label={ __( 'Database health', 'perform' ) }
-				metrics={ [
-					{ icon: CircleStackIcon, label: __( 'Autoloaded size', 'perform' ), value: totalSize },
-					{ icon: ListBulletIcon, label: __( 'Autoloaded options', 'perform' ), value: optionCount },
-					{ icon: ServerStackIcon, label: __( 'Persistent object cache', 'perform' ), value: objectCache },
-				] }
-				note={ __(
-					'The audit shows which options WordPress loads on each request. Running it does not change or delete them.',
-					'perform'
-				) }
-			/>
-			<section className="perform-section-heading">
-				<h2>{ __( 'Reduce WordPress extras', 'perform' ) }</h2>
-				<p>{ __( 'Open a category to review its settings before changing them.', 'perform' ) }</p>
-			</section>
+			{ auditReady && (
+				<MetricStrip
+					label={ __( 'Database health', 'perform' ) }
+					metrics={ [
+						{ icon: CircleStackIcon, label: __( 'Autoloaded size', 'perform' ), value: totalSize },
+						{ icon: ListBulletIcon, label: __( 'Autoloaded options', 'perform' ), value: optionCount },
+						{
+							icon: ServerStackIcon,
+							label: __( 'Persistent object cache', 'perform' ),
+							value: objectCache,
+						},
+					] }
+					note={ __(
+						'The audit shows which options WordPress loads on each request. Running it does not change or delete them.',
+						'perform'
+					) }
+				/>
+			) }
 			<div className="perform-workspace-groups">
 				{ sections.map( ( section, index ) => (
 					<SettingsGroup

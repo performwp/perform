@@ -1,6 +1,28 @@
 import { buildInitialFieldValues, normalizeFieldValue } from './fieldValues';
 
 describe( 'settings field values', () => {
+	it( 'preserves explicit WordPress defaults even when numeric option keys sort first', () => {
+		const fields = {
+			cleanup: [
+				{
+					fields: [
+						{ id: 'heartbeat_frequency', type: 'select', options: { '': 'Default', 30: '30 seconds' } },
+						{ id: 'limit_post_revisions', type: 'select', options: { '': 'Default', 1: '1' } },
+						{ id: 'autosave_interval', type: 'select', options: { '': 'Default', 120: '2 minutes' } },
+						{ id: 'page_cache_ttl', type: 'select', default: 3600, options: { 300: '5 min', 3600: '1 h' } },
+					],
+				},
+			],
+		};
+		expect( buildInitialFieldValues( fields, { limit_post_revisions: '', page_cache_ttl: '' } ) ).toEqual( {
+			heartbeat_frequency: '',
+			limit_post_revisions: '',
+			autosave_interval: '',
+			page_cache_ttl: '3600',
+		} );
+		expect( buildInitialFieldValues( fields, { autosave_interval: 120 } ).autosave_interval ).toBe( '120' );
+	} );
+
 	it.each( [ true, 1, '1', 'true' ] )( 'normalizes truthy toggle value %p to true', ( value ) => {
 		expect( normalizeFieldValue( { type: 'toggle' }, value ) ).toBe( true );
 	} );

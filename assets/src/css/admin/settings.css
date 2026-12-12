@@ -312,7 +312,7 @@
 	gap: 8px;
 }
 
-.perform-settings-field__title-row h4 {
+.perform-settings-field__title-row h3 {
 	margin: 0;
 	font-size: 14px;
 	font-weight: 600;
@@ -2938,7 +2938,7 @@
 	border-bottom: 0;
 }
 
-.perform-settings-group .perform-settings-field__title-row h4 {
+.perform-settings-group .perform-settings-field__title-row h3 {
 	color: var(--perform-color-text);
 	font-size: 14px;
 	font-weight: 600;
@@ -3365,6 +3365,33 @@
 		column-gap: 8px;
 	}
 
+	.perform-settings-content {
+		padding-top: 18px;
+	}
+
+	.perform-workspace,
+	.perform-workspace-header {
+		gap: 14px;
+	}
+
+	.perform-settings-group > summary {
+		gap: 10px;
+		min-height: 64px;
+		padding: 14px;
+	}
+
+	.perform-settings-group__summary-copy {
+		gap: 10px;
+	}
+
+	.perform-settings-group__fields {
+		padding-inline: 14px;
+	}
+
+	.perform-settings-group .perform-settings-field {
+		padding-block: 16px;
+	}
+
 	.perform-settings-header__logo {
 		width: clamp(80px, 24vw, 108px);
 		object-fit: contain;
@@ -3391,5 +3418,12 @@
 
 	.perform-docs-label-short {
 		display: inline;
+	}
+}
+
+@media (max-width: 360px) {
+
+	.perform-plugin-version {
+		display: none;
 	}
 }

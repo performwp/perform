@@ -47,7 +47,9 @@ const buildHealthCards = ( { dashboard, diagnostics, databaseAudit, siteInventor
 	const inventoryReady = 'ready' === inventory.status;
 	const auditReady = 'ready' === audit.status;
 	const enabledModules = inventory.perform?.items || [];
-	const pageCacheEnabled = enabledModules.some( ( module ) => 'enable_page_cache' === module.id );
+	// A saved setting is current; a site inventory is only a point-in-time snapshot.
+	const pageCacheEnabled =
+		data.pageCacheEnabled ?? enabledModules.some( ( module ) => 'enable_page_cache' === module.id );
 	const diagnosticSummary = diagnostics?.summary || {};
 	const hasDiagnostics =
 		Array.isArray( diagnostics?.items ) &&
@@ -83,7 +85,7 @@ const buildHealthCards = ( { dashboard, diagnostics, databaseAudit, siteInventor
 
 	let cacheStatus = 'not-measured';
 	let cacheDescription = __( 'Generate a site profile to check whether page caching is enabled.', 'perform' );
-	if ( inventoryReady && ! pageCacheEnabled ) {
+	if ( ( inventoryReady || false === data.pageCacheEnabled ) && ! pageCacheEnabled ) {
 		cacheDescription = __(
 			'Page cache is disabled. Review dynamic-site exclusions before enabling it.',
 			'perform'
@@ -303,7 +305,6 @@ const DashboardPanel = ( { dashboard, diagnostics, databaseAudit, siteInventory,
 	return (
 		<div className="perform-workspace perform-dashboard">
 			<WorkspaceHeader
-				eyebrow={ __( 'Performance overview', 'perform' ) }
 				title={ summary }
 				description={ __(
 					'Review cache activity and site checks below. These checks do not measure the speed visitors experience.',
@@ -352,10 +353,6 @@ const DashboardPanel = ( { dashboard, diagnostics, databaseAudit, siteInventory,
 						description: sprintf( __( '%d not measured', 'perform' ), notMeasuredCount ),
 					},
 				] }
-				note={ __(
-					'All values are measured or configured on this WordPress site. No estimated time or traffic savings are shown.',
-					'perform'
-				) }
 			/>
 
 			<section className="perform-panel perform-health-panel" aria-labelledby="perform-health-title">

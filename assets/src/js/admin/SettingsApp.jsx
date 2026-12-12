@@ -30,23 +30,7 @@ const getTabFromUrl = () => normalizeTab( new URL( window.location.href ).search
 const SettingsApp = () => {
 	const tabs = SETTINGS_TABS;
 	const fields = SETTINGS_FIELDS;
-	const initialValues = useMemo( () => {
-		const values = buildInitialFieldValues( fields, SAVED_SETTINGS );
-		Object.values( fields ).forEach( ( cards ) => {
-			cards.forEach( ( card ) => {
-				( card.fields || [] ).forEach( ( field ) => {
-					if ( 'select' !== field.type ) {
-						return;
-					}
-					const saved = SAVED_SETTINGS[ field.id ];
-					if ( '' === saved || ( typeof saved === 'undefined' && typeof field.default === 'undefined' ) ) {
-						values[ field.id ] = String( field.default ?? Object.keys( field.options || {} )[ 0 ] ?? '' );
-					}
-				} );
-			} );
-		} );
-		return values;
-	}, [ fields ] );
+	const initialValues = useMemo( () => buildInitialFieldValues( fields, SAVED_SETTINGS ), [ fields ] );
 
 	const [ fieldValues, setFieldValues ] = useState( initialValues );
 	const [ savedSnapshot, setSavedSnapshot ] = useState( initialValues );
@@ -234,7 +218,7 @@ const SettingsApp = () => {
 			<SettingsNav
 				fields={ fields }
 				tabs={ tabs }
-				dashboard={ DASHBOARD }
+				dashboard={ { ...DASHBOARD, pageCacheEnabled: savedSnapshot.enable_page_cache } }
 				diagnostics={ diagnostics }
 				databaseAudit={ DATABASE_AUDIT }
 				siteInventory={ SITE_INVENTORY }

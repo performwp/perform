@@ -24,7 +24,12 @@ export const normalizeOptions = ( options ) => {
 	}
 
 	if ( 'object' === typeof options ) {
-		return Object.keys( options ).map( ( key ) => ( {
+		const keys = Object.keys( options );
+		if ( keys.includes( '' ) ) {
+			keys.splice( keys.indexOf( '' ), 1 );
+			keys.unshift( '' );
+		}
+		return keys.map( ( key ) => ( {
 			label: options[ key ],
 			value: key,
 		} ) );
@@ -124,7 +129,7 @@ const SettingsFieldRow = ( { field, value, onChange } ) => {
 		<div className="perform-settings-field" data-control={ type }>
 			<div className="perform-settings-field__copy">
 				<div className="perform-settings-field__title-row">
-					<h4 id={ labelId }>{ name }</h4>
+					<h3 id={ labelId }>{ name }</h3>
 					{ helpLink && (
 						<a
 							href={ helpLink }

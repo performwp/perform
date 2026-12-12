@@ -58,6 +58,10 @@ describe( 'SettingsFieldRow', () => {
 	} );
 
 	it( 'normalizes associative select options', () => {
+		expect( normalizeOptions( { '': 'Default', 120: '2 minutes' } )[ 0 ] ).toEqual( {
+			label: 'Default',
+			value: '',
+		} );
 		expect( normalizeOptions( { fast: 'Fast', balanced: 'Balanced' } ) ).toEqual( [
 			{ label: 'Fast', value: 'fast' },
 			{ label: 'Balanced', value: 'balanced' },

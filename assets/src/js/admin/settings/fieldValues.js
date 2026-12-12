@@ -10,18 +10,26 @@ export const normalizeFieldValue = ( field, value ) => {
 	return null === value || typeof value === 'undefined' ? '' : String( value );
 };
 
+const initialFieldValue = ( field, saved ) => {
+	if ( 'select' === field.type && ( null === saved || undefined === saved || '' === saved ) ) {
+		// Numeric object keys sort before the empty WordPress default, regardless of PHP order.
+		const options = field.options || {};
+		if ( Object.prototype.hasOwnProperty.call( options, '' ) ) {
+			return '';
+		}
+		const first = Array.isArray( options ) ? ( options[ 0 ]?.value ?? options[ 0 ] ) : Object.keys( options )[ 0 ];
+		return String( field.default ?? first ?? '' );
+	}
+	return normalizeFieldValue( field, saved ?? field.default );
+};
+
 export const buildInitialFieldValues = ( fields = {}, savedSettings = {} ) => {
 	const values = {};
 
 	Object.keys( fields ).forEach( ( tab ) => {
 		fields[ tab ].forEach( ( card ) => {
 			( card.fields || [] ).forEach( ( field ) => {
-				const hasSavedValue = Object.prototype.hasOwnProperty.call( savedSettings, field.id );
-				const value = hasSavedValue
-					? savedSettings[ field.id ]
-					: ( field.default ?? ( 'toggle' === field.type ? false : '' ) );
-
-				values[ field.id ] = normalizeFieldValue( field, value );
+				values[ field.id ] = initialFieldValue( field, savedSettings[ field.id ] );
 			} );
 		} );
 	} );

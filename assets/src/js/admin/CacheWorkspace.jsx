@@ -37,7 +37,7 @@ const CacheWorkspace = ( {
 	}
 
 	const cache = dashboard.cache || {};
-	const isEnabled = Boolean( fieldValues.enable_page_cache );
+	const isEnabled = dashboard.pageCacheEnabled ?? Boolean( fieldValues.enable_page_cache );
 	const cachedVisits = ( cache.hits || 0 ) + ( cache.staleHits || 0 );
 	const recommended = findFields( sections, [
 		'enable_page_cache',
@@ -59,10 +59,7 @@ const CacheWorkspace = ( {
 		<div className="perform-workspace">
 			<WorkspaceHeader
 				title={ __( 'Page cache', 'perform' ) }
-				description={ __(
-					'Serve cached pages to eligible visitors and configure when cached content is refreshed.',
-					'perform'
-				) }
+				description={ __( 'Choose which pages to cache and when to refresh them.', 'perform' ) }
 				status={ isEnabled ? __( 'Active', 'perform' ) : __( 'Not active', 'perform' ) }
 				statusType={ isEnabled ? 'success' : 'neutral' }
 				actions={
@@ -71,35 +68,32 @@ const CacheWorkspace = ( {
 					</Button>
 				}
 			/>
-			<MetricStrip
-				label={ __( 'Cache performance', 'perform' ) }
-				metrics={ [
-					{
-						icon: ChartBarIcon,
-						label: __( 'Hit rate', 'perform' ),
-						value: cache.hasStats ? `${ cache.hitRatio || 0 }%` : '—',
-					},
-					{
-						icon: BoltIcon,
-						label: __( 'Cached visits', 'perform' ),
-						value: cache.hasStats ? cachedVisits : '—',
-					},
-					{
-						icon: ClockIcon,
-						label: __( 'Slow uncached pages', 'perform' ),
-						value: cache.hasStats ? cache.slowUncachedCount || 0 : '—',
-					},
-				] }
-				note={
-					cache.hasStats
-						? __( 'Based on activity observed on this WordPress site.', 'perform' )
-						: __( 'Metrics will appear after page caching records local activity.', 'perform' )
-				}
-			/>
+			{ cache.hasStats && (
+				<MetricStrip
+					label={ __( 'Cache performance', 'perform' ) }
+					metrics={ [
+						{
+							icon: ChartBarIcon,
+							label: __( 'Hit rate', 'perform' ),
+							value: `${ cache.hitRatio || 0 }%`,
+						},
+						{
+							icon: BoltIcon,
+							label: __( 'Cached visits', 'perform' ),
+							value: cachedVisits,
+						},
+						{
+							icon: ClockIcon,
+							label: __( 'Slow uncached pages', 'perform' ),
+							value: cache.slowUncachedCount || 0,
+						},
+					] }
+					note={ __( 'Based on activity observed on this WordPress site.', 'perform' ) }
+				/>
+			) }
 			<div className="perform-workspace-groups">
 				<SettingsGroup
-					title={ __( 'Recommended setup', 'perform' ) }
-					description={ __( 'The core controls most sites need for safe page caching.', 'perform' ) }
+					title={ __( 'Cache settings', 'perform' ) }
 					fields={ recommended }
 					fieldValues={ fieldValues }
 					onFieldChange={ onFieldChange }

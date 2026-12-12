@@ -35,6 +35,15 @@ const readyInventory = {
 };
 
 describe( 'DashboardPanel', () => {
+	it( 'uses confirmed cache settings ahead of stale or missing inventory', () => {
+		const current = ( pageCacheEnabled, siteInventory ) =>
+			buildHealthCards( { dashboard: { ...dashboard, pageCacheEnabled }, siteInventory } ).find(
+				( card ) => card.id === 'cache'
+			);
+		expect( current( false, readyInventory ).description ).toMatch( /Page cache is disabled/ );
+		expect( current( true, {} ).description ).toMatch( /Page cache is enabled/ );
+	} );
+
 	it( 'fails closed when local evidence is unavailable', () => {
 		const cards = buildHealthCards( {
 			dashboard,
