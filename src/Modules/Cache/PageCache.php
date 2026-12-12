@@ -208,8 +208,9 @@ class PageCache implements ModuleInterface {
 		add_action( 'updated_option', [ $this, 'purge_related_urls_for_option' ], 10, 3 );
 		add_filter( 'pre_update_option_perform_settings', [ $this, 'capture_cloudflare_settings_before_update' ], 10, 3 );
 
-		add_action( 'perform_cache_preload_event', [ $this, 'run_preload_batch' ] );
-		add_action( 'perform_cache_sitemap_seed_event', [ $this, 'seed_preload_queue_from_sitemap_and_logs' ] );
+		add_action( PreloadScheduler::BATCH, [ $this, 'run_preload_batch' ] );
+		add_action( PreloadScheduler::CONTINUE_BATCH, [ $this, 'run_preload_batch' ] );
+		add_action( PreloadScheduler::SEED, [ $this, 'seed_preload_queue_from_sitemap_and_logs' ] );
 		add_action( 'perform_cache_cleanup_event', [ $this, 'cleanup_obsolete_generations' ] );
 		add_action( 'perform_cache_cloudflare_purge_event', [ $this, 'run_cloudflare_purge_batch' ] );
 
@@ -246,23 +247,11 @@ class PageCache implements ModuleInterface {
 	 * @return void
 	 */
 	public function maybe_schedule_events() {
-		$preload_enabled = $this->page_cache_enabled() && ! empty( Helpers::get_option( 'enable_cache_preload', 'perform_settings', false ) );
+		PreloadScheduler::sync( $this->preload_enabled() );
+	}
 
-		if ( $preload_enabled && ! wp_next_scheduled( 'perform_cache_preload_event' ) ) {
-			wp_schedule_event( time() + 60, 'perform_cache_every_5_minutes', 'perform_cache_preload_event' );
-		}
-
-		if ( ! $preload_enabled && wp_next_scheduled( 'perform_cache_preload_event' ) ) {
-			wp_clear_scheduled_hook( 'perform_cache_preload_event' );
-		}
-
-		if ( $preload_enabled && ! wp_next_scheduled( 'perform_cache_sitemap_seed_event' ) ) {
-			wp_schedule_event( time() + 180, 'daily', 'perform_cache_sitemap_seed_event' );
-		}
-
-		if ( ! $preload_enabled && wp_next_scheduled( 'perform_cache_sitemap_seed_event' ) ) {
-			wp_clear_scheduled_hook( 'perform_cache_sitemap_seed_event' );
-		}
+	private function preload_enabled(): bool {
+		return $this->page_cache_enabled() && ! empty( Helpers::get_option( 'enable_cache_preload', 'perform_settings', false ) );
 	}
 
 	/**
@@ -690,7 +679,7 @@ class PageCache implements ModuleInterface {
 	 * @return void
 	 */
 	public function seed_preload_queue_from_sitemap_and_logs() {
-		if ( ! $this->page_cache_enabled() || empty( Helpers::get_option( 'enable_cache_preload', 'perform_settings', false ) ) ) {
+		if ( ! $this->preload_enabled() ) {
 			return;
 		}
 
@@ -715,20 +704,18 @@ class PageCache implements ModuleInterface {
 	 * @return void
 	 */
 	public function run_preload_batch() {
-		if ( ! $this->page_cache_enabled() || empty( Helpers::get_option( 'enable_cache_preload', 'perform_settings', false ) ) ) {
+		if ( ! $this->preload_enabled() ) {
 			return;
 		}
 
 		$batch_size = $this->get_adaptive_preload_batch_size();
 		$claimed    = [];
-		$retry_at   = 0;
 		$mutation   = $this->mutate_preload_queue(
-			function ( array $current ) use ( $batch_size, &$claimed, &$retry_at ): array {
-				$claimed  = [];
-				$retry_at = 0;
-				$now      = time();
-				$lease    = max( $this->preload_claim_lease, 20 + ( $batch_size * 10 ) );
-				$queued   = [];
+			function ( array $current ) use ( $batch_size, &$claimed ): array {
+				$claimed = [];
+				$now     = time();
+				$lease   = max( $this->preload_claim_lease, 20 + ( $batch_size * 10 ) );
+				$queued  = [];
 				foreach ( $current as $entry ) {
 					$url = is_string( $entry ) ? $entry : ( is_array( $entry ) ? ( $entry['url'] ?? '' ) : '' );
 					if ( ! is_string( $url ) || '' === $url || ! $this->is_site_url( $url ) ) {
@@ -737,7 +724,6 @@ class PageCache implements ModuleInterface {
 					$entry = is_array( $entry ) ? $entry : [ 'url' => esc_url_raw( $url ) ];
 					$url   = esc_url_raw( $url );
 					if ( ! empty( $entry['claim_id'] ) && (int) ( $entry['claim_until'] ?? 0 ) > $now ) {
-						$retry_at = 0 === $retry_at ? (int) $entry['claim_until'] : min( $retry_at, (int) $entry['claim_until'] );
 						$queued[] = $entry;
 						continue;
 					}
@@ -752,7 +738,6 @@ class PageCache implements ModuleInterface {
 							'url'      => $url,
 							'claim_id' => $claim_id,
 						];
-						$retry_at  = 0 === $retry_at ? $now + $lease : min( $retry_at, $now + $lease );
 					} else {
 						unset( $entry['claim_id'], $entry['claim_until'], $entry['requeue'] );
 						$entry = $url;
@@ -766,10 +751,11 @@ class PageCache implements ModuleInterface {
 			}
 		);
 		if ( ! $mutation['success'] ) {
-			wp_schedule_single_event( time() + 30, 'perform_cache_preload_event' );
+			PreloadScheduler::wake();
 			return;
 		}
 		$this->set_stat_value( 'preload_queue_size', (int) $mutation['value'] );
+		$remaining = (int) $mutation['value'];
 
 		foreach ( $claimed as $claim ) {
 			wp_remote_get(
@@ -787,15 +773,14 @@ class PageCache implements ModuleInterface {
 			$this->increment_stat( 'preload_requests' );
 			$ack = $this->acknowledge_preload_claim( $claim['url'], $claim['claim_id'] );
 			if ( ! $ack['success'] ) {
-				wp_schedule_single_event( time() + 30, 'perform_cache_preload_event' );
+				PreloadScheduler::wake();
 			} else {
-				$this->set_stat_value( 'preload_queue_size', (int) $ack['value'] );
+				$remaining = (int) $ack['value'];
+				$this->set_stat_value( 'preload_queue_size', $remaining );
 			}
 		}
-		if ( 0 === count( $claimed ) && 0 < $retry_at ) {
-			wp_schedule_single_event( max( time() + 1, $retry_at ), 'perform_cache_preload_event' );
-		} elseif ( ! empty( $mutation['value'] ) ) {
-			wp_schedule_single_event( time() + 30, 'perform_cache_preload_event' );
+		if ( 0 < $remaining ) {
+			PreloadScheduler::wake();
 		}
 	}
 
@@ -1351,6 +1336,9 @@ class PageCache implements ModuleInterface {
 		);
 		if ( $mutation['success'] ) {
 			$this->set_stat_value( 'preload_queue_size', (int) $mutation['value'] );
+			if ( 0 < (int) $mutation['value'] && $this->preload_enabled() ) {
+				PreloadScheduler::wake();
+			}
 		} else {
 			// Do not claim acceptance when the bounded atomic update could not be committed.
 			error_log( 'Perform page-cache preload queue update failed after bounded database retries.' );

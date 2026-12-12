@@ -290,6 +290,78 @@ final class Tests_Page_Cache extends TestCase {
 		$this->assertSame( [], $GLOBALS['perform_test_options']['perform_cache_preload_queue'] );
 	}
 
+	public function test_preload_does_not_schedule_an_extra_batch_after_draining_queue() {
+		$GLOBALS['perform_test_options'] = [
+			'perform_settings'            => [
+				'enable_page_cache'    => true,
+				'enable_cache_preload' => true,
+			],
+			'perform_cache_preload_queue' => [ 'https://example.com/only-page' ],
+		];
+
+		( new PageCache() )->run_preload_batch();
+
+		$this->assertSame( [], $GLOBALS['perform_test_options']['perform_cache_preload_queue'] );
+		$this->assertSame( [], $GLOBALS['perform_test_scheduled_single_events'] );
+	}
+
+	public function test_preload_schedules_another_batch_when_queue_still_has_work() {
+		$GLOBALS['perform_test_options']                                     = [
+			'perform_settings'            => [
+				'enable_page_cache'    => true,
+				'enable_cache_preload' => true,
+			],
+			'perform_cache_preload_queue' => [ 'https://example.com/first', 'https://example.com/second' ],
+		];
+		$GLOBALS['perform_test_filters']['perform_cache_preload_batch_size'] = 1;
+
+		( new PageCache() )->run_preload_batch();
+
+		$this->assertSame( [ 'https://example.com/second' ], $GLOBALS['perform_test_options']['perform_cache_preload_queue'] );
+		$this->assertCount( 1, $GLOBALS['perform_test_scheduled_single_events'] );
+		$this->assertSame( 'perform_cache_preload_continue_event', $GLOBALS['perform_test_scheduled_single_events'][0]['hook'] );
+	}
+
+	public function test_preload_producer_wakes_new_work_even_with_recurring_event_and_deduplicates() {
+		$GLOBALS['perform_test_options'] = [
+			'perform_settings' => [
+				'enable_page_cache'    => true,
+				'enable_cache_preload' => true,
+			],
+		];
+		$GLOBALS['perform_test_scheduled_events']['perform_cache_preload_event'] = time() + 60;
+		$page_cache = new PageCache();
+		$queue      = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
+		$queue->setAccessible( true );
+		$page_cache->run_preload_batch();
+		$this->assertSame( [], $GLOBALS['perform_test_scheduled_single_events'] );
+		$queue->invoke( $page_cache, [ 'https://example.com/new' ] );
+		$queue->invoke( $page_cache, [ 'https://example.com/another' ] );
+
+		$this->assertSame( [ 'https://example.com/new', 'https://example.com/another' ], $GLOBALS['perform_test_options']['perform_cache_preload_queue'] );
+		$this->assertCount( 1, $GLOBALS['perform_test_scheduled_single_events'] );
+		$this->assertSame( 'perform_cache_preload_continue_event', $GLOBALS['perform_test_scheduled_single_events'][0]['hook'] );
+		$this->assertLessThanOrEqual( time() + 30, $GLOBALS['perform_test_scheduled_single_events'][0]['timestamp'] );
+	}
+
+	public function test_preload_producer_does_not_wake_disabled_preload_and_clears_existing_continuation() {
+		$GLOBALS['perform_test_options'] = [
+			'perform_settings' => [
+				'enable_page_cache'    => true,
+				'enable_cache_preload' => false,
+			],
+		];
+		$page_cache                      = new PageCache();
+		$queue                           = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
+		$queue->setAccessible( true );
+		$queue->invoke( $page_cache, [ 'https://example.com/new' ] );
+		$this->assertSame( [], $GLOBALS['perform_test_scheduled_single_events'] );
+
+		$GLOBALS['perform_test_scheduled_events']['perform_cache_preload_continue_event'] = time() + 30;
+		$page_cache->maybe_schedule_events();
+		$this->assertArrayNotHasKey( 'perform_cache_preload_continue_event', $GLOBALS['perform_test_scheduled_events'] );
+	}
+
 	public function test_preload_reclaims_expired_claim_after_interrupted_worker() {
 		$url                             = 'https://example.com/recovered-page';
 		$GLOBALS['perform_test_options'] = [

@@ -558,6 +558,13 @@ if ( ! function_exists( 'wp_next_scheduled' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
+	function wp_clear_scheduled_hook( $hook ) {
+		unset( $GLOBALS['perform_test_scheduled_events'][ $hook ] );
+		return 1;
+	}
+}
+
 if ( ! function_exists( 'wp_parse_url' ) ) {
 	function wp_parse_url( $url, $component = -1 ) {
 		return parse_url( $url, $component );
