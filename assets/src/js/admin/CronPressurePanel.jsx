@@ -3,10 +3,12 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { ArrowPathIcon, TrashIcon } from '@heroicons/react/24/outline';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const CronPressurePanel = ( { initialAudit = SETTINGS.cronPressure || {} } ) => {
-	const [ audit, setAudit ] = useState( initialAudit );
+	const [ audit, beginUpdate ] = useReportSnapshot( 'cronPressure', initialAudit );
 	const [ working, setWorking ] = useState( '' );
 	const [ message, setMessage ] = useState( null );
 	const hasAudit = 'ready' === audit.status;
@@ -21,6 +23,7 @@ const CronPressurePanel = ( { initialAudit = SETTINGS.cronPressure || {} } ) => 
 
 	const request = async ( action ) => {
 		const isClear = 'perform_clear_cron_pressure_audit' === action;
+		const setAudit = beginUpdate();
 		setWorking( isClear ? 'clear' : 'refresh' );
 		setMessage( {
 			type: 'status',

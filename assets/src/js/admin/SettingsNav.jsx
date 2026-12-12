@@ -5,6 +5,7 @@ import CleanupWorkspace from './CleanupWorkspace';
 import DashboardPanel from './DashboardPanel';
 import InsightsWorkspace from './InsightsWorkspace';
 import PreferencesWorkspace from './PreferencesWorkspace';
+import { ReportUpdates, useReportUpdates } from './useReportSnapshot';
 import { getWorkspaceForTab, INSIGHT_REPORTS } from './navigation';
 
 const SETTINGS = window.performwpSettings || {};
@@ -14,20 +15,30 @@ const SettingsNav = ( {
 	tabs: propTabs,
 	dashboard,
 	diagnostics,
-	databaseAudit,
-	siteInventory,
+	databaseAudit: initialDatabaseAudit,
+	siteInventory: initialSiteInventory,
 	systemHealth,
-	adminPerformance,
-	cronPressure,
-	adminAssetAudit,
-	pluginImpact,
-	actionScheduler,
+	adminPerformance: initialAdminPerformance,
+	cronPressure: initialCronPressure,
+	adminAssetAudit: initialAdminAssetAudit,
+	pluginImpact: initialPluginImpact,
+	actionScheduler: initialActionScheduler,
 	activeTab: propActiveTab,
 	insightsNavigation,
 	onTabChange: propOnTabChange,
 	fieldValues: propFieldValues,
 	onFieldChange: propOnFieldChange,
 } ) => {
+	const [ reports, beginReportUpdate ] = useReportUpdates();
+	const {
+		databaseAudit = initialDatabaseAudit,
+		siteInventory = initialSiteInventory,
+		adminPerformance = initialAdminPerformance,
+		cronPressure = initialCronPressure,
+		adminAssetAudit = initialAdminAssetAudit,
+		pluginImpact = initialPluginImpact,
+		actionScheduler = initialActionScheduler,
+	} = reports;
 	const fields = useMemo( () => propFields || SETTINGS.fields || {}, [ propFields ] );
 	const tabs = useMemo( () => propTabs || SETTINGS.tabs || {}, [ propTabs ] );
 	const commerceAvailable = Object.prototype.hasOwnProperty.call( tabs, 'woocommerce' );
@@ -125,7 +136,7 @@ const SettingsNav = ( {
 
 	return (
 		<main className="perform-settings-content" id="perform-settings-content">
-			{ content }
+			<ReportUpdates.Provider value={ beginReportUpdate }>{ content }</ReportUpdates.Provider>
 		</main>
 	);
 };

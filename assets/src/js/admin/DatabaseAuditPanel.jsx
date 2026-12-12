@@ -5,6 +5,8 @@ import { ArrowPathIcon } from '@heroicons/react/24/outline';
 
 import AutoloadOptionsManager from './AutoloadOptionsManager';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const formatBytes = ( value ) => {
@@ -21,12 +23,11 @@ const formatBytes = ( value ) => {
 };
 
 const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) => {
-	const [ audit, setAudit ] = useState( initialAudit );
+	const [ audit, beginUpdate ] = useReportSnapshot( 'databaseAudit', initialAudit );
 	const [ refreshing, setRefreshing ] = useState( false );
 	const [ message, setMessage ] = useState( null );
 	const hasAudit = 'ready' === audit.status;
 	const totals = audit.totals || {};
-	const [ needsRefresh, setNeedsRefresh ] = useState( false );
 	const auditSequence = useRef( 0 );
 	const needsReview = hasAudit && ( totals.sizeBytes || 0 ) > ( audit.thresholdBytes || 800000 );
 	let refreshLabel = hasAudit ? __( 'Refresh audit', 'perform' ) : __( 'Run audit', 'perform' );
@@ -35,7 +36,7 @@ const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) =
 	}
 
 	const refreshAudit = async () => {
-		const sequence = ++auditSequence.current;
+		const request = { sequence: ++auditSequence.current, publish: beginUpdate() };
 		setRefreshing( true );
 		setMessage( { type: 'status', text: __( 'Running the database audit…', 'perform' ) } );
 
@@ -58,17 +59,16 @@ const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) =
 				);
 			}
 
-			if ( sequence !== auditSequence.current ) {
+			if ( request.sequence !== auditSequence.current ) {
 				return;
 			}
-			setAudit( result.data.audit );
-			setNeedsRefresh( false );
+			request.publish( result.data.audit );
 			setMessage( {
 				type: 'success',
 				text: result.data.message || __( 'Database audit refreshed.', 'perform' ),
 			} );
 		} catch ( error ) {
-			if ( sequence !== auditSequence.current ) {
+			if ( request.sequence !== auditSequence.current ) {
 				return;
 			}
 			setMessage( {
@@ -76,7 +76,7 @@ const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) =
 				text: error?.message || __( 'The database audit could not be refreshed. Please try again.', 'perform' ),
 			} );
 		} finally {
-			if ( sequence === auditSequence.current ) {
+			if ( request.sequence === auditSequence.current ) {
 				setRefreshing( false );
 			}
 		}
@@ -176,7 +176,7 @@ const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) =
 					<p className="perform-database-audit__meta">
 						{ __( 'Snapshot generated', 'perform' ) }{ ' ' }
 						{ new Date( ( audit.generatedAt || 0 ) * 1000 ).toLocaleString() }
-						{ audit.isStale || needsRefresh
+						{ audit.isStale
 							? ` · ${ __( 'Totals may be out of date; refresh the audit', 'perform' ) }`
 							: '' }
 						{ audit.isMultisite ? ` · ${ __( 'Current site only', 'perform' ) }` : '' }
@@ -189,7 +189,8 @@ const DatabaseAuditPanel = ( { initialAudit = SETTINGS.databaseAudit || {} } ) =
 					auditSequence.current++;
 					setRefreshing( false );
 					setMessage( ( current ) => ( current?.type === 'status' ? null : current ) );
-					setNeedsRefresh( true );
+					const markStale = beginUpdate();
+					markStale( { ...audit, isStale: true } );
 					if ( success ) {
 						refreshAudit();
 					}

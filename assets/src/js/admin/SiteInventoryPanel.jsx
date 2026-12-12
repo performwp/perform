@@ -4,6 +4,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import SystemHealthPanel from './SystemHealthPanel';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const boundedFeedback = ( value, fallback ) => {
@@ -55,7 +57,7 @@ const SiteInventoryPanel = ( {
 	initialInventory = SETTINGS.siteInventory || {},
 	systemHealth = SETTINGS.systemHealth || {},
 } ) => {
-	const [ inventory, setInventory ] = useState( initialInventory );
+	const [ inventory, beginUpdate ] = useReportSnapshot( 'siteInventory', initialInventory );
 	const [ refreshing, setRefreshing ] = useState( false );
 	const [ message, setMessage ] = useState( null );
 	const hasInventory = 'ready' === inventory.status;
@@ -70,6 +72,7 @@ const SiteInventoryPanel = ( {
 	}
 
 	const refreshInventory = async () => {
+		const setInventory = beginUpdate();
 		setRefreshing( true );
 		setMessage( { type: 'status', text: __( 'Generating the local site inventory…', 'perform' ) } );
 
@@ -86,7 +89,7 @@ const SiteInventoryPanel = ( {
 				throw new Error( result?.message || __( 'The site inventory could not be refreshed.', 'perform' ) );
 			}
 
-			setInventory( result.inventory );
+			setInventory( result.inventory, result.pluginImpact );
 			setMessage( {
 				type: 'success',
 				text: boundedFeedback( result.message, __( 'Site inventory refreshed.', 'perform' ) ),

@@ -163,6 +163,8 @@ final class Tests_Site_Inventory extends TestCase {
 
 		$this->assertIsArray( $result );
 		$this->assertSame( 'ready', $result['inventory']['status'] );
+		$this->assertSame( 'ready', $result['pluginImpact']['status'] );
+		$this->assertSame( $result['inventory']['plugins']['activeCount'], $result['pluginImpact']['activeCount'] );
 		$this->assertSame( SiteInventory::SCHEMA_VERSION, $result['inventory']['schemaVersion'] );
 	}
 }

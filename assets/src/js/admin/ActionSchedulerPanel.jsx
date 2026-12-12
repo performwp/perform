@@ -3,6 +3,8 @@ import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ArrowPathIcon, TrashIcon } from '@heroicons/react/24/outline';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const formatAge = ( seconds ) => {
@@ -58,7 +60,7 @@ const CountTable = ( { title, description, items, emptyLabel } ) => (
 );
 
 const ActionSchedulerPanel = ( { initialAudit = SETTINGS.actionScheduler || {} } ) => {
-	const [ audit, setAudit ] = useState( initialAudit );
+	const [ audit, beginUpdate ] = useReportSnapshot( 'actionScheduler', initialAudit );
 	const [ working, setWorking ] = useState( '' );
 	const [ message, setMessage ] = useState( null );
 	const hasAudit = [ 'ready', 'not-available' ].includes( audit.status );
@@ -72,6 +74,7 @@ const ActionSchedulerPanel = ( { initialAudit = SETTINGS.actionScheduler || {} }
 
 	const request = async ( action ) => {
 		const isClear = 'perform_clear_action_scheduler_audit' === action;
+		const setAudit = beginUpdate();
 		setWorking( isClear ? 'clear' : 'refresh' );
 		setMessage( {
 			type: 'status',

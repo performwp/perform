@@ -78,8 +78,9 @@ final class SiteInventoryController {
 		}
 
 		return [
-			'message'   => esc_html__( 'Site inventory refreshed.', 'perform' ),
-			'inventory' => $inventory,
+			'message'      => esc_html__( 'Site inventory refreshed.', 'perform' ),
+			'inventory'    => $inventory,
+			'pluginImpact' => PluginImpactReport::get_data( $inventory ),
 		];
 	}
 }

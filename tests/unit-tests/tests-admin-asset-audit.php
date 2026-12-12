@@ -139,6 +139,7 @@ final class Tests_Admin_Asset_Audit extends TestCase {
 		$this->run_clear();
 		$this->assertTrue( $GLOBALS['perform_test_json_response']['success'] );
 		$this->assertSame( [], $GLOBALS['perform_test_json_response']['data']['snapshot']['screens'] );
+		$this->assertSame( 0, $GLOBALS['perform_test_json_response']['data']['pluginImpact']['adminAssetAudit']['sampledScreens'] );
 	}
 
 	private function enable_audit() {

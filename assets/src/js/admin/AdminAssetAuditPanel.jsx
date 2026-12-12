@@ -3,6 +3,8 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { AdjustmentsHorizontalIcon, TrashIcon } from '@heroicons/react/24/outline';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const formatAssetCount = ( count ) =>
@@ -13,7 +15,7 @@ const formatAssetCount = ( count ) =>
 	);
 
 const AdminAssetAuditPanel = ( { initialSnapshot = SETTINGS.adminAssetAudit || {}, onNavigate } ) => {
-	const [ snapshot, setSnapshot ] = useState( initialSnapshot );
+	const [ snapshot, beginUpdate ] = useReportSnapshot( 'adminAssetAudit', initialSnapshot );
 	const [ clearing, setClearing ] = useState( false );
 	const [ message, setMessage ] = useState( null );
 	const screens = snapshot.screens || [];
@@ -24,6 +26,7 @@ const AdminAssetAuditPanel = ( { initialSnapshot = SETTINGS.adminAssetAudit || {
 		if ( ! window.confirm( __( 'Clear the collected admin asset audit?', 'perform' ) ) ) {
 			return;
 		}
+		const setSnapshot = beginUpdate();
 		setClearing( true );
 		setMessage( { type: 'status', text: __( 'Clearing admin asset audit…', 'perform' ) } );
 		try {
@@ -39,7 +42,7 @@ const AdminAssetAuditPanel = ( { initialSnapshot = SETTINGS.adminAssetAudit || {
 			if ( ! response.ok || ! result?.success || ! result.data?.snapshot ) {
 				throw new Error( result?.data?.message || __( 'Admin asset audit could not be cleared.', 'perform' ) );
 			}
-			setSnapshot( result.data.snapshot );
+			setSnapshot( result.data.snapshot, result.data.pluginImpact );
 			setMessage( { type: 'success', text: result.data.message } );
 		} catch ( error ) {
 			setMessage( {

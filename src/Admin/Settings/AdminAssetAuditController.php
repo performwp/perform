@@ -24,16 +24,18 @@ final class AdminAssetAuditController {
 			wp_send_json_error( [ 'message' => __( 'You are not allowed to clear admin asset audit data.', 'perform' ) ], 403 );
 		}
 
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'perform_clear_admin_asset_audit' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'perform' ) ], 403 );
 		}
 
 		AdminAssetAudit::clear();
+		$snapshot = AdminAssetAudit::get_snapshot();
 		wp_send_json_success(
 			[
-				'message'  => __( 'Admin asset audit cleared.', 'perform' ),
-				'snapshot' => AdminAssetAudit::get_snapshot(),
+				'message'      => __( 'Admin asset audit cleared.', 'perform' ),
+				'snapshot'     => $snapshot,
+				'pluginImpact' => PluginImpactReport::get_data( null, $snapshot ),
 			]
 		);
 	}

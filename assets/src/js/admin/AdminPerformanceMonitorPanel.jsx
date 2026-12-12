@@ -3,6 +3,8 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { AdjustmentsHorizontalIcon, TrashIcon } from '@heroicons/react/24/outline';
 
+import { useReportSnapshot } from './useReportSnapshot';
+
 const SETTINGS = window.performwpSettings || {};
 
 const formatBytes = ( bytes ) => {
@@ -34,7 +36,7 @@ const REASON_LABELS = {
 };
 
 const AdminPerformanceMonitorPanel = ( { initialSnapshot = SETTINGS.adminPerformance || {}, onNavigate } ) => {
-	const [ snapshot, setSnapshot ] = useState( initialSnapshot );
+	const [ snapshot, beginUpdate ] = useReportSnapshot( 'adminPerformance', initialSnapshot );
 	const [ clearing, setClearing ] = useState( false );
 	const [ message, setMessage ] = useState( null );
 	const contexts = snapshot.contexts || [];
@@ -46,6 +48,7 @@ const AdminPerformanceMonitorPanel = ( { initialSnapshot = SETTINGS.adminPerform
 			return;
 		}
 
+		const setSnapshot = beginUpdate();
 		setClearing( true );
 		setMessage( { type: 'status', text: __( 'Clearing admin performance data…', 'perform' ) } );
 		try {
