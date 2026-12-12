@@ -70,6 +70,9 @@ class Actions {
 		}
 		wp_enqueue_script( 'perform-admin' );
 
+			$fields      = \Perform\Includes\Helpers::get_settings_fields();
+			$inventory   = SiteInventory::get_cached_snapshot();
+			$asset_audit = AdminAssetAudit::get_snapshot();
 			wp_localize_script(
 				'perform-admin',
 				'performwpSettings',
@@ -78,18 +81,18 @@ class Actions {
 					'docsUrl'              => defined( 'PERFORM_PLUGIN_DOCS_URL' ) ? PERFORM_PLUGIN_DOCS_URL : 'https://performwp.com/docs/',
 					'logoUrl'              => plugins_url( 'assets/dist/images/logo.png', PERFORM_PLUGIN_FILE ),
 					'nonce'                => wp_create_nonce( 'perform_save_settings' ),
-					'saved'                => ClientPayload::sanitize_for_client( (array) \Perform\Includes\Helpers::get_settings() ),
+					'saved'                => ClientPayload::sanitize_for_client( (array) \Perform\Includes\Helpers::get_settings(), $fields ),
 					'dashboard'            => DashboardPayload::get_data(),
 					'diagnostics'          => RuntimeDiagnostics::get_results(),
 					'databaseAudit'        => AutoloadOptionsAudit::get_cached_snapshot(),
 					'adminPerformance'     => AdminPerformanceMonitor::get_snapshot(),
 					'adminMonitorNonce'    => wp_create_nonce( 'perform_clear_admin_performance_monitor' ),
-					'adminAssetAudit'      => AdminAssetAudit::get_snapshot(),
+					'adminAssetAudit'      => $asset_audit,
 					'adminAssetAuditNonce' => wp_create_nonce( 'perform_clear_admin_asset_audit' ),
-					'pluginImpact'         => PluginImpactReport::get_data(),
+					'pluginImpact'         => PluginImpactReport::get_data( $inventory, $asset_audit ),
 					'autoloadManagerNonce' => wp_create_nonce( 'perform_manage_autoload_options' ),
 					'databaseAuditNonce'   => wp_create_nonce( 'perform_refresh_autoload_options_audit' ),
-					'siteInventory'        => SiteInventory::get_cached_snapshot(),
+					'siteInventory'        => $inventory,
 					'siteInventoryUrl'     => esc_url_raw( rest_url( 'perform/v1/site-inventory' ) ),
 					'systemHealth'         => SystemHealth::get_data(),
 					'cronPressure'         => CronPressureAudit::get_cached_snapshot(),
@@ -101,7 +104,7 @@ class Actions {
 					'maskedSecretValue'    => ClientPayload::MASKED_SECRET,
 					'tabs'                 => Menu::get_navigation_tabs(),
 					'activeTab'            => Menu::get_requested_tab(),
-					'fields'               => \Perform\Includes\Helpers::get_settings_fields(), // Expose fields to JS
+					'fields'               => $fields,
 					'cacheActivity'        => [
 						'actionUrl'         => admin_url( 'admin-post.php' ),
 						'exportNonce'       => wp_create_nonce( 'perform_export_cache_activity' ),

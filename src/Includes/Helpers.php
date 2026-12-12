@@ -229,20 +229,27 @@ class Helpers {
 	 * @return array|null Field definition array or null if not found.
 	 */
 	public static function find_field_by_id( $id ) {
-		$fields = self::get_settings_fields();
-		foreach ( $fields as $tab => $cards ) {
+		return self::index_settings_fields( self::get_settings_fields() )[ $id ] ?? null;
+	}
+
+	/**
+	 * Index one localized schema per operation, not per submitted key.
+	 *
+	 * @param array<string, mixed> $fields Settings grouped by tab and card.
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function index_settings_fields( array $fields ): array {
+		$index = [];
+		foreach ( $fields as $cards ) {
 			foreach ( $cards as $card ) {
-				if ( empty( $card['fields'] ) || ! is_array( $card['fields'] ) ) {
-					continue;
-				}
-				foreach ( $card['fields'] as $field ) {
-					if ( isset( $field['id'] ) && $field['id'] === $id ) {
-						return $field;
+				foreach ( $card['fields'] ?? [] as $field ) {
+					if ( isset( $field['id'], $field['type'] ) ) {
+						$index[ $field['id'] ] = $field;
 					}
 				}
 			}
 		}
-		return null;
+		return $index;
 	}
 
 	/**
@@ -548,7 +555,7 @@ class Helpers {
 								'disable_everywhere' => esc_html__( 'Disable Everywhere', 'perform' ),
 								'allow_posts'        => esc_html__( 'Only Allow When Editing Posts/Pages', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Stops or limits the WordPress Heartbeat API that sends frequent AJAX requests from the browser to the server.', 'perform' ),
+							'desc'      => esc_html__( 'Heartbeat supports editor autosaves, post locking, and login checks. Disabling it everywhere can interrupt these features.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -611,7 +618,7 @@ class Helpers {
 								'240' => esc_html__( '4 Minutes', 'perform' ),
 								'300' => esc_html__( '5 Minutes', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Controls how often posts are autosaved while editing, reducing unnecessary database writes.', 'perform' ),
+							'desc'      => esc_html__( 'Choose how often WordPress saves a draft while you edit. Longer intervals can leave more changes unsaved. A site-defined interval takes precedence.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -873,7 +880,7 @@ class Helpers {
 							'id'        => 'enable_cache_preload',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Enable Adaptive Preloader', 'perform' ),
-							'desc'      => esc_html__( 'Preloads cache from sitemap and high-miss URLs using adaptive request rate.', 'perform' ),
+							'desc'      => esc_html__( 'Warm the cache for pages in your sitemap and pages that often miss the cache. Perform adjusts the request rate to server load.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -980,14 +987,39 @@ class Helpers {
 			'woocommerce' => [
 				[
 					'title'       => esc_html__( 'WooCommerce Settings', 'perform' ),
-					'description' => esc_html__( 'Settings specific to WooCommerce.', 'perform' ),
+					'description' => esc_html__( 'Control WooCommerce scripts, styles, and widgets.', 'perform' ),
 					'fields'      => [
 						[
-							'id'        => 'enable_woocommerce_manager',
-							'type'      => 'toggle',
-							'name'      => esc_html__( 'Enable WooCommerce Manager', 'perform' ),
-							'desc'      => esc_html__( 'Saved for compatibility. This switch does not turn on WooCommerce optimizations.', 'perform' ),
-							'help_link' => esc_url(
+							'id'   => 'disable_woocommerce_assets',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Unload store assets on other pages', 'perform' ),
+							'desc' => esc_html__( 'Remove standard WooCommerce scripts and styles outside store, cart, checkout, and account pages. Leave this off if you use product blocks or shortcodes on other pages.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_cart_fragmentation',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Limit cart fragment updates', 'perform' ),
+							'desc' => esc_html__( 'Stop the cart fragments script outside the cart and checkout. Classic mini-carts may show an outdated total until the page reloads.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_status',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Hide the WooCommerce status widget', 'perform' ),
+							'desc' => esc_html__( 'Remove the store status panel from the WordPress dashboard.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_widgets',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Disable classic WooCommerce widgets', 'perform' ),
+							'desc' => esc_html__( 'Existing classic store widgets may disappear from sidebars and footers. This does not disable WooCommerce blocks.', 'perform' ),
+						],
+						[
+							'id'                => 'enable_woocommerce_manager',
+							'compatibilityOnly' => true,
+							'type'              => 'toggle',
+							'name'              => esc_html__( 'Enable WooCommerce Manager', 'perform' ),
+							'desc'              => esc_html__( 'Saved for compatibility. This switch does not turn on WooCommerce optimizations.', 'perform' ),
+							'help_link'         => esc_url(
 								add_query_arg(
 									$utm_args,
 									'https://performwp.com/docs/woocommerce-manager'
@@ -995,11 +1027,12 @@ class Helpers {
 							),
 						],
 						[
-							'id'        => 'woocommerce_cache',
-							'type'      => 'toggle',
-							'name'      => esc_html__( 'Enable WooCommerce Cache', 'perform' ),
-							'desc'      => esc_html__( 'Saved for compatibility. To manage page caching, use the Cache tab.', 'perform' ),
-							'help_link' => esc_url(
+							'id'                => 'woocommerce_cache',
+							'compatibilityOnly' => true,
+							'type'              => 'toggle',
+							'name'              => esc_html__( 'Enable WooCommerce Cache', 'perform' ),
+							'desc'              => esc_html__( 'Saved for compatibility. To manage page caching, use the Cache tab.', 'perform' ),
+							'help_link'         => esc_url(
 								add_query_arg(
 									$utm_args,
 									'https://performwp.com/docs/woocommerce-cache'

@@ -19,7 +19,9 @@ const PreferencesWorkspace = ( {
 		fieldById( advancedSections, 'enable_admin_asset_audit' ),
 	].filter( Boolean );
 	const lifecycleFields = [ fieldById( advancedSections, 'remove_data_on_uninstall' ) ].filter( Boolean );
-	const commerceFields = commerceSections.flatMap( ( section ) => section.fields || [] );
+	const commerceFields = commerceSections
+		.flatMap( ( section ) => section.fields || [] )
+		.filter( ( field ) => ! field.compatibilityOnly );
 
 	return (
 		<div className="perform-workspace">
@@ -63,7 +65,7 @@ const PreferencesWorkspace = ( {
 				{ commerceAvailable && commerceFields.length > 0 && (
 					<SettingsGroup
 						title={ __( 'Commerce', 'perform' ) }
-						description={ __( 'WooCommerce preferences retained for compatibility.', 'perform' ) }
+						description={ __( 'Control WooCommerce scripts, styles, and widgets.', 'perform' ) }
 						fields={ commerceFields }
 						fieldValues={ fieldValues }
 						onFieldChange={ onFieldChange }

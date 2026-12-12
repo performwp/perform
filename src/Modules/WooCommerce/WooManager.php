@@ -12,7 +12,7 @@
 namespace Perform\Modules\WooCommerce;
 
 use Perform\Includes\Helpers;
-use Perform\Modules\ModuleInterface;
+use Perform\Modules\AbstractModule;
 
 // Bailout, if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,7 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-class WooManager implements ModuleInterface {
+class WooManager extends AbstractModule {
+
+	private const ACTIONS = [
+		'disable_woocommerce_assets'             => [ 'wp_enqueue_scripts', 'disable_assets', 99 ],
+		'disable_woocommerce_cart_fragmentation' => [ 'wp_enqueue_scripts', 'disable_cart_fragmentation', 99 ],
+		'disable_woocommerce_status'             => [ 'wp_dashboard_setup', 'disable_status_metabox', 10 ],
+		'disable_woocommerce_widgets'            => [ 'widgets_init', 'disable_widgets', 99 ],
+	];
 
 	/**
 	 * Determine whether this module should be loaded.
@@ -36,12 +43,7 @@ class WooManager implements ModuleInterface {
 			return false;
 		}
 
-		return (
-			Helpers::get_option( 'disable_woocommerce_assets', 'perform_settings' ) ||
-			Helpers::get_option( 'disable_woocommerce_cart_fragmentation', 'perform_settings' ) ||
-			Helpers::get_option( 'disable_woocommerce_status', 'perform_settings' ) ||
-			Helpers::get_option( 'disable_woocommerce_widgets', 'perform_settings' )
-		);
+		return ! empty( array_filter( array_intersect_key( $this->settings, self::ACTIONS ) ) );
 	}
 
 	/**
@@ -50,44 +52,10 @@ class WooManager implements ModuleInterface {
 	 * @return void
 	 */
 	public function register(): void {
-		/**
-		 * Disable Default WooCommerce Assets.
-		 *
-		 * @since 1.0.0
-		 */
-		$disable_assets = Helpers::get_option( 'disable_woocommerce_assets', 'perform_settings' );
-		if ( $disable_assets ) {
-			add_action( 'wp_enqueue_scripts', [ $this, 'disable_assets' ], 99 );
-		}
-
-		/**
-		 * Disable Complete Cart Fragmentation.
-		 *
-		 * @since 1.0.0
-		 */
-		$disable_cart_fragmentation = Helpers::get_option( 'disable_woocommerce_cart_fragmentation', 'perform_settings' );
-		if ( $disable_cart_fragmentation ) {
-			add_action( 'wp_enqueue_scripts', [ $this, 'disable_cart_fragmentation' ], 99 );
-		}
-
-		/**
-		 * Disable WooCommerce Status Meta-box.
-		 *
-		 * @since 1.0.0
-		 */
-		$disable_status_metabox = Helpers::get_option( 'disable_woocommerce_status', 'perform_settings' );
-		if ( $disable_status_metabox ) {
-			add_action( 'wp_dashboard_setup', [ $this, 'disable_status_metabox' ] );
-		}
-
-		/**
-		 * Disable Default WooCommerce Widgets.
-		 *
-		 * @since 1.0.0
-		 */
-		$disable_widgets = Helpers::get_option( 'disable_woocommerce_widgets', 'perform_settings' );
-		if ( $disable_widgets ) {
-			add_action( 'widgets_init', [ $this, 'disable_widgets' ], 99 );
+		foreach ( self::ACTIONS as $key => [ $hook, $method, $priority ] ) {
+			if ( ! empty( $this->settings[ $key ] ) ) {
+				add_action( $hook, [ $this, $method ], $priority );
+			}
 		}
 	}
 
@@ -122,22 +90,15 @@ class WooManager implements ModuleInterface {
 			wp_dequeue_style( 'woocommerce_chosen_styles' );
 			wp_dequeue_style( 'woocommerce_prettyPhoto_css' );
 
-			// Dequeue WooCommerce default scripts.
+			// Only dequeue store-owned scripts. Other plugins can depend on shared libraries.
 			wp_dequeue_script( 'wc_price_slider' );
 			wp_dequeue_script( 'wc-single-product' );
 			wp_dequeue_script( 'wc-add-to-cart' );
 			wp_dequeue_script( 'wc-checkout' );
 			wp_dequeue_script( 'wc-add-to-cart-variation' );
-			wp_dequeue_script( 'wc-single-product' );
 			wp_dequeue_script( 'wc-cart' );
 			wp_dequeue_script( 'wc-chosen' );
 			wp_dequeue_script( 'woocommerce' );
-			wp_dequeue_script( 'prettyPhoto' );
-			wp_dequeue_script( 'prettyPhoto-init' );
-			wp_dequeue_script( 'jquery-blockui' );
-			wp_dequeue_script( 'jquery-placeholder' );
-			wp_dequeue_script( 'fancybox' );
-			wp_dequeue_script( 'jqueryui' );
 		}
 	}
 

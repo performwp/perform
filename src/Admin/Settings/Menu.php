@@ -155,7 +155,7 @@ class Menu {
 		}
 
 		// Verify nonce for the AJAX request.
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'perform_save_settings' ) ) {
 			wp_send_json_error(
 				[
@@ -185,23 +185,13 @@ class Menu {
 		$settings = Helpers::get_settings();
 		$settings = is_array( $settings ) ? $settings : [];
 
-		// Per-field sanitization based on field definitions provided by Helpers::get_settings_fields().
+		$fields         = Helpers::index_settings_fields( Helpers::get_settings_fields() );
 		$sanitized_post = [];
 		foreach ( $posted_data as $key => $val ) {
-			// Skip known control keys early.
-			if ( in_array( $key, [ 'perform_settings_barrier', '_wp_http_referer', 'action', 'nonce', 'data' ], true ) ) {
+			if ( ! isset( $fields[ $key ] ) ) {
 				continue;
 			}
-
-			if ( ! is_string( $key ) ) {
-				continue;
-			}
-
-			$field_def = Helpers::find_field_by_id( $key );
-			if ( ! is_array( $field_def ) || empty( $field_def['type'] ) ) {
-				// Only declared fields may be persisted through this endpoint.
-				continue;
-			}
+			$field_def = $fields[ $key ];
 
 			if ( is_array( $val ) ) {
 				if ( 'textarea' !== $field_def['type'] || ! $this->is_scalar_list( $val ) ) {
@@ -211,7 +201,7 @@ class Menu {
 				$raw_val = implode( "\n", array_map( 'strval', $val ) );
 			} else {
 				if ( ! is_scalar( $val ) ) {
-					continue;
+					$this->send_invalid_payload_error();
 				}
 
 				$raw_val = $val; // Request data has already been unslashed at the boundary.
@@ -244,8 +234,11 @@ class Menu {
 
 			switch ( $field_def['type'] ) {
 				case 'toggle':
-					// Normalize truthy values to 1, else 0.
-					$sanitized_post[ $key ] = ! empty( $raw_val ) ? 1 : 0;
+					$toggle = filter_var( $raw_val, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+					if ( null === $toggle ) {
+						$this->send_invalid_payload_error();
+					}
+					$sanitized_post[ $key ] = (int) $toggle;
 					break;
 				case 'textarea':
 					$sanitized_post[ $key ] = sanitize_textarea_field( substr( (string) $raw_val, 0, self::MAX_TEXTAREA_LENGTH ) );
@@ -382,7 +375,7 @@ class Menu {
 	/**
 	 * Determine whether an oversized list is the unchanged value sent by the UI.
 	 *
-	 * Legacy installs can contain oversized lists. The React client sends every
+	 * Legacy installs can contain oversized lists. Older clients send every
 	 * registered field, so preserve an exact client payload match without
 	 * rewriting its stored array shape during an unrelated save.
 	 *
@@ -397,12 +390,7 @@ class Menu {
 			return false;
 		}
 
-		$client_settings = ClientPayload::sanitize_for_client( $settings );
-		if ( ! array_key_exists( $key, $client_settings ) || ! is_scalar( $client_settings[ $key ] ) ) {
-			return false;
-		}
-
-		return (string) $value === (string) $client_settings[ $key ];
+		return ClientPayload::textarea_value( $settings[ $key ] ) === (string) $value;
 	}
 
 	/**

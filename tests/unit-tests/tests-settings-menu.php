@@ -6,6 +6,43 @@ use Perform\Admin\Settings\Menu;
 use Perform\Includes\Helpers;
 
 final class Tests_Settings_Menu extends TestCase {
+	public function test_permission_and_nonce_failures_leave_settings_untouched() {
+		$GLOBALS['perform_test_options']['perform_settings'] = [ 'enable_ssl' => 0 ];
+		$_POST = [
+			'nonce' => 'invalid',
+			'data'  => '{"enable_ssl":true}',
+		];
+		$GLOBALS['perform_test_current_user_can']['manage_options'] = false;
+		$GLOBALS['perform_test_nonce_valid']                        = true;
+		$this->assert_invalid_save( 'Insufficient permissions.' );
+		$this->assertSame( [ 'enable_ssl' => 0 ], $GLOBALS['perform_test_options']['perform_settings'] );
+		$GLOBALS['perform_test_current_user_can']['manage_options'] = true;
+		$GLOBALS['perform_test_nonce_valid']                        = false;
+		$this->assert_invalid_save( 'Security check failed.' );
+		$this->assertSame( [ 'enable_ssl' => 0 ], $GLOBALS['perform_test_options']['perform_settings'] );
+	}
+
+	public function test_toggle_strings_cannot_inadvertently_enable_a_feature() {
+		$GLOBALS['perform_test_nonce_valid'] = true;
+		$_POST                               = [
+			'nonce' => 'valid',
+			'data'  => '{"enable_ssl":"false","enable_page_cache":"on"}',
+		];
+		try {
+			( new Menu() )->save_settings();
+			$this->fail( 'Expected JSON response.' );
+		} catch ( RuntimeException $exception ) {
+			$this->assertTrue( $GLOBALS['perform_test_json_response']['success'] );
+		}
+		$saved = $GLOBALS['perform_test_options']['perform_settings'];
+		$this->assertSame( 0, $saved['enable_ssl'] );
+		$this->assertSame( 1, $saved['enable_page_cache'] );
+
+		$_POST['data'] = '{"enable_ssl":true,"enable_page_cache":"invalid"}';
+		$this->assert_invalid_save();
+		$this->assertSame( $saved, $GLOBALS['perform_test_options']['perform_settings'] );
+	}
+
 	public function test_invalid_payloads_do_not_write_settings() {
 		$GLOBALS['perform_test_nonce_valid'] = true;
 		foreach ( [ '{broken', '[]', '{"enable_ssl":[1]}', '{"preconnect":[["bad"]]}' ] as $data ) {
@@ -321,6 +358,27 @@ final class Tests_Settings_Menu extends TestCase {
 		$this->assert_invalid_save();
 
 		$this->assertSame( [ 'page_cache_ttl' => '3600' ], $GLOBALS['perform_test_options']['perform_settings'] );
+	}
+
+	public function test_settings_save_rejects_null_without_partially_saving_other_fields() {
+		$settings = [
+			'enable_ssl'     => 0,
+			'page_cache_ttl' => '3600',
+		];
+		$GLOBALS['perform_test_options']['perform_settings'] = $settings;
+		$GLOBALS['perform_test_nonce_valid']                 = true;
+		$_POST = [
+			'nonce' => 'valid',
+			'data'  => wp_json_encode(
+				[
+					'enable_ssl'     => 1,
+					'page_cache_ttl' => null,
+				]
+			),
+		];
+
+		$this->assert_invalid_save();
+		$this->assertSame( $settings, $GLOBALS['perform_test_options']['perform_settings'] );
 	}
 
 	public function test_settings_save_rejects_malformed_json_without_reflecting_input() {
