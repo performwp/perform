@@ -3,6 +3,17 @@
  * PHPUnit bootstrap for lightweight unit tests.
  */
 
+/**
+ * Only PHP versions before 8.1 require explicit access to non-public members.
+ *
+ * @param ReflectionMethod|ReflectionProperty $member Member used by a test.
+ */
+function perform_test_allow_access( $member ): void {
+	if ( PHP_VERSION_ID < 80100 ) {
+		$member->setAccessible( true );
+	}
+}
+
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }

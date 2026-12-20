@@ -129,11 +129,11 @@ final class Tests_Page_Cache extends TestCase {
 		$page_cache = new PageCache();
 
 		$lock_key = new ReflectionProperty( $page_cache, 'lock_key' );
-		$lock_key->setAccessible( true );
+		perform_test_allow_access( $lock_key );
 		$lock_key->setValue( $page_cache, 'perform_cache_lock_test' );
 
 		$is_internal_regen_request = new ReflectionMethod( $page_cache, 'is_internal_regen_request' );
-		$is_internal_regen_request->setAccessible( true );
+		perform_test_allow_access( $is_internal_regen_request );
 
 		$_SERVER['HTTP_X_PERFORM_CACHE_REGEN'] = '1';
 		$this->assertFalse( $is_internal_regen_request->invoke( $page_cache ) );
@@ -158,7 +158,7 @@ final class Tests_Page_Cache extends TestCase {
 		];
 
 		$method = new ReflectionMethod( $page_cache, 'fetch_urls_from_sitemap' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		$this->assertSame(
 			[
@@ -196,7 +196,7 @@ final class Tests_Page_Cache extends TestCase {
 		];
 
 		$method = new ReflectionMethod( $page_cache, 'fetch_urls_from_sitemap' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		$this->assertSame(
 			[
@@ -257,7 +257,7 @@ final class Tests_Page_Cache extends TestCase {
 		$GLOBALS['perform_test_filters']['perform_cache_preload_batch_size'] = 1;
 		$page_cache = new PageCache();
 		$method     = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 		$GLOBALS['perform_test_remote_get_callback'] = static function ( $url ) use ( $method, $page_cache, $new_url, $first_url ): void {
 			if ( 'https://example.com/slow-page' === $url ) {
 				$method->invoke( $page_cache, [ $new_url, $first_url ] );
@@ -332,7 +332,7 @@ final class Tests_Page_Cache extends TestCase {
 		$GLOBALS['perform_test_scheduled_events']['perform_cache_preload_event'] = time() + 60;
 		$page_cache = new PageCache();
 		$queue      = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$queue->setAccessible( true );
+		perform_test_allow_access( $queue );
 		$page_cache->run_preload_batch();
 		$this->assertSame( [], $GLOBALS['perform_test_scheduled_single_events'] );
 		$queue->invoke( $page_cache, [ 'https://example.com/new' ] );
@@ -353,7 +353,7 @@ final class Tests_Page_Cache extends TestCase {
 		];
 		$page_cache                      = new PageCache();
 		$queue                           = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$queue->setAccessible( true );
+		perform_test_allow_access( $queue );
 		$queue->invoke( $page_cache, [ 'https://example.com/new' ] );
 		$this->assertSame( [], $GLOBALS['perform_test_scheduled_single_events'] );
 
@@ -444,7 +444,7 @@ final class Tests_Page_Cache extends TestCase {
 		];
 		$page_cache = new PageCache();
 		$method     = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 		$method->invoke( $page_cache, [ 'https://example.com/new-page' ] );
 		$this->assertSame(
 			[ 'https://example.com/kept-page', 'https://example.com/new-page' ],
@@ -466,7 +466,7 @@ final class Tests_Page_Cache extends TestCase {
 		$GLOBALS['wpdb']->conflict_once                                 = true;
 		$page_cache = new PageCache();
 		$method     = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		$method->invoke( $page_cache, [ 'https://example.com/new' ] );
 
@@ -481,7 +481,7 @@ final class Tests_Page_Cache extends TestCase {
 		$GLOBALS['wpdb']->insert_race_once = true;
 		$page_cache                        = new PageCache();
 		$method                            = new ReflectionMethod( $page_cache, 'queue_urls_for_preload' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		$method->invoke( $page_cache, [ 'https://example.com/new' ] );
 
@@ -496,7 +496,7 @@ final class Tests_Page_Cache extends TestCase {
 		$GLOBALS['wpdb']->fail_updates                                  = true;
 		$page_cache = new PageCache();
 		$method     = new ReflectionMethod( $page_cache, 'mutate_preload_queue' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 		$result = $method->invoke(
 			$page_cache,
 			static function ( array $queue ): array {
@@ -1129,7 +1129,7 @@ final class Tests_Page_Cache extends TestCase {
 			'body'     => '{"success":true}',
 		];
 		$enqueue                                      = new ReflectionMethod( $page_cache, 'queue_cloudflare_inline_urls' );
-		$enqueue->setAccessible( true );
+		perform_test_allow_access( $enqueue );
 		$GLOBALS['perform_test_remote_post_callback'] = static function () use ( $enqueue, $page_cache ): void {
 			$enqueue->invoke( $page_cache, [ 'https://example.com/c/' ] );
 		};
@@ -1169,7 +1169,7 @@ final class Tests_Page_Cache extends TestCase {
 			'body'     => '{"success":true}',
 		];
 		$enqueue                                      = new ReflectionMethod( $page_cache, 'queue_cloudflare_inline_urls' );
-		$enqueue->setAccessible( true );
+		perform_test_allow_access( $enqueue );
 		$GLOBALS['perform_test_remote_post_callback'] = static function () use ( $enqueue, $page_cache ): void {
 			$enqueue->invoke( $page_cache, [ 'https://example.com/a/' ] );
 		};
@@ -1212,7 +1212,7 @@ final class Tests_Page_Cache extends TestCase {
 			'body'     => '{"success":true}',
 		];
 		$enqueue                                      = new ReflectionMethod( $page_cache, 'queue_cloudflare_inline_urls' );
-		$enqueue->setAccessible( true );
+		perform_test_allow_access( $enqueue );
 		$GLOBALS['perform_test_remote_post_callback'] = static function () use ( $enqueue, $page_cache ): void {
 			// Model another consumer draining the old record before a producer requeues the URL.
 			$GLOBALS['perform_test_options']['perform_cache_cloudflare_queue_1'] = [];
@@ -1715,7 +1715,7 @@ final class Tests_Page_Cache extends TestCase {
 	public function test_cache_stats_url_is_canonical_and_drops_unapproved_arguments() {
 		$page_cache = new PageCache();
 		$method     = new ReflectionMethod( $page_cache, 'get_observability_url' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		$this->assertSame(
 			'https://example.com/wp-admin/options-general.php?page=perform_settings&tab=cache-stats&perform_cache_purged=1',
@@ -1812,27 +1812,27 @@ final class Tests_Page_Cache extends TestCase {
 
 	private function set_private_property( PageCache $page_cache, string $property_name, $value ): void {
 		$property = new ReflectionProperty( $page_cache, $property_name );
-		$property->setAccessible( true );
+		perform_test_allow_access( $property );
 		$property->setValue( $page_cache, $value );
 	}
 
 	private function get_private_property( PageCache $page_cache, string $property_name ) {
 		$property = new ReflectionProperty( $page_cache, $property_name );
-		$property->setAccessible( true );
+		perform_test_allow_access( $property );
 
 		return $property->getValue( $page_cache );
 	}
 
 	private function invoke_is_cacheable_request( PageCache $page_cache ): bool {
 		$method = new ReflectionMethod( $page_cache, 'is_cacheable_request' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 
 		return $method->invoke( $page_cache );
 	}
 
 	private function invoke_private( PageCache $page_cache, string $method ) {
 		$reflection = new ReflectionMethod( $page_cache, $method );
-		$reflection->setAccessible( true );
+		perform_test_allow_access( $reflection );
 		return $reflection->invoke( $page_cache );
 	}
 
@@ -1860,13 +1860,13 @@ final class Tests_Page_Cache extends TestCase {
 
 	private function invoke_private_with_argument( PageCache $page_cache, string $method, $argument ) {
 		$reflection = new ReflectionMethod( $page_cache, $method );
-		$reflection->setAccessible( true );
+		perform_test_allow_access( $reflection );
 		return $reflection->invoke( $page_cache, $argument );
 	}
 
 	private function invoke_private_with_arguments( PageCache $page_cache, string $method, array $arguments ) {
 		$reflection = new ReflectionMethod( $page_cache, $method );
-		$reflection->setAccessible( true );
+		perform_test_allow_access( $reflection );
 		return $reflection->invokeArgs( $page_cache, $arguments );
 	}
 

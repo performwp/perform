@@ -95,7 +95,7 @@ final class Tests_Autoload_Options_Manager extends TestCase {
 	}
 	private function token() {
 		$method = new ReflectionMethod( AutoloadOptionsManager::class, 'token' );
-		$method->setAccessible( true );
+		perform_test_allow_access( $method );
 		return $method->invoke( null, $GLOBALS['wpdb']->row );
 	}
 	private function reject( callable $action ) {
