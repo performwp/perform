@@ -7,7 +7,6 @@
 
 namespace Perform\Modules\Basic;
 
-use Perform\Includes\Helpers;
 use Perform\Modules\AbstractModule;
 
 // Bailout, if accessed directly.
@@ -47,9 +46,19 @@ class DisableEmoji extends AbstractModule {
 	}
 
 	public function disable_emojis_from_dns_prefetch( $urls, $relation_type ) {
-		if ( 'dns-prefetch' === $relation_type ) {
-			$svg_url = apply_filters( 'emoji_svg_url', 'https://s.w.org/images/core/emoji/2.2.1/svg/' );
-			$urls    = array_diff( $urls, [ $svg_url ] );
+		if ( 'dns-prefetch' !== $relation_type ) {
+			return $urls;
+		}
+
+		// Core disables the hint when emoji_svg_url is false. Respect custom URL overrides.
+		$svg_url = apply_filters( 'emoji_svg_url', '' );
+		if ( is_string( $svg_url ) && '' !== $svg_url ) {
+			foreach ( $urls as $key => $hint ) {
+				$href = is_array( $hint ) ? ( $hint['href'] ?? null ) : $hint;
+				if ( $svg_url === $href ) {
+					unset( $urls[ $key ] );
+				}
+			}
 		}
 
 		return $urls;

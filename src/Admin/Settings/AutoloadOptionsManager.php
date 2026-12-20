@@ -66,11 +66,11 @@ final class AutoloadOptionsManager {
 	private static function journal( $raw ): array {
 		$value = json_decode( (string) $raw, true );
 		if ( ! is_array( $value ) || count( $value ) > self::LIMIT ) {
-			throw new RuntimeException( __( 'The autoload change journal is unavailable. No change was made.', 'perform' ) );
+			throw new RuntimeException( esc_html__( 'The autoload change journal is unavailable. No change was made.', 'perform' ) );
 		}
 		foreach ( $value as $name => $entry ) {
 			if ( ! is_string( $name ) || ! is_array( $entry ) || ! isset( $entry['original'], $entry['applied'], $entry['hash'], $entry['time'], $entry['id'] ) || ! in_array( $entry['original'], self::policies(), true ) || ! in_array( $entry['applied'], [ 'yes', 'no', 'on', 'off' ], true ) || ! is_string( $entry['hash'] ) || ! preg_match( '/^[a-f0-9]{64}$/', $entry['hash'] ) ) {
-				throw new RuntimeException( __( 'The autoload change journal is invalid. No change was made.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'The autoload change journal is invalid. No change was made.', 'perform' ) );
 			}
 		}
 		return $value;
@@ -111,7 +111,7 @@ final class AutoloadOptionsManager {
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
 		if ( ! is_array( $rows ) || $wpdb->last_error ) {
-			throw new RuntimeException( __( 'Options could not be listed. Please retry.', 'perform' ) );
+			throw new RuntimeException( esc_html__( 'Options could not be listed. Please retry.', 'perform' ) );
 		}
 		$items = [];
 		foreach ( $rows as $row ) {
@@ -148,56 +148,56 @@ final class AutoloadOptionsManager {
 		global $wpdb, $wp_version;
 		$reason = self::unsupported_reason();
 		if ( $reason || self::is_protected( $name ) || ! in_array( $target, [ 'on', 'off' ], true ) ) {
-			throw new RuntimeException( '' !== $reason ? $reason : __( 'This option cannot be changed.', 'perform' ) );
+			throw new RuntimeException( '' !== $reason ? esc_html( $reason ) : esc_html__( 'This option cannot be changed.', 'perform' ) );
 		}
 		$target_enabled = 'on' === $target;
 		if ( version_compare( (string) $wp_version, '6.6', '<' ) ) {
 			$target = $target_enabled ? 'yes' : 'no';
 		}
 		if ( ! $undo && self::enabled( $target ) !== $target_enabled ) {
-			throw new RuntimeException( __( 'The site autoload policy does not allow this change.', 'perform' ) );
+			throw new RuntimeException( esc_html__( 'The site autoload policy does not allow this change.', 'perform' ) );
 		}
 		$transaction = false;
 		$byte_delta  = 0;
 		try {
 			if ( false === $wpdb->query( 'START TRANSACTION' ) ) {
-				throw new RuntimeException( __( 'An atomic change could not be started.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'An atomic change could not be started.', 'perform' ) );
 			}
 			$transaction = true;
 			// Acquire the journal write lock directly, including first use. INSERT IGNORE
 			// can take a duplicate-key shared lock that deadlocks during a concurrent upgrade.
 			if ( false === $wpdb->query( $wpdb->prepare( "INSERT INTO {$wpdb->options} (option_name,option_value,autoload) VALUES (%s,%s,'no') ON DUPLICATE KEY UPDATE option_name=option_name", self::JOURNAL, '{}' ) ) ) {
-				throw new RuntimeException( __( 'The undo journal could not be created.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'The undo journal could not be created.', 'perform' ) );
 			}
 			$raw     = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name=%s FOR UPDATE", self::JOURNAL ) );
 			$journal = self::journal( $raw );
 			$row     = $wpdb->get_row( $wpdb->prepare( "SELECT option_id,option_name,autoload,OCTET_LENGTH(option_value) AS size_bytes,SHA2(option_value,256) AS value_hash FROM {$wpdb->options} WHERE option_name=%s FOR UPDATE", $name ), ARRAY_A );
 			$expires = (int) strtok( $token, '.' );
 			if ( ! is_array( $row ) || $row['option_name'] !== $name || self::is_protected( $row['option_name'] ) || $expires < time() || $expires > time() + 1800 || ! hash_equals( self::token( $row, $expires ), $token ) ) {
-				throw new RuntimeException( __( 'This option changed or the review expired. Refresh before trying again.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'This option changed or the review expired. Refresh before trying again.', 'perform' ) );
 			}
 			if ( ! in_array( $row['autoload'], self::policies(), true ) ) {
-				throw new RuntimeException( __( 'Unrecognized autoload policy. No change was made.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'Unrecognized autoload policy. No change was made.', 'perform' ) );
 			}
 			$existing = $journal[ $name ] ?? null;
 			if ( $undo ) {
 				if ( ! is_array( $existing ) || (int) $existing['id'] !== (int) $row['option_id'] || $existing['applied'] !== $row['autoload'] || $existing['hash'] !== $row['value_hash'] ) {
-					throw new RuntimeException( __( 'Undo is stale or unavailable. No change was made.', 'perform' ) );
+					throw new RuntimeException( esc_html__( 'Undo is stale or unavailable. No change was made.', 'perform' ) );
 				}
 				$target = $existing['original'];
 				if ( ! in_array( $target, self::policies(), true ) ) {
-					throw new RuntimeException( __( 'Invalid original policy. No change was made.', 'perform' ) );
+					throw new RuntimeException( esc_html__( 'Invalid original policy. No change was made.', 'perform' ) );
 				}
 				unset( $journal[ $name ] );
 			} else {
 				if ( self::enabled( $row['autoload'] ) === $target_enabled ) {
-					throw new RuntimeException( __( 'This option already has the requested policy. No change was made.', 'perform' ) );
+					throw new RuntimeException( esc_html__( 'This option already has the requested policy. No change was made.', 'perform' ) );
 				}
 				if ( null === $existing && count( $journal ) >= self::LIMIT ) {
-					throw new RuntimeException( __( 'The undo journal is full. Undo an existing change before adding another.', 'perform' ) );
+					throw new RuntimeException( esc_html__( 'The undo journal is full. Undo an existing change before adding another.', 'perform' ) );
 				}
 				if ( is_array( $existing ) && ( (int) $existing['id'] !== (int) $row['option_id'] || $existing['applied'] !== $row['autoload'] || $existing['hash'] !== $row['value_hash'] ) ) {
-					throw new RuntimeException( __( 'This tracked option changed elsewhere. Its original undo record was preserved.', 'perform' ) );
+					throw new RuntimeException( esc_html__( 'This tracked option changed elsewhere. Its original undo record was preserved.', 'perform' ) );
 				}
 				$journal[ $name ] = [
 					'id'       => (int) $row['option_id'],
@@ -210,10 +210,10 @@ final class AutoloadOptionsManager {
 			$byte_delta = ( (int) self::enabled( $target ) - (int) self::enabled( $row['autoload'] ) ) * (int) $row['size_bytes'];
 			$changed    = $target === $row['autoload'] ? 1 : $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET autoload=%s WHERE option_id=%d AND option_name=%s AND BINARY autoload=BINARY %s AND SHA2(option_value,256)=%s", $target, $row['option_id'], $name, $row['autoload'], $row['value_hash'] ) );
 			if ( 1 !== $changed || 1 !== $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value=%s,autoload='no' WHERE option_name=%s", wp_json_encode( $journal ), self::JOURNAL ) ) ) {
-				throw new RuntimeException( __( 'The option and undo record could not both be saved. No change was made.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'The option and undo record could not both be saved. No change was made.', 'perform' ) );
 			}
 			if ( false === $wpdb->query( 'COMMIT' ) ) {
-				throw new RuntimeException( __( 'The database did not confirm the change. Refresh to check its state.', 'perform' ) );
+				throw new RuntimeException( esc_html__( 'The database did not confirm the change. Refresh to check its state.', 'perform' ) );
 			}
 			$transaction = false;
 		} catch ( Throwable $error ) {

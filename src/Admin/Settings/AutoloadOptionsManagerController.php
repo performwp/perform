@@ -58,7 +58,8 @@ final class AutoloadOptionsManagerController {
 		} catch ( \RuntimeException $error ) {
 			wp_send_json_error(
 				[
-					'message' => $error->getMessage(),
+					// React renders this JSON value as text, not HTML.
+					'message' => wp_specialchars_decode( $error->getMessage(), ENT_QUOTES ),
 					'code'    => 'stale',
 				],
 				409

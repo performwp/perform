@@ -3,7 +3,7 @@ module.exports = {
 	transform: {
 		'\\.[jt]sx?$': [
 			'babel-jest',
-			{ presets: [ '@wordpress/babel-preset-default' ] },
+			{ babelrc: false, presets: [ '@wordpress/babel-preset-default' ] },
 		],
 	},
 };

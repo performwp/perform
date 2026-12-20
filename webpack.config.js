@@ -20,6 +20,8 @@ const config = {
 	},
 	externals: {
 		...( defaultConfig.externals || {} ),
+		// Heroicons imports React directly. Both entry points already depend on wp-element.
+		react: 'React',
 		'@wordpress/components': 'wp.components',
 		'@wordpress/element': 'wp.element',
 		'@wordpress/i18n': 'wp.i18n',
