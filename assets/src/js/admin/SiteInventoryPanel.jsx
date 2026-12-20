@@ -309,7 +309,12 @@ const SiteInventoryPanel = ( {
 										( plugins.items || [] ).length
 									) }
 								</summary>
-								<div className="perform-site-inventory__table-wrap">
+								<div
+									className="perform-site-inventory__table-wrap"
+									role="region"
+									aria-label={ __( 'Installed plugins', 'perform' ) }
+									tabIndex={ 0 }
+								>
 									<table className="perform-site-inventory__table">
 										<thead>
 											<tr>
@@ -355,7 +360,12 @@ const SiteInventoryPanel = ( {
 							</div>
 						</CardHeader>
 						<CardBody>
-							<div className="perform-site-inventory__table-wrap">
+							<div
+								className="perform-site-inventory__table-wrap"
+								role="region"
+								aria-label={ __( 'Registered content types', 'perform' ) }
+								tabIndex={ 0 }
+							>
 								<table className="perform-site-inventory__table">
 									<thead>
 										<tr>
