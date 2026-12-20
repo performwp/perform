@@ -16,6 +16,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Menu {
 	/**
+	 * Maximum accepted JSON payload size for a settings save.
+	 *
+	 * @var int
+	 */
+	private const MAX_SETTINGS_PAYLOAD_BYTES = 262144;
+
+	/**
+	 * Maximum number of entries stored in a multiline setting.
+	 *
+	 * @var int
+	 */
+	private const MAX_LIST_ITEMS = 100;
+
+	/**
+	 * Maximum length of a single list entry.
+	 *
+	 * @var int
+	 */
+	private const MAX_LIST_ITEM_LENGTH = 2048;
+
+	/**
+	 * Maximum length of a scalar setting value.
+	 *
+	 * @var int
+	 */
+	private const MAX_SCALAR_LENGTH = 2048;
+
+	/**
+	 * Maximum length of a textarea setting value before normalization.
+	 *
+	 * @var int
+	 */
+	private const MAX_TEXTAREA_LENGTH = 16384;
+
+	/**
 	 * Constructor
 	 *
 	 * @since 2.0.0
@@ -51,8 +86,16 @@ class Menu {
 	 * @return array<string, string>
 	 */
 	public static function get_navigation_tabs() {
-		$tabs                = Helpers::get_settings_tabs();
-		$tabs['cache-stats'] = esc_html__( 'Cache Stats', 'perform' );
+		$tabs                     = Helpers::get_settings_tabs();
+		$tabs['inventory']        = esc_html__( 'Site Inventory', 'perform' );
+		$tabs['database']         = esc_html__( 'Database', 'perform' );
+		$tabs['admin-monitor']    = esc_html__( 'Admin Monitor', 'perform' );
+		$tabs['admin-assets']     = esc_html__( 'Admin Assets', 'perform' );
+		$tabs['plugin-impact']    = esc_html__( 'Plugin Impact', 'perform' );
+		$tabs['scheduled-tasks']  = esc_html__( 'Scheduled Tasks', 'perform' );
+		$tabs['action-scheduler'] = esc_html__( 'Action Scheduler', 'perform' );
+		$tabs['cache-stats']      = esc_html__( 'Cache Stats', 'perform' );
+		$tabs['diagnostics']      = esc_html__( 'Runtime Diagnostics', 'perform' );
 
 		return $tabs;
 	}
@@ -112,7 +155,7 @@ class Menu {
 		}
 
 		// Verify nonce for the AJAX request.
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'perform_save_settings' ) ) {
 			wp_send_json_error(
 				[
@@ -122,42 +165,46 @@ class Menu {
 			);
 		}
 
-		// If the JS sent a JSON payload in `data`, decode it. Otherwise fall back to regular POST fields.
+		// If the JS sent a JSON payload in `data`, require a valid object payload.
 		$posted_data = [];
 		if ( isset( $_POST['data'] ) ) {
-			$raw     = sanitize_textarea_field( wp_unslash( $_POST['data'] ) );
-			$decoded = json_decode( $raw, true );
-			if ( is_array( $decoded ) ) {
-				$posted_data = $decoded;
-			} else {
-				// Fallback: clean the entire $_POST array.
-				$posted_data = Helpers::clean( wp_unslash( $_POST ) );
+			$raw = wp_unslash( $_POST['data'] );
+			if ( ! is_string( $raw ) || strlen( $raw ) > self::MAX_SETTINGS_PAYLOAD_BYTES ) {
+				$this->send_invalid_payload_error();
 			}
+
+			$decoded = json_decode( $raw, true );
+			if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) || ( [] === $decoded || array_keys( $decoded ) === range( 0, count( $decoded ) - 1 ) ) ) {
+				$this->send_invalid_payload_error();
+			}
+
+			$posted_data = $decoded;
 		} else {
 			$posted_data = Helpers::clean( wp_unslash( $_POST ) );
 		}
 		$settings = Helpers::get_settings();
+		$settings = is_array( $settings ) ? $settings : [];
 
-		// Per-field sanitization based on field definitions provided by Helpers::get_settings_fields().
+		$fields         = Helpers::index_settings_fields( Helpers::get_settings_fields() );
 		$sanitized_post = [];
 		foreach ( $posted_data as $key => $val ) {
-			// Skip known control keys early.
-			if ( in_array( $key, [ 'perform_settings_barrier', '_wp_http_referer', 'action', 'nonce', 'data' ], true ) ) {
+			if ( ! isset( $fields[ $key ] ) ) {
 				continue;
 			}
-
-			$field_def = Helpers::find_field_by_id( $key );
+			$field_def = $fields[ $key ];
 
 			if ( is_array( $val ) ) {
-				if ( $field_def && isset( $field_def['type'] ) && 'textarea' === $field_def['type'] ) {
-					$raw_val = implode( "\n", array_map( 'strval', $val ) );
-				} else {
-					// If value is an array, recursively clean it for list-type fields.
-					$sanitized_post[ $key ] = Helpers::clean( $val );
-					continue;
+				if ( 'textarea' !== $field_def['type'] || ! $this->is_scalar_list( $val ) ) {
+					$this->send_invalid_payload_error();
 				}
+
+				$raw_val = implode( "\n", array_map( 'strval', $val ) );
 			} else {
-				$raw_val = is_scalar( $val ) ? wp_unslash( $val ) : '';
+				if ( ! is_scalar( $val ) ) {
+					$this->send_invalid_payload_error();
+				}
+
+				$raw_val = $val; // Request data has already been unslashed at the boundary.
 			}
 
 			// Keep existing secrets when UI sends masked placeholder.
@@ -165,55 +212,66 @@ class Menu {
 				continue;
 			}
 
-			if ( $field_def && isset( $field_def['type'] ) ) {
-				switch ( $field_def['type'] ) {
-					case 'toggle':
-						// Normalize truthy values to 1, else 0.
-						$sanitized_post[ $key ] = ! empty( $raw_val ) && '0' !== $raw_val ? 1 : 0;
-						break;
-					case 'textarea':
-						$sanitized_post[ $key ] = sanitize_textarea_field( $raw_val );
-						break;
-					case 'url':
-						$sanitized_post[ $key ] = esc_url_raw( $raw_val );
-						break;
-					case 'select':
-						// Ensure value is one of allowed options when provided.
-						$opts  = $field_def['options'] ?? [];
-						$is_ok = false;
-						if ( is_array( $opts ) && ! empty( $opts ) ) {
-							// If associative array (value=>label) check keys, otherwise check values.
-							$keys = array_keys( $opts );
-							$vals = array_values( $opts );
-							if ( array_diff_key( $opts, array_values( $opts ) ) ) {
-								$is_ok = in_array( $raw_val, $keys, true );
-							} else {
-								$is_ok = in_array( $raw_val, $vals, true );
-							}
-						}
-						$sanitized_post[ $key ] = $is_ok ? sanitize_text_field( $raw_val ) : '';
-						break;
-					case 'number':
-						$sanitized_post[ $key ] = is_numeric( $raw_val ) ? intval( $raw_val ) : 0;
-						break;
-					default:
-						$sanitized_post[ $key ] = sanitize_text_field( $raw_val );
+			if ( 'textarea' === $field_def['type'] && $this->is_list_setting_key( $key ) ) {
+				// Preserve unchanged legacy values, including entries beyond today's length limits.
+				if ( $this->is_unchanged_client_list_value( $key, $raw_val, $settings ) ) {
+					continue;
 				}
-			} else {
-				// No field definition found; fall back to a safe cleaning.
-				$sanitized_post[ $key ] = is_scalar( $raw_val ) ? sanitize_text_field( $raw_val ) : Helpers::clean( $raw_val );
+				// Never truncate exclusions: dropping a rule could make private URLs cacheable.
+				if ( strlen( (string) $raw_val ) > self::MAX_TEXTAREA_LENGTH ) {
+					$this->send_invalid_payload_error();
+				}
+				$pattern = in_array( $key, $this->get_cache_bypass_list_setting_keys(), true ) ? '/[\r\n,]+/' : '/\r\n|\r|\n/';
+				foreach ( preg_split( $pattern, (string) $raw_val ) as $item ) {
+					if ( strlen( $item ) > self::MAX_LIST_ITEM_LENGTH ) {
+						$this->send_invalid_payload_error();
+					}
+				}
+				if ( $this->get_list_item_count( $raw_val, $key ) > self::MAX_LIST_ITEMS ) {
+					$this->send_list_limit_error();
+				}
+			}
+
+			switch ( $field_def['type'] ) {
+				case 'toggle':
+					$toggle = filter_var( $raw_val, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+					if ( null === $toggle ) {
+						$this->send_invalid_payload_error();
+					}
+					$sanitized_post[ $key ] = (int) $toggle;
+					break;
+				case 'textarea':
+					$sanitized_post[ $key ] = sanitize_textarea_field( substr( (string) $raw_val, 0, self::MAX_TEXTAREA_LENGTH ) );
+					break;
+				case 'url':
+					$sanitized_post[ $key ] = esc_url_raw( substr( (string) $raw_val, 0, self::MAX_SCALAR_LENGTH ) );
+					break;
+				case 'select':
+					if ( ! $this->is_valid_select_value( $raw_val, $field_def ) ) {
+						$this->send_invalid_payload_error();
+					}
+
+					$sanitized_post[ $key ] = sanitize_text_field( substr( (string) $raw_val, 0, self::MAX_SCALAR_LENGTH ) );
+					break;
+				case 'number':
+					$sanitized_post[ $key ] = is_numeric( $raw_val ) ? intval( $raw_val ) : 0;
+					break;
+				default:
+					$sanitized_post[ $key ] = sanitize_text_field( substr( (string) $raw_val, 0, self::MAX_SCALAR_LENGTH ) );
 			}
 		}
 
 		// Merge sanitized values with existing settings to preserve missing keys.
-		$new_settings = wp_parse_args( $sanitized_post, is_array( $settings ) ? $settings : [] );
+		$new_settings = wp_parse_args( $sanitized_post, $settings );
 
-		// Handle newline-separated lists.
-		$new_settings['dns_prefetch'] = $this->normalize_multiline_setting( $new_settings['dns_prefetch'] ?? '' );
-		$new_settings['preconnect']   = $this->normalize_multiline_setting( $new_settings['preconnect'] ?? '' );
-
-		foreach ( $this->get_cache_bypass_list_setting_keys() as $setting_key ) {
-			$new_settings[ $setting_key ] = $this->normalize_rule_list_setting( $new_settings[ $setting_key ] ?? '' );
+		// Normalize list values only when this request submitted them. Existing values
+		// remain untouched when administrators save an unrelated setting.
+		foreach ( array_keys( $sanitized_post ) as $setting_key ) {
+			if ( in_array( $setting_key, [ 'dns_prefetch', 'preconnect' ], true ) ) {
+				$new_settings[ $setting_key ] = $this->normalize_multiline_setting( $sanitized_post[ $setting_key ] );
+			} elseif ( in_array( $setting_key, $this->get_cache_bypass_list_setting_keys(), true ) ) {
+				$new_settings[ $setting_key ] = $this->normalize_rule_list_setting( $sanitized_post[ $setting_key ] );
+			}
 		}
 
 		$is_saved = update_option( 'perform_settings', $new_settings, false );
@@ -240,6 +298,122 @@ class Menu {
 	}
 
 	/**
+	 * Send a generic error for malformed settings data without reflecting input.
+	 *
+	 * @return void
+	 */
+	private function send_invalid_payload_error() {
+		wp_send_json_error(
+			[
+				'type'    => 'error',
+				'message' => esc_html__( 'Settings data is invalid. Please try again.', 'perform' ),
+			]
+		);
+	}
+
+	/**
+	 * Send a generic, actionable error when a submitted list exceeds its limit.
+	 *
+	 * @return void
+	 */
+	private function send_list_limit_error() {
+		wp_send_json_error(
+			[
+				'type'    => 'error',
+				'message' => esc_html__( 'List settings are limited to 100 entries. Please reduce the list and try again.', 'perform' ),
+			]
+		);
+	}
+
+	/**
+	 * Determine whether a submitted list contains only scalar entries.
+	 *
+	 * @param array<mixed> $values Submitted values.
+	 *
+	 * @return bool
+	 */
+	private function is_scalar_list( array $values ) {
+		foreach ( $values as $value ) {
+			if ( ! is_scalar( $value ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Determine whether a submitted field stores a normalized list.
+	 *
+	 * @param string $key Settings field identifier.
+	 *
+	 * @return bool
+	 */
+	private function is_list_setting_key( $key ) {
+		return in_array( $key, [ 'dns_prefetch', 'preconnect' ], true ) || in_array( $key, $this->get_cache_bypass_list_setting_keys(), true );
+	}
+
+	/**
+	 * Count list entries before normalization so oversized input is rejected.
+	 *
+	 * @param mixed  $value Submitted list value.
+	 * @param string $key   Settings field identifier.
+	 *
+	 * @return int
+	 */
+	private function get_list_item_count( $value, $key ) {
+		if ( ! is_scalar( $value ) || '' === (string) $value ) {
+			return 0;
+		}
+
+		$pattern = in_array( $key, $this->get_cache_bypass_list_setting_keys(), true ) ? '/[\r\n,]+/' : '/\r\n|\r|\n/';
+		$items   = preg_split( $pattern, (string) $value );
+
+		return is_array( $items ) ? count( $items ) : 0;
+	}
+
+	/**
+	 * Determine whether an oversized list is the unchanged value sent by the UI.
+	 *
+	 * Legacy installs can contain oversized lists. Older clients send every
+	 * registered field, so preserve an exact client payload match without
+	 * rewriting its stored array shape during an unrelated save.
+	 *
+	 * @param string               $key      Settings field identifier.
+	 * @param mixed                $value    Submitted value.
+	 * @param array<string, mixed> $settings Stored settings.
+	 *
+	 * @return bool
+	 */
+	private function is_unchanged_client_list_value( $key, $value, array $settings ) {
+		if ( ! is_scalar( $value ) || ! array_key_exists( $key, $settings ) ) {
+			return false;
+		}
+
+		return ClientPayload::textarea_value( $settings[ $key ] ) === (string) $value;
+	}
+
+	/**
+	 * Determine whether a submitted select value is one of its declared values.
+	 *
+	 * @param mixed               $value     Submitted value.
+	 * @param array<string, mixed> $field_def Settings field definition.
+	 *
+	 * @return bool
+	 */
+	private function is_valid_select_value( $value, array $field_def ) {
+		$options = $field_def['options'] ?? [];
+		if ( ! is_array( $options ) || empty( $options ) || ! is_scalar( $value ) ) {
+			return false;
+		}
+
+		$allowed_values = ( array_keys( $options ) === range( 0, count( $options ) - 1 ) ) ? $options : array_keys( $options );
+		$allowed_values = array_map( 'strval', $allowed_values );
+
+		return in_array( (string) $value, $allowed_values, true );
+	}
+
+	/**
 	 * Normalize a textarea setting to the stored newline-list shape.
 	 *
 	 * @param mixed $value Textarea value.
@@ -258,7 +432,7 @@ class Menu {
 		$lines = array_filter(
 			array_map(
 				static function ( $line ) {
-					return sanitize_text_field( wp_unslash( $line ) );
+					return is_scalar( $line ) ? sanitize_text_field( substr( (string) $line, 0, self::MAX_LIST_ITEM_LENGTH ) ) : '';
 				},
 				$lines
 			),
@@ -289,7 +463,7 @@ class Menu {
 		$items = array_filter(
 			array_map(
 				static function ( $item ) {
-					return is_scalar( $item ) ? sanitize_text_field( wp_unslash( $item ) ) : '';
+					return is_scalar( $item ) ? sanitize_text_field( substr( (string) $item, 0, self::MAX_LIST_ITEM_LENGTH ) ) : '';
 				},
 				$items
 			),

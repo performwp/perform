@@ -1,78 +1,112 @@
-# Copyright (C) 2026 Perform
-# This file is distributed under the same license as the Perform package.
+# Copyright (C) 2026 Mehul Gohil
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Perform\n"
+"Project-Id-Version: Perform - Optimize Performance 1.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/perform\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language-Team: PerformWP <hello@performwp.com>\n"
-"POT-Creation-Date: 2026-07-26 06:25+0000\n"
-"Report-Msgid-Bugs-To: https://github.com/performwp/perform/issues/new\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"POT-Creation-Date: 2026-11-20T17:40:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: perform\n"
 
-#: src/Admin/Actions.php:82
+#. Plugin Name of the plugin
+#: perform.php
+msgid "Perform - Optimize Performance"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: perform.php
+msgid "https://performwp.com/"
+msgstr ""
+
+#. Description of the plugin
+#: perform.php
+msgid "This plugin adds toolset for performance and speed improvements to your WordPress sites."
+msgstr ""
+
+#. Author of the plugin
+#: perform.php
+msgid "Mehul Gohil"
+msgstr ""
+
+#. Author URI of the plugin
+#: perform.php
+msgid "https://mehulgohil.com/"
+msgstr ""
+
+#: src/Admin/Actions.php:110
 msgid "Activity actions"
 msgstr ""
 
-#: src/Admin/Actions.php:83
+#: src/Admin/Actions.php:111
 msgid "Export cache activity for review or clear the collected metrics."
 msgstr ""
 
-#: src/Admin/Actions.php:84
+#: src/Admin/Actions.php:112
 msgid "Export CSV"
 msgstr ""
 
-#: src/Admin/Actions.php:85
+#: src/Admin/Actions.php:113
 msgid "Exporting…"
 msgstr ""
 
-#: src/Admin/Actions.php:86
+#: src/Admin/Actions.php:114
 msgid "Cache activity exported."
 msgstr ""
 
-#: src/Admin/Actions.php:87
+#: src/Admin/Actions.php:115
 msgid "Cache activity could not be exported."
 msgstr ""
 
-#: src/Admin/Actions.php:88
+#: src/Admin/Actions.php:116
 msgid "Clear activity"
 msgstr ""
 
-#: src/Admin/Actions.php:89
+#: src/Admin/Actions.php:117
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:160
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:75
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:103
+#: assets/src/js/admin/CronPressurePanel.jsx:110
 msgid "Clearing…"
 msgstr ""
 
-#: src/Admin/Actions.php:90
+#: src/Admin/Actions.php:118
 msgid "Clear all collected cache activity? This does not clear cached pages."
 msgstr ""
 
-#: src/Admin/Actions.php:91, src/Modules/Cache/PageCache.php:828, src/Modules/Cache/PageCache.php:1090
+#: src/Admin/Actions.php:119
+#: src/Modules/Cache/PageCache.php:917
+#: src/Modules/Cache/PageCache.php:1179
 msgid "Cache activity cleared."
 msgstr ""
 
-#: src/Admin/Actions.php:92
+#: src/Admin/Actions.php:120
 msgid "Cache activity could not be cleared."
 msgstr ""
 
-#: src/Admin/Actions.php:121
-msgid "Close Assets Manager"
-msgstr ""
-
-#: src/Admin/Actions.php:118, src/Modules/Assets/AssetsManager.php:274
+#: src/Admin/Actions.php:146
+#: src/Modules/Assets/AssetsManager.php:274
 msgid "Assets Manager"
 msgstr ""
 
-#: src/Admin/Actions.php:128, src/Admin/Settings/Menu.php:40, src/Admin/Settings/Menu.php:41, src/Modules/Assets/AssetsManager.php:254
+#: src/Admin/Actions.php:149
+msgid "Close Assets Manager"
+msgstr ""
+
+#: src/Admin/Actions.php:156
+#: src/Admin/Settings/Menu.php:75
+#: src/Admin/Settings/Menu.php:76
+#: src/Modules/Assets/AssetsManager.php:254
+#: assets/src/js/admin/SettingsHeader.jsx:46
 msgid "Perform"
 msgstr ""
 
-#: src/Admin/Actions.php:148
+#: src/Admin/Actions.php:176
 msgid "Support Forum"
 msgstr ""
 
@@ -93,6 +127,8 @@ msgid ". It takes a minute and helps a lot. Thanks in advance!"
 msgstr ""
 
 #: src/Admin/Filters.php:78
+#: assets/src/js/admin/navigation.js:9
+#: assets/src/js/admin/PreferencesWorkspace.jsx:27
 msgid "Settings"
 msgstr ""
 
@@ -102,6 +138,691 @@ msgstr ""
 
 #: src/Admin/Filters.php:103
 msgid "Manage Assets"
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAudit.php:53
+msgid "The database is unavailable."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAudit.php:104
+msgid "The Action Scheduler diagnostic could not be completed."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAudit.php:281
+msgid "The Action Scheduler diagnostic could not be saved."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAuditController.php:31
+msgid "The Action Scheduler diagnostic could not be refreshed. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAuditController.php:35
+msgid "Action Scheduler diagnostic refreshed."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAuditController.php:47
+msgid "Action Scheduler diagnostic cleared."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAuditController.php:56
+#: src/Admin/Settings/AutoloadOptionsAuditController.php:38
+#: src/Admin/Settings/CronPressureAuditController.php:79
+#: src/Admin/Settings/Menu.php:152
+#: src/Admin/Settings/SiteInventoryController.php:59
+msgid "Insufficient permissions."
+msgstr ""
+
+#: src/Admin/Settings/ActionSchedulerAuditController.php:60
+#: src/Admin/Settings/AdminAssetAuditController.php:29
+#: src/Admin/Settings/AdminPerformanceMonitorController.php:36
+#: src/Admin/Settings/AutoloadOptionsAuditController.php:48
+#: src/Admin/Settings/CronPressureAuditController.php:84
+#: src/Admin/Settings/Menu.php:163
+msgid "Security check failed."
+msgstr ""
+
+#: src/Admin/Settings/AdminAssetAuditController.php:24
+msgid "You are not allowed to clear admin asset audit data."
+msgstr ""
+
+#: src/Admin/Settings/AdminAssetAuditController.php:35
+msgid "Admin asset audit cleared."
+msgstr ""
+
+#: src/Admin/Settings/AdminPerformanceMonitorController.php:31
+msgid "You are not allowed to clear admin performance data."
+msgstr ""
+
+#: src/Admin/Settings/AdminPerformanceMonitorController.php:42
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:70
+msgid "Admin performance data cleared."
+msgstr ""
+
+#: src/Admin/Settings/Api.php:48
+msgid "Save Settings"
+msgstr ""
+
+#: src/Admin/Settings/Api.php:52
+msgid "Saving..."
+msgstr ""
+
+#: src/Admin/Settings/Api.php:145
+#: assets/src/js/admin/settings/SettingsFieldRow.jsx:140
+msgid "Learn more"
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAudit.php:55
+msgid "The options table is unavailable."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAudit.php:81
+msgid "The options audit could not be completed."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAudit.php:107
+msgid "The audit result could not be saved."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAudit.php:180
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:214
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:293
+#: assets/src/js/admin/SiteInventoryPanel.jsx:376
+msgid "Unknown"
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAuditController.php:59
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:76
+msgid "The database audit could not be refreshed. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsAuditController.php:67
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:68
+msgid "Database audit refreshed."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:21
+msgid "Autoload management requires WordPress 6.4 or newer."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:24
+msgid "Autoload management requires an InnoDB options table; this database remains read-only."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:27
+msgid "Autoload management requires a verified InnoDB options table."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:69
+msgid "The autoload change journal is unavailable. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:73
+msgid "The autoload change journal is invalid. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:114
+msgid "Options could not be listed. Please retry."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:127
+msgid "Critical WordPress or internal Perform option."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:127
+msgid "Unrecognized autoload policy."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:151
+msgid "This option cannot be changed."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:158
+msgid "The site autoload policy does not allow this change."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:164
+msgid "An atomic change could not be started."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:170
+msgid "The undo journal could not be created."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:177
+msgid "This option changed or the review expired. Refresh before trying again."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:180
+msgid "Unrecognized autoload policy. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:185
+msgid "Undo is stale or unavailable. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:189
+msgid "Invalid original policy. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:194
+msgid "This option already has the requested policy. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:197
+msgid "The undo journal is full. Undo an existing change before adding another."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:200
+msgid "This tracked option changed elsewhere. Its original undo record was preserved."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:213
+msgid "The option and undo record could not both be saved. No change was made."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:216
+msgid "The database did not confirm the change. Refresh to check its state."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:232
+msgid "Original autoload policy restored."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManager.php:232
+msgid "Autoload policy changed. The option value was not modified."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManagerController.php:23
+msgid "Permission or security check failed."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManagerController.php:38
+msgid "Options could not be loaded. Please retry."
+msgstr ""
+
+#: src/Admin/Settings/AutoloadOptionsManagerController.php:67
+msgid "The change could not be confirmed. Refresh before trying again."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:153
+msgid "The scheduled-task diagnostic could not be saved."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:223
+msgid "Large schedule detected"
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:224
+msgid "The bounded scan reached its event limit. Review the most frequent hooks with their extension owners."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:231
+msgid "Scheduled-task pressure needs review"
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:232
+msgid "Repeated overdue work or a dense upcoming cluster can add request latency. Confirm the responsible hooks and runner configuration before changing schedules."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:239
+msgid "Some scheduled work needs review"
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:240
+msgid "A small amount of due or clustered work can be normal. Refresh later and compare repeated snapshots before acting."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:246
+msgid "No immediate schedule pressure detected"
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:247
+msgid "The bounded local snapshot does not show overdue or densely clustered work."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:285
+#: assets/src/js/admin/CronPressurePanel.jsx:139
+msgid "Run the first scheduled-task check"
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAudit.php:286
+msgid "The check runs only when requested and does not change scheduled events."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAuditController.php:42
+msgid "The scheduled-task diagnostic could not be refreshed. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAuditController.php:49
+msgid "Scheduled-task diagnostic refreshed."
+msgstr ""
+
+#: src/Admin/Settings/CronPressureAuditController.php:66
+msgid "Scheduled-task diagnostic cleared."
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:90
+msgid "Site Inventory"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:91
+#: assets/src/js/admin/SiteInventoryPanel.jsx:207
+msgid "Database"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:92
+msgid "Admin Monitor"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:93
+msgid "Admin Assets"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:94
+msgid "Plugin Impact"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:95
+msgid "Scheduled Tasks"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:96
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:127
+msgid "Action Scheduler"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:97
+msgid "Cache Stats"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:98
+#: assets/src/js/admin/DiagnosticsPanel.jsx:21
+msgid "Runtime Diagnostics"
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:293
+msgid "Settings saved successfully."
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:301
+msgid "Unable to save the settings. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:316
+msgid "Settings data is invalid. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/Menu.php:330
+msgid "List settings are limited to 100 entries. Please reduce the list and try again."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:70
+#: src/Admin/Settings/RuntimeDiagnostics.php:84
+msgid "Page cache storage"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:71
+msgid "Page cache is disabled, so no cache storage is required yet."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:72
+msgid "Enable full-page cache when you are ready to test storage prerequisites."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:86
+msgid "Perform can use the cache storage location for generated HTML files."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:87
+msgid "Perform cannot confirm writable cache storage for generated HTML files."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:89
+#: src/Admin/Settings/RuntimeDiagnostics.php:111
+#: src/Admin/Settings/RuntimeDiagnostics.php:143
+#: src/Admin/Settings/RuntimeDiagnostics.php:214
+msgid "No action needed."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:90
+msgid "Ask your host to allow WordPress to write to its cache directory before relying on full-page cache."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:105
+msgid "Page cache drop-in"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:107
+msgid "A page-cache drop-in is present, so another cache layer may already be active."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:108
+msgid "No page-cache drop-in was detected."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:110
+msgid "Review host or plugin-level page caching before enabling overlapping cache behavior."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:127
+#: src/Admin/Settings/RuntimeDiagnostics.php:138
+msgid "Cache preload schedule"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:128
+msgid "Adaptive cache preload is disabled."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:129
+msgid "Enable preload only after page cache is working reliably."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:140
+msgid "The cache preload event is scheduled."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:141
+msgid "The cache preload event is not scheduled yet."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:144
+msgid "Save settings again or confirm WordPress cron is running on this site."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:160
+#: src/Admin/Settings/RuntimeDiagnostics.php:175
+msgid "Dynamic request exclusions"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:161
+msgid "Page cache is disabled, so dynamic request exclusions are not required yet."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:162
+msgid "Add exclusions before enabling page cache on sites with member areas, custom checkouts, or preview tokens."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:177
+msgid "Site-specific cache bypass rules are configured."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:178
+msgid "No site-specific cache bypass rules are configured."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:180
+msgid "Review bypass rules after adding new dynamic workflows."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:181
+msgid "Add path, query, or cookie exclusions for dynamic workflows before broad cache rollout."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:197
+#: src/Admin/Settings/RuntimeDiagnostics.php:209
+msgid "Menu cache theme support"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:198
+msgid "Menu cache is disabled."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:199
+msgid "Use menu cache primarily with classic themes that render menus through wp_nav_menu()."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:211
+msgid "The active theme is eligible for menu cache."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:212
+msgid "The active block theme is not expected to benefit from menu cache by default."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:215
+msgid "Leave menu cache disabled unless custom theme code opts in through the compatibility filter."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:231
+#: src/Admin/Settings/RuntimeDiagnostics.php:245
+msgid "CDN configuration"
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:232
+msgid "CDN rewriting is disabled."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:233
+msgid "Enable CDN rewriting only after confirming the CDN origin URL and included directories."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:247
+msgid "CDN rewriting has a valid CDN URL."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:248
+msgid "CDN rewriting is enabled but the CDN URL is missing or invalid."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:250
+msgid "Confirm included directories and exclusions before broad rollout."
+msgstr ""
+
+#: src/Admin/Settings/RuntimeDiagnostics.php:251
+msgid "Enter a full CDN URL with http or https before enabling CDN rewriting."
+msgstr ""
+
+#: src/Admin/Settings/SiteInventory.php:88
+msgid "The site inventory could not be saved."
+msgstr ""
+
+#: src/Admin/Settings/SiteInventory.php:173
+msgid "Installed extension"
+msgstr ""
+
+#: src/Admin/Settings/SiteInventory.php:214
+#: assets/src/js/admin/SiteInventoryPanel.jsx:229
+msgid "Active theme"
+msgstr ""
+
+#: src/Admin/Settings/SiteInventory.php:276
+msgid "Custom or extension"
+msgstr ""
+
+#: src/Admin/Settings/SiteInventoryController.php:75
+#: assets/src/js/admin/SiteInventoryPanel.jsx:99
+msgid "The site inventory could not be refreshed. Please try again."
+msgstr ""
+
+#: src/Admin/Settings/SiteInventoryController.php:81
+#: assets/src/js/admin/SiteInventoryPanel.jsx:92
+msgid "Site inventory refreshed."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:103
+msgid "This runtime matches Perform’s actively tested PHP range."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:105
+msgid "Review a supported PHP upgrade with your host before changing production."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:107
+msgid "This runtime is newer than Perform’s current automated PHP test matrix; verify compatibility before rollout."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:110
+msgid "PHP version"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:122
+#: src/Admin/Settings/SystemHealth.php:130
+msgid "WordPress memory limit"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:122
+#: src/Admin/Settings/SystemHealth.php:171
+#: src/Admin/Settings/SystemHealth.php:216
+#: src/Admin/Settings/SystemHealth.php:247
+#: src/Admin/Settings/SystemHealth.php:257
+#: assets/src/js/admin/SiteInventoryPanel.jsx:29
+#: assets/src/js/admin/SiteInventoryPanel.jsx:36
+#: assets/src/js/admin/SiteInventoryPanel.jsx:39
+#: assets/src/js/admin/SiteInventoryPanel.jsx:51
+#: assets/src/js/admin/SiteInventoryPanel.jsx:230
+#: assets/src/js/admin/SystemHealthPanel.jsx:8
+#: assets/src/js/admin/SystemHealthPanel.jsx:48
+msgid "Unavailable"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:122
+msgid "Confirm the effective WordPress memory limit with your host."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:127
+msgid "The configured limit provides reasonable headroom for typical administration."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:128
+msgid "Review memory pressure and hosting limits before increasing this value."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:141
+#: src/Admin/Settings/SystemHealth.php:149
+msgid "Maximum execution time"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:141
+msgid "Unlimited"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:141
+msgid "PHP does not impose a request execution-time limit."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:146
+msgid "The limit supports ordinary WordPress maintenance tasks."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:147
+msgid "Short limits can interrupt imports, updates, or maintenance; review with your host."
+msgstr ""
+
+#. translators: %d: Maximum execution time in seconds.
+#: src/Admin/Settings/SystemHealth.php:149
+#, php-format
+msgid "%d seconds"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:171
+msgid "The runtime did not expose OPcache status."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:177
+#: src/Admin/Settings/SystemHealth.php:284
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:290
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:177
+#: src/Modules/Assets/AssetsManager.php:242
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:290
+msgid "Disabled"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:179
+msgid "Compiled PHP code is cached by the runtime."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:179
+msgid "Ask your host whether OPcache can be enabled safely."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:193
+#: assets/src/js/admin/CleanupWorkspace.jsx:53
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:146
+msgid "Persistent object cache"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:194
+#: assets/src/js/admin/CleanupWorkspace.jsx:28
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:149
+msgid "Detected"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:194
+#: assets/src/js/admin/CleanupWorkspace.jsx:29
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:150
+msgid "Not detected"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:196
+msgid "WordPress is using an external object cache."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:196
+msgid "Busy or database-heavy sites may benefit; confirm support with your host first."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:215
+msgid "Database version"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:218
+msgid "Version detected locally; compatibility still depends on the database family and host."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:218
+msgid "Confirm the database version with your host."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:247
+msgid "HTTP and server"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:247
+msgid "This is a local runtime hint, not a public response-performance test."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:257
+#: src/Admin/Settings/SystemHealth.php:266
+msgid "Uploads directory"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:257
+msgid "WordPress did not expose upload-directory status."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:267
+msgid "Writable"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:267
+msgid "Needs review"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:269
+msgid "WordPress reports that media storage is writable."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:269
+msgid "Review media storage permissions with your host; the filesystem path is intentionally hidden."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:283
+msgid "Debug logging"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:284
+msgid "Not enabled"
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:286
+msgid "Confirm logging is intentional and monitor its size on production sites."
+msgstr ""
+
+#: src/Admin/Settings/SystemHealth.php:286
+msgid "Perform does not expose or read any debug-log path or contents."
 msgstr ""
 
 #: src/Includes/Helpers.php:273
@@ -121,6 +842,7 @@ msgid "CDN"
 msgstr ""
 
 #: src/Includes/Helpers.php:277
+#: assets/src/js/admin/navigation.js:5
 msgid "Cache"
 msgstr ""
 
@@ -141,11 +863,11 @@ msgid "Configure general performance settings for your WordPress site."
 msgstr ""
 
 #: src/Includes/Helpers.php:315
-msgid "Force SSL"
+msgid "Redirect visitors to HTTPS"
 msgstr ""
 
 #: src/Includes/Helpers.php:316
-msgid "Enabling this will force all traffic to use SSL."
+msgid "Redirect public page requests from HTTP to HTTPS. Check that your site works over HTTPS before turning this on."
 msgstr ""
 
 #: src/Includes/Helpers.php:327
@@ -153,7 +875,7 @@ msgid "Enable Menu Cache"
 msgstr ""
 
 #: src/Includes/Helpers.php:328
-msgid "Enabling this will cache your menu items for better performance."
+msgid "Reuse the HTML for navigation menus instead of rebuilding them on each eligible page request."
 msgstr ""
 
 #: src/Includes/Helpers.php:341
@@ -161,15 +883,15 @@ msgid "Frontend Optimization"
 msgstr ""
 
 #: src/Includes/Helpers.php:342
-msgid "Remove unnecessary frontend scripts and tags that add extra requests or bytes to every page. These optimizations reduce file requests, improve cacheability, and clean up redundant page elements."
+msgid "Choose which scripts, styles, and metadata WordPress includes on your public pages."
 msgstr ""
 
 #: src/Includes/Helpers.php:347
-msgid "Disable Emoji's"
+msgid "Disable Emojis"
 msgstr ""
 
 #: src/Includes/Helpers.php:348
-msgid "Prevents WordPress from loading the emoji detection script and related styles, reducing one extra HTTP request."
+msgid "Remove WordPress emoji support scripts and styles. Devices can still display the emoji they support."
 msgstr ""
 
 #: src/Includes/Helpers.php:359
@@ -177,7 +899,7 @@ msgid "Disable Embeds"
 msgstr ""
 
 #: src/Includes/Helpers.php:360
-msgid "Removes the WordPress Embed script (wp-embed.min.js) used for embedding posts and media across sites."
+msgid "Turn off WordPress embed discovery and related scripts. Check any posts or sites that rely on embedded previews."
 msgstr ""
 
 #: src/Includes/Helpers.php:371
@@ -185,7 +907,7 @@ msgid "Remove Query Strings"
 msgstr ""
 
 #: src/Includes/Helpers.php:372
-msgid "Strips version query strings from static resources (?ver=) to improve caching efficiency on CDNs and browsers."
+msgid "Remove the version parameter and anything after it from public script and stylesheet URLs. Visitors may keep an older file after an update."
 msgstr ""
 
 #: src/Includes/Helpers.php:383
@@ -193,7 +915,7 @@ msgid "Remove jQuery Migrate"
 msgstr ""
 
 #: src/Includes/Helpers.php:384
-msgid "Prevents loading of the legacy jquery-migrate.min.js file, used mainly for backward compatibility with outdated scripts."
+msgid "Stop loading jQuery Migrate on public pages. Test older themes and plugins that rely on it."
 msgstr ""
 
 #: src/Includes/Helpers.php:395
@@ -241,7 +963,7 @@ msgid "Network Requests and Endpoints"
 msgstr ""
 
 #: src/Includes/Helpers.php:456
-msgid "Disable unused services that generate background or external HTTP requests. Ideal for sites that don't rely on remote publishing or REST-based integrations."
+msgid "Control XML-RPC publishing and REST API discovery links. Check which integrations your site uses first."
 msgstr ""
 
 #: src/Includes/Helpers.php:461
@@ -265,7 +987,7 @@ msgid "Feed and Discovery Optimization"
 msgstr ""
 
 #: src/Includes/Helpers.php:486
-msgid "Stop generating feed files and related discovery tags that most modern sites don't need. Helps reduce crawl requests and prevents unnecessary feed generation."
+msgid "Choose whether readers can subscribe to feeds and whether browsers can discover them."
 msgstr ""
 
 #: src/Includes/Helpers.php:491
@@ -273,7 +995,7 @@ msgid "Disable RSS Feeds"
 msgstr ""
 
 #: src/Includes/Helpers.php:492
-msgid "Disables WordPress-generated RSS feeds and redirects feed URLs back to the homepage."
+msgid "Show a feed-unavailable message instead of a feed. Subscribers will no longer receive updates."
 msgstr ""
 
 #: src/Includes/Helpers.php:503
@@ -289,7 +1011,7 @@ msgid "Editor and Backend Performance"
 msgstr ""
 
 #: src/Includes/Helpers.php:516
-msgid "Limit WordPress background activity during content editing to reduce CPU and database usage. These controls keep your admin fast, reduce CPU cycles, and optimize database performance."
+msgid "Adjust background requests, revisions, and autosaves. These changes can affect people editing posts."
 msgstr ""
 
 #: src/Includes/Helpers.php:521
@@ -305,14 +1027,16 @@ msgid "Disable Password Strength Meter"
 msgstr ""
 
 #: src/Includes/Helpers.php:534
-msgid "Prevents loading of the password strength meter script (zxcvbn.js) on non-essential admin pages."
+msgid "Stop loading the WordPress password strength meter. Check password forms on your site and in the admin before enabling."
 msgstr ""
 
 #: src/Includes/Helpers.php:545
 msgid "Disable Heartbeat"
 msgstr ""
 
-#: src/Includes/Helpers.php:547, src/Includes/Helpers.php:564, src/Includes/Helpers.php:582, src/Includes/Helpers.php:608
+#: src/Includes/Helpers.php:547
+#: src/Includes/Helpers.php:582
+#: src/Includes/Helpers.php:608
 msgid "Default"
 msgstr ""
 
@@ -333,7 +1057,7 @@ msgid "Heartbeat Frequency"
 msgstr ""
 
 #: src/Includes/Helpers.php:564
-msgid "15 Seconds"
+msgid "WordPress default"
 msgstr ""
 
 #: src/Includes/Helpers.php:565
@@ -349,7 +1073,7 @@ msgid "60 Seconds"
 msgstr ""
 
 #: src/Includes/Helpers.php:569
-msgid "Adjusts how often the Heartbeat API runs (lower frequency = fewer background requests)."
+msgid "A longer interval sends fewer background requests. The default leaves WordPress in control."
 msgstr ""
 
 #: src/Includes/Helpers.php:580
@@ -384,7 +1108,8 @@ msgstr ""
 msgid "4 Minutes"
 msgstr ""
 
-#: src/Includes/Helpers.php:612, src/Includes/Helpers.php:747
+#: src/Includes/Helpers.php:612
+#: src/Includes/Helpers.php:748
 msgid "5 Minutes"
 msgstr ""
 
@@ -405,7 +1130,7 @@ msgid "Enable Assets Manager"
 msgstr ""
 
 #: src/Includes/Helpers.php:634
-msgid "Enabling this will allow you to manage your assets more effectively."
+msgid "Choose which scripts and styles to unload on specific pages using the Assets Manager."
 msgstr ""
 
 #: src/Includes/Helpers.php:645
@@ -413,7 +1138,7 @@ msgid "DNS Prefetch"
 msgstr ""
 
 #: src/Includes/Helpers.php:646
-msgid "Resolve domain names before a user clicks. Format: //domain.tld (one per line)"
+msgid "Ask browsers to look up external domains early. Enter one domain per line, for example //cdn.example.com."
 msgstr ""
 
 #: src/Includes/Helpers.php:657
@@ -421,7 +1146,7 @@ msgid "Preconnect"
 msgstr ""
 
 #: src/Includes/Helpers.php:658
-msgid "Establish a connection to another origin before a user clicks. Format: //domain.tld (one per line)"
+msgid "Ask browsers to connect early to servers your pages use. Enter one origin per line, for example https://cdn.example.com."
 msgstr ""
 
 #: src/Includes/Helpers.php:671
@@ -437,7 +1162,7 @@ msgid "Enable CDN"
 msgstr ""
 
 #: src/Includes/Helpers.php:678
-msgid "Enabling this will allow you to use a CDN for your static assets."
+msgid "Rewrite eligible file URLs to use the CDN address below."
 msgstr ""
 
 #: src/Includes/Helpers.php:689
@@ -445,7 +1170,7 @@ msgid "CDN URL"
 msgstr ""
 
 #: src/Includes/Helpers.php:690
-msgid "Enter the URL of your CDN provider."
+msgid "Enter the address that serves your files, for example https://cdn.example.com."
 msgstr ""
 
 #: src/Includes/Helpers.php:701
@@ -480,396 +1205,226 @@ msgstr ""
 msgid "Caches full HTML responses for anonymous visitors."
 msgstr ""
 
-#: src/Includes/Helpers.php:745
-msgid "Cache TTL"
+#: src/Includes/Helpers.php:746
+msgid "Cache lifetime"
 msgstr ""
 
-#: src/Includes/Helpers.php:748, src/Includes/Helpers.php:767
+#: src/Includes/Helpers.php:749
+#: src/Includes/Helpers.php:769
 msgid "15 Minutes"
 msgstr ""
 
-#: src/Includes/Helpers.php:749, src/Includes/Helpers.php:768
+#: src/Includes/Helpers.php:750
+#: src/Includes/Helpers.php:770
 msgid "30 Minutes"
 msgstr ""
 
-#: src/Includes/Helpers.php:750, src/Includes/Helpers.php:769
+#: src/Includes/Helpers.php:751
+#: src/Includes/Helpers.php:771
 msgid "1 Hour"
 msgstr ""
 
-#: src/Includes/Helpers.php:751, src/Includes/Helpers.php:770
+#: src/Includes/Helpers.php:752
+#: src/Includes/Helpers.php:772
 msgid "6 Hours"
 msgstr ""
 
-#: src/Includes/Helpers.php:752, src/Includes/Helpers.php:772
+#: src/Includes/Helpers.php:753
+#: src/Includes/Helpers.php:774
 msgid "24 Hours"
 msgstr ""
 
-#: src/Includes/Helpers.php:754
+#: src/Includes/Helpers.php:755
 msgid "How long a page remains fresh before becoming stale."
 msgstr ""
 
-#: src/Includes/Helpers.php:765
-msgid "Stale Revalidate Window"
+#: src/Includes/Helpers.php:767
+msgid "Serve expired pages for"
 msgstr ""
 
-#: src/Includes/Helpers.php:771
+#: src/Includes/Helpers.php:773
 msgid "12 Hours"
 msgstr ""
 
-#: src/Includes/Helpers.php:774
-msgid "Serve stale pages while refreshing them in the background."
+#: src/Includes/Helpers.php:776
+msgid "After a cached page expires, choose how long visitors can receive the previous copy while it refreshes."
 msgstr ""
 
-#: src/Includes/Helpers.php:785
+#: src/Includes/Helpers.php:787
 msgid "Separate Query Params"
 msgstr ""
 
-#: src/Includes/Helpers.php:786
-msgid "Comma-separated query keys that should generate separate cache entries. Tracking params are ignored automatically."
+#: src/Includes/Helpers.php:788
+msgid "Comma-separated query keys that should generate separate cache entries. When this list is set, other query keys share the same cache entry. Use query bypass rules for dynamic requests. Tracking params are ignored automatically."
 msgstr ""
 
-#: src/Includes/Helpers.php:797
+#: src/Includes/Helpers.php:799
 msgid "Bypass Exact Paths"
 msgstr ""
 
-#: src/Includes/Helpers.php:798
+#: src/Includes/Helpers.php:800
 msgid "One URL path per line that should bypass full-page cache exactly, such as /account/dashboard."
 msgstr ""
 
-#: src/Includes/Helpers.php:811
+#: src/Includes/Helpers.php:813
 msgid "Bypass Path Prefixes"
 msgstr ""
 
-#: src/Includes/Helpers.php:812
+#: src/Includes/Helpers.php:814
 msgid "One URL path prefix per line that should bypass full-page cache, such as /checkout or /private."
 msgstr ""
 
-#: src/Includes/Helpers.php:825
+#: src/Includes/Helpers.php:827
 msgid "Bypass Query Keys"
 msgstr ""
 
-#: src/Includes/Helpers.php:826
+#: src/Includes/Helpers.php:828
 msgid "Query keys that should bypass cache reads and writes entirely. This is separate from query keys that create separate cache entries."
 msgstr ""
 
-#: src/Includes/Helpers.php:839
+#: src/Includes/Helpers.php:841
 msgid "Bypass Cookie Names"
 msgstr ""
 
-#: src/Includes/Helpers.php:840
+#: src/Includes/Helpers.php:842
 msgid "Cookie names that should bypass cache reads and writes. Cookie values are never needed for matching."
 msgstr ""
 
-#: src/Includes/Helpers.php:853
+#: src/Includes/Helpers.php:855
 msgid "Bypass Cookie Prefixes"
 msgstr ""
 
-#: src/Includes/Helpers.php:854
+#: src/Includes/Helpers.php:856
 msgid "Cookie name prefixes that should bypass cache reads and writes, such as wp-postpass_ or custom_session_."
 msgstr ""
 
-#: src/Includes/Helpers.php:867
+#: src/Includes/Helpers.php:869
 msgid "Preload and Observability"
 msgstr ""
 
-#: src/Includes/Helpers.php:868
+#: src/Includes/Helpers.php:870
 msgid "Warm cache from sitemaps and monitor cache effectiveness."
 msgstr ""
 
-#: src/Includes/Helpers.php:873
+#: src/Includes/Helpers.php:875
 msgid "Enable Adaptive Preloader"
 msgstr ""
 
-#: src/Includes/Helpers.php:874
+#: src/Includes/Helpers.php:876
 msgid "Preloads cache from sitemap and high-miss URLs using adaptive request rate."
 msgstr ""
 
-#: src/Includes/Helpers.php:885
+#: src/Includes/Helpers.php:888
 msgid "Slow Request Threshold"
 msgstr ""
 
-#: src/Includes/Helpers.php:887
+#: src/Includes/Helpers.php:890
 msgid "500ms"
 msgstr ""
 
-#: src/Includes/Helpers.php:888
+#: src/Includes/Helpers.php:891
 msgid "800ms"
 msgstr ""
 
-#: src/Includes/Helpers.php:889
+#: src/Includes/Helpers.php:892
 msgid "1200ms"
 msgstr ""
 
-#: src/Includes/Helpers.php:890
+#: src/Includes/Helpers.php:893
 msgid "2000ms"
 msgstr ""
 
-#: src/Includes/Helpers.php:892
-msgid "Tracks uncached requests slower than this value in observability stats."
+#: src/Includes/Helpers.php:895
+msgid "Show uncached requests that exceed this time in the cache activity report."
 msgstr ""
 
-#: src/Includes/Helpers.php:903
+#: src/Includes/Helpers.php:906
 msgid "Cloudflare"
 msgstr ""
 
-#: src/Includes/Helpers.php:904
+#: src/Includes/Helpers.php:907
 msgid "Sync local cache purge events to Cloudflare (free-tier friendly)."
 msgstr ""
 
-#: src/Includes/Helpers.php:909
+#: src/Includes/Helpers.php:912
 msgid "Enable Cloudflare Cache Sync"
 msgstr ""
 
-#: src/Includes/Helpers.php:910
+#: src/Includes/Helpers.php:913
 msgid "Purge Cloudflare URLs when Perform purges local cache."
 msgstr ""
 
-#: src/Includes/Helpers.php:921
+#: src/Includes/Helpers.php:924
 msgid "Cloudflare Zone ID"
 msgstr ""
 
-#: src/Includes/Helpers.php:922
+#: src/Includes/Helpers.php:925
 msgid "Your Cloudflare Zone ID."
 msgstr ""
 
-#: src/Includes/Helpers.php:933
+#: src/Includes/Helpers.php:936
 msgid "Cloudflare API Token"
 msgstr ""
 
-#: src/Includes/Helpers.php:934
+#: src/Includes/Helpers.php:937
 msgid "API token with Zone:Cache Purge permission."
 msgstr ""
 
-#: src/Includes/Helpers.php:947
+#: src/Includes/Helpers.php:950
 msgid "Advanced Settings"
 msgstr ""
 
-#: src/Includes/Helpers.php:948
+#: src/Includes/Helpers.php:951
 msgid "Settings for advanced configurations."
 msgstr ""
 
-#: src/Includes/Helpers.php:953
-msgid "Remove Data on Uninstall"
+#: src/Includes/Helpers.php:956
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:87
+msgid "Admin Performance Monitor"
 msgstr ""
 
-#: src/Includes/Helpers.php:954
-msgid "Enabling this will remove all plugin data upon uninstallation."
+#: src/Includes/Helpers.php:957
+msgid "Record timing, memory use, and database query counts for sampled admin requests on this site."
 msgstr ""
 
-#: src/Includes/Helpers.php:967
-msgid "WooCommerce Settings"
+#: src/Includes/Helpers.php:962
+msgid "Admin Asset Audit"
+msgstr ""
+
+#: src/Includes/Helpers.php:963
+msgid "Temporarily inventory script and style handles across sampled WordPress admin screens without disabling anything."
 msgstr ""
 
 #: src/Includes/Helpers.php:968
+msgid "Remove Data on Uninstall"
+msgstr ""
+
+#: src/Includes/Helpers.php:969
+msgid "Delete Perform settings and stored reports when you uninstall the plugin. Deactivating it does not delete them."
+msgstr ""
+
+#: src/Includes/Helpers.php:982
+msgid "WooCommerce Settings"
+msgstr ""
+
+#: src/Includes/Helpers.php:983
 msgid "Settings specific to WooCommerce."
 msgstr ""
 
-#: src/Includes/Helpers.php:973
+#: src/Includes/Helpers.php:988
 msgid "Enable WooCommerce Manager"
 msgstr ""
 
-#: src/Includes/Helpers.php:974
-msgid "Enabling this will allow you to manage WooCommerce specific settings."
+#: src/Includes/Helpers.php:989
+msgid "Saved for compatibility. This switch does not turn on WooCommerce optimizations."
 msgstr ""
 
-#: src/Includes/Helpers.php:985
+#: src/Includes/Helpers.php:1000
 msgid "Enable WooCommerce Cache"
 msgstr ""
 
-#: src/Includes/Helpers.php:986
-msgid "Enabling this will cache WooCommerce pages for better performance."
-msgstr ""
-
-#: src/Admin/Settings/Api.php:48
-msgid "Save Settings"
-msgstr ""
-
-#: src/Admin/Settings/Api.php:52
-msgid "Saving..."
-msgstr ""
-
-#: src/Admin/Settings/Api.php:145
-msgid "Learn more"
-msgstr ""
-
-#: src/Admin/Settings/DashboardPayload.php:105
-msgid "Dashboard, diagnostics, cache, and Assets Manager work in 1.7.0 remains release-candidate content until the owner approves publication."
-msgstr ""
-
-#: src/Admin/Settings/DashboardPayload.php:106
-msgid "Runtime diagnostics summarize cache, CDN, menu cache, and dynamic request prerequisites without writing new tracking data."
-msgstr ""
-
-#: src/Admin/Settings/DashboardPayload.php:107
-msgid "Assets Manager summary reports configured rule coverage, not historical byte savings."
-msgstr ""
-
-#: src/Admin/Settings/Menu.php:55
-msgid "Cache Stats"
-msgstr ""
-
-#: src/Admin/Settings/Menu.php:109
-msgid "Insufficient permissions."
-msgstr ""
-
-#: src/Admin/Settings/Menu.php:120
-msgid "Security check failed."
-msgstr ""
-
-#: src/Admin/Settings/Menu.php:236
-msgid "Unable to save the settings. Please try again."
-msgstr ""
-
-#: src/Admin/Settings/Menu.php:228
-msgid "Settings saved successfully."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:69, src/Admin/Settings/RuntimeDiagnostics.php:82
-msgid "Page cache storage"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:70
-msgid "Page cache is disabled, so no cache storage is required yet."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:71
-msgid "Enable full-page cache when you are ready to test storage prerequisites."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:84
-msgid "Perform can use the cache storage location for generated HTML files."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:85
-msgid "Perform cannot confirm writable cache storage for generated HTML files."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:87, src/Admin/Settings/RuntimeDiagnostics.php:108, src/Admin/Settings/RuntimeDiagnostics.php:138, src/Admin/Settings/RuntimeDiagnostics.php:205
-msgid "No action needed."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:88
-msgid "Ask your host to allow WordPress to write to its cache directory before relying on full-page cache."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:102
-msgid "Page cache drop-in"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:104
-msgid "A page-cache drop-in is present, so another cache layer may already be active."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:105
-msgid "No page-cache drop-in was detected."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:107
-msgid "Review host or plugin-level page caching before enabling overlapping cache behavior."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:123, src/Admin/Settings/RuntimeDiagnostics.php:133
-msgid "Cache preload schedule"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:124
-msgid "Adaptive cache preload is disabled."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:125
-msgid "Enable preload only after page cache is working reliably."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:135
-msgid "The cache preload event is scheduled."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:136
-msgid "The cache preload event is not scheduled yet."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:139
-msgid "Save settings again or confirm WordPress cron is running on this site."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:154, src/Admin/Settings/RuntimeDiagnostics.php:168
-msgid "Dynamic request exclusions"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:155
-msgid "Page cache is disabled, so dynamic request exclusions are not required yet."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:156
-msgid "Add exclusions before enabling page cache on sites with member areas, custom checkouts, or preview tokens."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:170
-msgid "Site-specific cache bypass rules are configured."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:171
-msgid "No site-specific cache bypass rules are configured."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:173
-msgid "Review bypass rules after adding new dynamic workflows."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:174
-msgid "Add path, query, or cookie exclusions for dynamic workflows before broad cache rollout."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:189, src/Admin/Settings/RuntimeDiagnostics.php:200
-msgid "Menu cache theme support"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:190
-msgid "Menu cache is disabled."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:191
-msgid "Use menu cache primarily with classic themes that render menus through wp_nav_menu()."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:202
-msgid "The active theme is eligible for menu cache."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:203
-msgid "The active block theme is not expected to benefit from menu cache by default."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:206
-msgid "Leave menu cache disabled unless custom theme code opts in through the compatibility filter."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:221, src/Admin/Settings/RuntimeDiagnostics.php:234
-msgid "CDN configuration"
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:222
-msgid "CDN rewriting is disabled."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:223
-msgid "Enable CDN rewriting only after confirming the CDN origin URL and included directories."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:236
-msgid "CDN rewriting has a valid CDN URL."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:237
-msgid "CDN rewriting is enabled but the CDN URL is missing or invalid."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:239
-msgid "Confirm included directories and exclusions before broad rollout."
-msgstr ""
-
-#: src/Admin/Settings/RuntimeDiagnostics.php:240
-msgid "Enter a full CDN URL with http or https before enabling CDN rewriting."
+#: src/Includes/Helpers.php:1001
+msgid "Saved for compatibility. To manage page caching, use the Cache tab."
 msgstr ""
 
 #: src/Modules/Assets/AssetsManager.php:233
@@ -896,7 +1451,8 @@ msgstr ""
 msgid "Themes"
 msgstr ""
 
-#: src/Modules/Assets/AssetsManager.php:239, src/Modules/Assets/AssetsManager.php:657
+#: src/Modules/Assets/AssetsManager.php:239
+#: src/Modules/Assets/AssetsManager.php:657
 msgid "Other"
 msgstr ""
 
@@ -904,12 +1460,9 @@ msgstr ""
 msgid "JS"
 msgstr ""
 
-#: src/Modules/Assets/AssetsManager.php:241, src/Modules/Assets/AssetsManager.php:292
+#: src/Modules/Assets/AssetsManager.php:241
+#: src/Modules/Assets/AssetsManager.php:292
 msgid "CSS"
-msgstr ""
-
-#: src/Modules/Assets/AssetsManager.php:242
-msgid "Disabled"
 msgstr ""
 
 #: src/Modules/Assets/AssetsManager.php:256
@@ -968,16 +1521,18 @@ msgstr ""
 msgid "No assets match the current scan filter."
 msgstr ""
 
-#: src/Modules/Assets/AssetsManager.php:658
-msgid "WordPress core, CDN, and uncategorized assets"
-msgstr ""
-
 #. translators: %d: number of assets.
-#: src/Modules/Assets/AssetsManager.php:663, src/Modules/Assets/AssetsManager.php:642
+#: src/Modules/Assets/AssetsManager.php:642
+#: src/Modules/Assets/AssetsManager.php:663
+#, php-format
 msgid "%d detected asset"
 msgid_plural "%d detected assets"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/Modules/Assets/AssetsManager.php:658
+msgid "WordPress core, CDN, and uncategorized assets"
+msgstr ""
 
 #: src/Modules/Assets/AssetsManager.php:677
 msgid "Handle"
@@ -992,10 +1547,13 @@ msgid "Size"
 msgstr ""
 
 #: src/Modules/Assets/AssetsManager.php:686
+#: assets/src/js/admin/SiteInventoryPanel.jsx:315
 msgid "Status"
 msgstr ""
 
 #: src/Modules/Assets/AssetsManager.php:689
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:36
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:273
 msgid "Actions"
 msgstr ""
 
@@ -1011,7 +1569,8 @@ msgstr ""
 msgid "All assets in this group have been disabled. Enable the group again to manage individual assets."
 msgstr ""
 
-#: src/Modules/Assets/AssetsManager.php:823, src/Modules/Assets/AssetsManager.php:917
+#: src/Modules/Assets/AssetsManager.php:823
+#: src/Modules/Assets/AssetsManager.php:917
 msgid "Current URL"
 msgstr ""
 
@@ -1043,134 +1602,2067 @@ msgstr ""
 msgid "No feed available, please visit the homepage!"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:221
+#: src/Modules/Cache/PageCache.php:236
 msgid "Every 5 minutes (Perform Cache)"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:746, src/Modules/Cache/PageCache.php:814
+#: src/Modules/Cache/PageCache.php:835
+#: src/Modules/Cache/PageCache.php:903
 msgid "Perform Cache Observability"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:747
+#: src/Modules/Cache/PageCache.php:836
 msgid "Perform Cache Stats"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:768, src/Modules/Cache/PageCache.php:793
+#: src/Modules/Cache/PageCache.php:857
+#: src/Modules/Cache/PageCache.php:882
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:815
+#: src/Modules/Cache/PageCache.php:904
 msgid "Live cache effectiveness and warmup health metrics."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:817
+#: src/Modules/Cache/PageCache.php:906
 msgid "The local page-cache generation has been invalidated."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:821
+#: src/Modules/Cache/PageCache.php:910
 msgid "Cloudflare URL cleanup is pending."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:825
+#: src/Modules/Cache/PageCache.php:914
 msgid "Some Cloudflare URL cleanup batches need a manual retry."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:833
+#: src/Modules/Cache/PageCache.php:922
 msgid "Purge Site Page Cache"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:836
+#. translators: 1: Pending cleanup count, 2: Retryable failure count, 3: Old-credential residual count.
+#: src/Modules/Cache/PageCache.php:925
+#, php-format
 msgid "Cloudflare cleanup: %1$d pending, %2$d retryable failures, %3$d old-credential residuals."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:842
+#: src/Modules/Cache/PageCache.php:931
 msgid "Retry Failed Cloudflare Cleanup"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:849
+#: src/Modules/Cache/PageCache.php:938
 msgid "After purging the old Cloudflare zone externally, acknowledge the residual to retire the old token-free queue and allow local cache cleanup."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:850
+#: src/Modules/Cache/PageCache.php:939
 msgid "Acknowledge External Cloudflare Purge"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:856
+#: src/Modules/Cache/PageCache.php:945
 msgid "Cache Hit Ratio"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:857
+#: src/Modules/Cache/PageCache.php:946
 msgid "Hits"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:858
+#: src/Modules/Cache/PageCache.php:947
 msgid "Stale Hits"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:859, src/Modules/Cache/PageCache.php:868
+#: src/Modules/Cache/PageCache.php:948
+#: src/Modules/Cache/PageCache.php:957
 msgid "Misses"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:860, src/Modules/Cache/PageCache.php:871
+#: src/Modules/Cache/PageCache.php:949
+#: src/Modules/Cache/PageCache.php:960
 msgid "Bypasses"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:861
+#: src/Modules/Cache/PageCache.php:950
 msgid "Lock Waits"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:862
+#: src/Modules/Cache/PageCache.php:951
 msgid "Preload Queue Size"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:863
+#: src/Modules/Cache/PageCache.php:952
 msgid "Preload Requests"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:867
+#: src/Modules/Cache/PageCache.php:956
 msgid "Top Missed URLs"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:870
+#: src/Modules/Cache/PageCache.php:959
 msgid "Bypass Reasons"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:871
+#: src/Modules/Cache/PageCache.php:960
 msgid "Reason"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:873
+#: src/Modules/Cache/PageCache.php:962
 msgid "Slow Uncached URLs (ms)"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:874
+#: src/Modules/Cache/PageCache.php:963
 msgid "Render Time (ms)"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:890
+#: src/Modules/Cache/PageCache.php:979
 msgid "No data yet."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:895
+#: src/Modules/Cache/PageCache.php:984
 msgid "URL"
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:1040
+#: src/Modules/Cache/PageCache.php:1129
 msgid "You are not allowed to purge the page cache."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:1061
+#: src/Modules/Cache/PageCache.php:1150
 msgid "You are not allowed to export cache activity."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:1076
+#: src/Modules/Cache/PageCache.php:1165
 msgid "You are not allowed to clear cache activity."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:1103
+#: src/Modules/Cache/PageCache.php:1192
 msgid "You are not allowed to acknowledge Cloudflare cleanup."
 msgstr ""
 
-#: src/Modules/Cache/PageCache.php:1114
+#: src/Modules/Cache/PageCache.php:1203
 msgid "You are not allowed to retry Cloudflare cleanup."
+msgstr ""
+
+#: src/Modules/Cache/PageCache.php:2422
+msgid "Perform could not remove older page-cache files. Ask your site administrator to remove the old Perform page cache before relying on the upgraded cache."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:10
+msgid "Less than one hour"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:15
+#, js-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days.
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:19
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:35
+msgid "Name"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:68
+#: assets/src/js/admin/CronPressurePanel.jsx:16
+msgid "Refresh check"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:68
+#: assets/src/js/admin/CronPressurePanel.jsx:16
+msgid "Run check"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:70
+msgid "Checking queue…"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:79
+#: assets/src/js/admin/CronPressurePanel.jsx:28
+msgid "Clearing the saved diagnostic…"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:80
+msgid "Checking the Action Scheduler queue…"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:96
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:104
+msgid "The Action Scheduler diagnostic could not be updated."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:115
+msgid "Clear the saved Action Scheduler diagnostic? No queued actions will be changed."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:126
+msgid "Background queues"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:129
+msgid "Review queue pressure used by commerce and other extensions without reading action arguments or changing queued work."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:160
+#: assets/src/js/admin/CronPressurePanel.jsx:110
+msgid "Clear snapshot"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:167
+msgid "Read-only and private"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:169
+msgid "Perform stores aggregate queue counts for one hour. It does not read action arguments, payloads, or log messages, and it never runs, cancels, or deletes queued work."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:188
+msgid "Run the first queue check"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:190
+msgid "The check starts only when requested and saves aggregate counts for this site."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:201
+msgid "Action Scheduler is not available"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:203
+msgid "No Action Scheduler actions table was found for this site. There is no queue to inspect."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:216
+msgid "Action Scheduler queue summary"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:219
+msgid "Pending"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:223
+msgid "Running"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:227
+msgid "Failed"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:231
+msgid "Complete"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:235
+msgid "Canceled"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:241
+msgid "Oldest pending action"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:245
+msgid "None pending"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:249
+msgid "Stored actions"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:253
+msgid "Stored log rows"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:256
+#: assets/src/js/admin/SiteInventoryPanel.jsx:16
+msgid "Not available"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:262
+msgid "Counts describe the current queue, not whether a hook is harmful. Compare repeated snapshots and consult the responsible extension before changing retention or runner settings."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:268
+msgid "Failed-action trend is not shown because deriving it reliably would require reading or interpreting private log messages."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:275
+msgid "Largest hooks"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:276
+msgid "Aggregate counts only; action arguments are never read."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:278
+msgid "No hook counts were returned."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:281
+msgid "Largest groups"
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:282
+msgid "Group names and aggregate counts only."
+msgstr ""
+
+#: assets/src/js/admin/ActionSchedulerPanel.jsx:284
+msgid "No group counts were returned."
+msgstr ""
+
+#. translators: %s: number of captured assets.
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:11
+#, js-format
+msgid "%s captured assets"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:24
+msgid "Clear the collected admin asset audit?"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:28
+msgid "Clearing admin asset audit…"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:40
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:47
+msgid "Admin asset audit could not be cleared."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:58
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:86
+msgid "Private admin diagnostics"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:59
+msgid "Admin asset audit"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:61
+msgid "See which scripts and styles recur across sampled WordPress admin screens."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:75
+msgid "Clear audit"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:83
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:111
+msgid "Open measurement settings"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:89
+msgid "Inventory only — nothing is disabled"
+msgstr ""
+
+#. translators: 1: screen limit, 2: asset limit, 3: retention in days.
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:93
+#, js-format
+msgid "Perform stores handles and likely source labels for up to %1$s screens and %2$s assets per screen for %3$s days. URLs, query strings, nonces, and user data are not stored."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:117
+msgid "Audit mode is off"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:119
+msgid "Disabled mode registers no asset-capture hooks and writes no audit data."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:130
+msgid "Visit a few admin screens"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:132
+msgid "Perform records the final script and style queues as you use WordPress admin normally."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:145
+msgid "Repeated across admin screens"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:147
+msgid "Repeated presence is a review signal, not proof that an asset is unnecessary or safe to disable."
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:159
+msgid "Asset"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:160
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:172
+msgid "Likely source"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:161
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:173
+#: assets/src/js/admin/PluginImpactPanel.jsx:150
+#: assets/src/js/admin/PluginImpactPanel.jsx:166
+msgid "Screens"
+msgstr ""
+
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:162
+#: assets/src/js/admin/AdminAssetAuditPanel.jsx:174
+msgid "Confidence"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:24
+msgid "Admin page"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:25
+msgid "AJAX"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:26
+msgid "REST"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:27
+msgid "Cron-adjacent"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:31
+msgid "Slow request"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:32
+msgid "High memory"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:33
+msgid "High query count"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:45
+msgid "Clear all collected admin performance aggregates?"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:50
+msgid "Clearing admin performance data…"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:63
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:75
+msgid "Admin performance data could not be cleared."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:89
+msgid "Find repeated slow WordPress admin contexts using bounded aggregate timing, peak memory, and query-count evidence."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:103
+msgid "Clear collected data"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:117
+msgid "Aggregate-only and per site"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:119
+msgid "Perform keeps up to 50 contexts for 14 days. It does not store full URLs, query arguments, request payloads, IP addresses, usernames, emails, or query text, and it does not enable SAVEQUERIES."
+msgstr ""
+
+#. translators: 1: duration in milliseconds, 2: memory size, 3: query count.
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:127
+#, js-format
+msgid "Review thresholds: %1$s ms duration, %2$s peak memory, or %3$s queries."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:148
+msgid "Monitoring is off"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:150
+msgid "Disabled mode registers no request-capture hooks and performs no report writes."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:162
+msgid "Collecting the first admin contexts"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:164
+msgid "Use WordPress admin normally, then return here to review aggregate evidence."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:177
+msgid "Measured admin contexts"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:179
+msgid "Sorted by worst observed duration. A threshold is a review signal, not a root-cause diagnosis."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:188
+msgid "How to investigate"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:190
+msgid "Reproduce the same workflow, compare repeated samples, and use a dedicated profiler before changing plugin or query behavior."
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:200
+msgid "Context"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:201
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:218
+msgid "Requests"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:202
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:219
+msgid "Duration"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:203
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:225
+msgid "Peak memory"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:204
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:228
+msgid "Queries"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:205
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:229
+msgid "Guidance"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:222
+msgid "average"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:232
+#: assets/src/js/admin/DashboardPanel.jsx:17
+#: assets/src/js/admin/InsightsWorkspace.jsx:145
+#: assets/src/js/admin/SystemHealthPanel.jsx:6
+msgid "Review"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:233
+#: assets/src/js/admin/DashboardPanel.jsx:18
+msgid "Observing"
+msgstr ""
+
+#: assets/src/js/admin/AdminPerformanceMonitorPanel.jsx:240
+msgid "Below current review thresholds"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:27
+#: assets/src/js/admin/navigation.js:6
+msgid "Assets & CDN"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:28
+msgid "Choose how frontend assets load and configure content delivery for your site."
+msgstr ""
+
+#. translators: %d: number of configured asset rules.
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:34
+#, js-format
+msgid "%d asset rule configured"
+msgid_plural "%d asset rules configured"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:41
+msgid "Frontend optimization"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:42
+msgid "Control asset loading and prepare trusted third-party connections."
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:53
+msgid "Content delivery"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:54
+msgid "Connect a CDN and control which public files use it."
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:61
+msgid "Cloudflare cache sync"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:62
+msgid "Keep Cloudflare in step when Perform clears local cached pages."
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:70
+msgid "Configured coverage"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:72
+msgid "JavaScript rules"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:73
+msgid "CSS rules"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:74
+msgid "Group rules"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:75
+msgid "Page-specific exceptions"
+msgstr ""
+
+#: assets/src/js/admin/AssetsDeliveryWorkspace.jsx:77
+msgid "Configured rules only; Perform does not claim unmeasured byte savings."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:51
+msgid "The request failed. Refresh the list and try again."
+msgstr ""
+
+#. translators: %d: signed byte change.
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:135
+#, js-format
+msgid "Measured autoload byte change: %d B."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:144
+msgid "Autoload setting updated."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:145
+msgid "Showing matching changed options so you can review Undo."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:164
+msgid "Refreshing the list. Review the current state before trying again."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:189
+msgid "Manage option autoload"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:190
+msgid "Options and autoload actions"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:192
+msgid "Autoloaded options are shown largest first. Use Changed by Perform to review previous changes, including options no longer autoloaded. Values are never shown or deleted. Size alone does not prove an option is unnecessary; disabling autoload can affect plugin behavior. Check the affected plugin afterward. Undo is available only while the recorded change remains unmodified."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:199
+msgid "Applying the autoload change…"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:203
+msgid "Autoload changes require WordPress 6.4 or newer and a supported database."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:208
+msgid "Showing the last audit snapshot as read-only; this information may be out of date."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:229
+msgid "Search option names"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:235
+msgid "Search"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:239
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:281
+msgid "Changed by Perform"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:251
+msgid "Refresh options"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:256
+msgid "Loading option metadata…"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:263
+msgid "Option autoload settings"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:269
+msgid "Option"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:270
+msgid "Stored size"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:271
+msgid "Autoload"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:272
+#: assets/src/js/admin/SiteInventoryPanel.jsx:362
+msgid "Likely owner"
+msgstr ""
+
+#. translators: %d: bytes.
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:285
+#, js-format
+msgid "%d B"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:295
+#: assets/src/js/admin/SiteInventoryPanel.jsx:378
+msgid "unknown"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:296
+#: assets/src/js/admin/SiteInventoryPanel.jsx:379
+msgid "confidence"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:301
+msgid "Read-only"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:304
+msgid "Protected option"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:312
+msgid "Action unavailable"
+msgstr ""
+
+#. translators: %s: option name.
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:324
+#, js-format
+msgid "Disable autoload for %s"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:332
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:358
+msgid "Applying…"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:333
+msgid "Disable autoload"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:338
+msgid "Changed elsewhere; Undo unavailable"
+msgstr ""
+
+#. translators: %s: option name.
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:350
+#, js-format
+msgid "Undo autoload change for %s"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:359
+msgid "Undo"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:370
+msgid "No matching options."
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:374
+msgid "Options pagination"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:385
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages.
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:389
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: assets/src/js/admin/AutoloadOptionsManager.jsx:406
+msgid "Next"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:25
+msgid "Back to cache"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:27
+#: assets/src/js/admin/PluginImpactPanel.jsx:11
+#: assets/src/js/admin/SiteInventoryPanel.jsx:15
+msgid "Measured locally"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:28
+msgid "Cache activity"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:29
+msgid "Review how this site uses ready-made pages and where uncached requests need attention."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:61
+msgid "Page cache"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:62
+msgid "Serve cached pages to eligible visitors and configure when cached content is refreshed."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:66
+#: assets/src/js/admin/SiteInventoryPanel.jsx:325
+msgid "Active"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:66
+msgid "Not active"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:70
+#: assets/src/js/admin/DashboardPanel.jsx:165
+msgid "View cache activity"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:75
+msgid "Cache performance"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:79
+msgid "Hit rate"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:84
+#: assets/src/js/admin/DashboardPanel.jsx:337
+msgid "Cached visits"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:89
+msgid "Slow uncached pages"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:95
+msgid "Based on activity observed on this WordPress site."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:96
+msgid "Metrics will appear after page caching records local activity."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:101
+msgid "Recommended setup"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:102
+msgid "The core controls most sites need for safe page caching."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:110
+msgid "Cache exclusions"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:111
+msgid "Configure bypass rules for checkout, account, preview, session, and other dynamic requests."
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:121
+msgid "Performance thresholds"
+msgstr ""
+
+#: assets/src/js/admin/CacheWorkspace.jsx:122
+msgid "Choose when an uncached request should be highlighted for review."
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:22
+msgid "Database not checked"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:25
+#: assets/src/js/admin/InsightsWorkspace.jsx:162
+#: assets/src/js/admin/InsightsWorkspace.jsx:163
+#: assets/src/js/admin/SiteInventoryPanel.jsx:401
+msgid "Refresh recommended"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:26
+msgid "Database checked"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:35
+#: assets/src/js/admin/navigation.js:7
+msgid "Cleanup"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:36
+msgid "Choose which WordPress features to keep and review the options loaded on each request."
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:44
+#: assets/src/js/admin/DashboardPanel.jsx:147
+msgid "Open database audit"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:49
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:89
+msgid "Database health"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:51
+msgid "Autoloaded size"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:52
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:142
+msgid "Autoloaded options"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:55
+msgid "The audit shows which options WordPress loads on each request. Running it does not change or delete them."
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:61
+msgid "Reduce WordPress extras"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:62
+msgid "Open a category to review its settings before changing them."
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:81
+msgid "Review first, then optimize"
+msgstr ""
+
+#: assets/src/js/admin/CleanupWorkspace.jsx:83
+msgid "Review an option and its owner before changing its autoload setting. Check the affected plugin afterward."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:19
+#: assets/src/js/admin/CronPressurePanel.jsx:29
+msgid "Checking scheduled tasks…"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:45
+#: assets/src/js/admin/CronPressurePanel.jsx:54
+msgid "The scheduled-task diagnostic could not be updated."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:65
+msgid "Clear the saved scheduled-task diagnostic? No cron events will be changed."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:76
+msgid "Scheduled work"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:77
+msgid "Scheduled-task pressure"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:79
+msgid "Inspect overdue and clustered WP-Cron work without reading hook arguments or changing third-party schedules."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:117
+msgid "Read-only and bounded"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:119
+msgid "Perform scans up to 5,000 scheduled events for this site, stores aggregate counts for one hour, and excludes hook arguments, payloads, URLs, and user data."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:141
+msgid "The check runs only when requested and does not delete or reschedule events."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:152
+msgid "Built-in WP-Cron spawning is disabled"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:154
+msgid "Confirm that the host or server calls wp-cron.php on a reliable schedule. Perform cannot verify an external runner from this page."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:164
+msgid "Scheduled-task summary"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:167
+msgid "Due now"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:171
+msgid "Overdue"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:173
+msgid "More than 5 minutes late"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:176
+msgid "Recurring"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:180
+msgid "Peak 5-minute cluster"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:182
+msgid "Within the next hour"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:195
+msgid "Most frequent scheduled hooks"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:198
+msgid "Hook names and aggregate counts only. Frequency does not prove that a hook is harmful."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:210
+msgid "Hook"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:211
+msgid "Scheduled instances"
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:218
+msgid "No scheduled hooks were returned."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:235
+msgid "The scan reached its 5,000-event safety limit."
+msgstr ""
+
+#: assets/src/js/admin/CronPressurePanel.jsx:236
+msgid "The bounded scan completed without reaching its event limit."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:16
+#: assets/src/js/admin/DiagnosticsPanel.jsx:5
+msgid "Ready"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:19
+#: assets/src/js/admin/InsightsWorkspace.jsx:139
+#: assets/src/js/admin/InsightsWorkspace.jsx:235
+#: assets/src/js/admin/InsightsWorkspace.jsx:241
+#: assets/src/js/admin/PluginImpactPanel.jsx:9
+#: assets/src/js/admin/PluginImpactPanel.jsx:83
+#: assets/src/js/admin/PluginImpactPanel.jsx:99
+#: assets/src/js/admin/PluginImpactPanel.jsx:169
+#: assets/src/js/admin/PluginImpactPanel.jsx:174
+#: assets/src/js/admin/PluginImpactPanel.jsx:179
+msgid "Not measured"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:66
+msgid "No cache or delivery checks are available yet."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:69
+msgid "Local cache and delivery prerequisites currently report ready."
+msgstr ""
+
+#. translators: %d: diagnostic count requiring review.
+#: assets/src/js/admin/DashboardPanel.jsx:73
+#, js-format
+msgid "%d cache or delivery check needs review."
+msgid_plural "%d cache or delivery checks need review."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:85
+msgid "Generate a site profile to check whether page caching is enabled."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:87
+msgid "Page cache is disabled. Review dynamic-site exclusions before enabling it."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:93
+msgid "Page cache is enabled; more local traffic is needed for a useful activity summary."
+msgstr ""
+
+#. translators: %s: measured cache hit ratio.
+#: assets/src/js/admin/DashboardPanel.jsx:102
+#, js-format
+msgid "%s%% measured cache hit ratio from local activity."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:117
+msgid "Site context"
+msgstr ""
+
+#. translators: 1: active plugin count, 2: registered content type count, 3: enabled Perform module count.
+#: assets/src/js/admin/DashboardPanel.jsx:122
+#, js-format
+msgid "%1$d active plugins, %2$d content types, and %3$d Perform modules measured locally."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:130
+msgid "Generate a private local inventory before using site-specific guidance."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:133
+msgid "Find site profile in Insights"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:137
+#: assets/src/js/admin/InsightsWorkspace.jsx:233
+msgid "Database pressure"
+msgstr ""
+
+#. translators: %s: measured autoloaded option size.
+#: assets/src/js/admin/DashboardPanel.jsx:142
+#, js-format
+msgid "%s of autoloaded options measured against WordPress guidance."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:145
+msgid "Run the local database audit to measure autoloaded option pressure."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:153
+msgid "Runtime checks"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:156
+msgid "View runtime checks"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:160
+msgid "Page caching"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:166
+msgid "Review cache settings"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:172
+msgid "Server acceleration"
+msgstr ""
+
+#. translators: 1: OPcache state, 2: persistent object-cache state, 3: compression state.
+#: assets/src/js/admin/DashboardPanel.jsx:176
+#, js-format
+msgid "OPcache: %1$s. Persistent object cache: %2$s. Response compression: %3$s."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:177
+#: assets/src/js/admin/DashboardPanel.jsx:178
+msgid "detected"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:177
+#: assets/src/js/admin/DashboardPanel.jsx:178
+msgid "not confirmed"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:180
+msgid "detected in PHP"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:181
+msgid "needs a separate response test"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:183
+msgid "Review server evidence"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:190
+msgid "Cache exclusions are configured. Review them whenever your store workflows change."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:195
+msgid "A store pattern is present. Review cart, checkout, account, and session exclusions before enabling page cache."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:200
+msgid "A store pattern is present. Review cart, checkout, account, and session exclusions."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:208
+msgid "Store safety"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:211
+msgid "Review cache exclusions"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:281
+msgid "Your measured local performance checks are ready."
+msgstr ""
+
+#. translators: %d: number of recommendations requiring review.
+#: assets/src/js/admin/DashboardPanel.jsx:285
+#, js-format
+msgid "%d action needs review."
+msgid_plural "%d actions need review."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:289
+msgid "Some areas have not been measured yet."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:291
+msgid "Some areas need more activity before they can be assessed."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:293
+msgid "Local checks ready"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:296
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:161
+msgid "Review recommended"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:299
+msgid "More evidence needed"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:306
+msgid "Performance overview"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:308
+msgid "Review cache activity and site checks below. These checks do not measure the speed visitors experience."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:317
+msgid "View insights"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:320
+msgid "How Perform works"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:327
+msgid "Site at a glance"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:331
+msgid "Cache hit rate"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:333
+msgid "Local requests"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:339
+msgid "Hits and stale hits"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:343
+msgid "Asset rules"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:345
+msgid "Script and style rules"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:349
+msgid "Areas ready"
+msgstr ""
+
+#. translators: %d: number of areas not yet measured.
+#: assets/src/js/admin/DashboardPanel.jsx:352
+#, js-format
+msgid "%d not measured"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:355
+msgid "All values are measured or configured on this WordPress site. No estimated time or traffic savings are shown."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:364
+msgid "How your site is doing"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:365
+msgid "See which checks need attention and open a report for details."
+msgstr ""
+
+#. translators: %d: number of local checks that need review.
+#: assets/src/js/admin/DashboardPanel.jsx:372
+#, js-format
+msgid "%d item to review"
+msgid_plural "%d items to review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:387
+msgid "Core Web Vitals need a separate test"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:389
+msgid "These checks run on your site. To see how quickly pages load, respond, and stay visually stable for visitors, use real-user Core Web Vitals data."
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:397
+msgid "Core Web Vitals connection status"
+msgstr ""
+
+#: assets/src/js/admin/DashboardPanel.jsx:401
+#: assets/src/js/admin/DashboardPanel.jsx:405
+#: assets/src/js/admin/DashboardPanel.jsx:409
+#: assets/src/js/admin/InsightsWorkspace.jsx:259
+#: assets/src/js/admin/InsightsWorkspace.jsx:263
+#: assets/src/js/admin/InsightsWorkspace.jsx:267
+msgid "Not connected"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:32
+msgid "Refresh audit"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:32
+msgid "Run audit"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:34
+msgid "Running audit…"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:40
+msgid "Running the database audit…"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:57
+msgid "The database audit could not be refreshed."
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:90
+msgid "Autoloaded options audit"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:92
+msgid "The audit shows measured totals and option names and sizes, never stored values. Review each option before changing its autoload policy."
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:122
+msgid "Run the first local audit"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:124
+msgid "The scan runs only when requested, stores a bounded snapshot for this site, and makes no external requests."
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:135
+msgid "Autoloaded options summary"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:138
+msgid "Total autoloaded size"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:161
+msgid "Informational"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:165
+msgid "The measured total is above WordPress Site Health’s guidance threshold. Review the largest entries with the extension owner before changing autoload behavior."
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:169
+msgid "The measured total is below WordPress Site Health’s guidance threshold. Size alone does not prove that an option is unnecessary."
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:177
+#: assets/src/js/admin/SiteInventoryPanel.jsx:399
+msgid "Snapshot generated"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:180
+msgid "Totals may be out of date; refresh the audit"
+msgstr ""
+
+#: assets/src/js/admin/DatabaseAuditPanel.jsx:182
+#: assets/src/js/admin/SiteInventoryPanel.jsx:236
+#: assets/src/js/admin/SiteInventoryPanel.jsx:402
+msgid "Current site only"
+msgstr ""
+
+#: assets/src/js/admin/DiagnosticsPanel.jsx:6
+msgid "Warning"
+msgstr ""
+
+#: assets/src/js/admin/DiagnosticsPanel.jsx:7
+msgid "Needs attention"
+msgstr ""
+
+#: assets/src/js/admin/DiagnosticsPanel.jsx:23
+msgid "Read-only checks for cache, CDN, and optimization prerequisites."
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:6
+msgid "All changes saved"
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:10
+msgid "Changes will save automatically…"
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:15
+msgid "Save not confirmed"
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:15
+msgid "Settings not saved"
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:20
+msgid "Saving settings…"
+msgstr ""
+
+#: assets/src/js/admin/Footer.jsx:37
+msgid "Retry save"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:30
+#: assets/src/js/admin/InsightsWorkspace.jsx:239
+msgid "Site profile"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:31
+msgid "WordPress, hosting, plugins, content types, and enabled Perform features."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:36
+msgid "Database options"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:37
+msgid "Autoloaded option size, likely ownership, and object-cache evidence."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:42
+msgid "Admin experience"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:43
+msgid "Timing, memory, and query counts sampled from WordPress admin requests."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:48
+msgid "Admin assets"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:49
+msgid "Script and style handles observed across sampled admin screens."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:54
+#: assets/src/js/admin/PluginImpactPanel.jsx:95
+msgid "Plugin signals"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:55
+msgid "Admin assets observed for active plugins in sampled screens."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:60
+msgid "Scheduled tasks"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:61
+msgid "Overdue and clustered WordPress cron work."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:66
+msgid "Action queues"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:67
+msgid "Action Scheduler queue counts for commerce and other extensions."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:141
+msgid "Cache and delivery checks are not measured"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:142
+msgid "Cache checks not measured"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:147
+msgid "Some cache and delivery checks need review"
+msgstr ""
+
+#. translators: %d: number of cache checks needing review.
+#: assets/src/js/admin/InsightsWorkspace.jsx:150
+#, js-format
+msgid "%d cache check to review"
+msgid_plural "%d cache checks to review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:154
+#: assets/src/js/admin/SystemHealthPanel.jsx:5
+msgid "Good"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:156
+msgid "Cache and delivery checks look good"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:157
+msgid "Cache and delivery checks ready"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:162
+msgid "Measured"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:163
+msgid "Current"
+msgstr ""
+
+#. translators: %1$s: measured size, %2$d: number of autoloaded options.
+#: assets/src/js/admin/InsightsWorkspace.jsx:168
+#, js-format
+msgid "%1$s autoloaded across %2$d option"
+msgid_plural "%1$s autoloaded across %2$d options"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:177
+msgid "Open Database options and run a check to see how much data WordPress loads on each request."
+msgstr ""
+
+#. translators: %1$d: active plugin count, %2$d: content type count.
+#: assets/src/js/admin/InsightsWorkspace.jsx:184
+#, js-format
+msgid "Local counts: %1$d active plugins, %2$d content types."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:188
+msgid "Generate a private local inventory for site-specific guidance."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:193
+#: assets/src/js/admin/navigation.js:8
+msgid "Insights"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:194
+msgid "Check your cache setup, review database options, and open reports on your WordPress installation."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:206
+msgid "Open site profile"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:218
+msgid "This summary uses evidence collected privately on this WordPress site."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:227
+msgid "Cache and delivery setup"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:228
+msgid "Page-cache, menu support, and CDN prerequisites"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:248
+msgid "Core Web Vitals require a separate measurement"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:250
+msgid "These checks do not measure visitors’ load times, responsiveness, or layout shifts. Use real-user data to assess Core Web Vitals."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:274
+msgid "Technical reports"
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:276
+msgid "Choose a report to inspect its findings. Opening a report does not change your settings."
+msgstr ""
+
+#: assets/src/js/admin/InsightsWorkspace.jsx:307
+msgid "Runtime cache and delivery checks"
+msgstr ""
+
+#: assets/src/js/admin/navigation.js:4
+msgid "Overview"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:11
+msgid "Not observed"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:26
+msgid "View admin asset evidence"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:37
+msgid "Open insights"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:48
+msgid "Open audit settings"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:57
+msgid "Measured local evidence"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:58
+msgid "Plugin impact"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:60
+msgid "See which active plugins were linked to admin assets observed on this site."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:70
+msgid "Evidence, not a plugin ranking"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:72
+msgid "Asset presence does not prove a plugin is slow or that its files are safe to disable. Perform does not measure a plugin’s query, callback, or memory costs."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:81
+#: assets/src/js/admin/SiteInventoryPanel.jsx:172
+msgid "Active plugins"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:85
+msgid "From site inventory"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:88
+msgid "Sampled admin screens"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:91
+msgid "Audit enabled"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:91
+msgid "Audit not enabled"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:101
+msgid "High-confidence source matches"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:108
+msgid "Site inventory is required"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:110
+msgid "Generate the private site inventory before matching measured handles to active plugins."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:121
+msgid "No active plugins are available in the bounded inventory"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:122
+msgid "Refresh Site Inventory if the active plugin list has changed."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:131
+msgid "Observed admin asset presence"
+msgstr ""
+
+#. translators: %d: number of sampled admin screens.
+#: assets/src/js/admin/PluginImpactPanel.jsx:135
+#, js-format
+msgid "Based on %d sampled admin screens. Zero means not observed in this sample, not zero impact."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:149
+#: assets/src/js/admin/SiteInventoryPanel.jsx:313
+msgid "Plugin"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:151
+#: assets/src/js/admin/PluginImpactPanel.jsx:171
+msgid "Scripts"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:152
+#: assets/src/js/admin/PluginImpactPanel.jsx:176
+msgid "Styles"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:153
+#: assets/src/js/admin/PluginImpactPanel.jsx:181
+msgid "Evidence"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:198
+msgid "Not attributed in this release"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:200
+msgid "These signals need dedicated instrumentation before Perform can connect them to a plugin reliably."
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:209
+msgid "Frontend asset ownership and request context"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:210
+msgid "Database query contribution by plugin"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:211
+msgid "Callback execution time by plugin"
+msgstr ""
+
+#: assets/src/js/admin/PluginImpactPanel.jsx:212
+msgid "Memory contribution by plugin"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:28
+msgid "Manage site behavior, admin monitoring, and what to keep when you uninstall Perform."
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:35
+msgid "Site behavior"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:36
+msgid "Set up HTTPS redirects and navigation menu caching."
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:44
+msgid "Measurement and privacy"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:45
+msgid "Choose whether to record admin request times and the scripts and styles loaded on admin screens."
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:56
+msgid "When you uninstall Perform"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:57
+msgid "Choose what happens to Perform data when the plugin is removed."
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:65
+msgid "Commerce"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:66
+msgid "WooCommerce preferences retained for compatibility."
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:77
+msgid "Local admin monitoring"
+msgstr ""
+
+#: assets/src/js/admin/PreferencesWorkspace.jsx:79
+msgid "Admin performance and asset monitoring use screen IDs and aggregate samples rather than request URLs."
+msgstr ""
+
+#: assets/src/js/admin/settings/SettingsFieldRow.jsx:118
+msgid "This setting cannot be edited here."
+msgstr ""
+
+#. translators: %s: setting name.
+#: assets/src/js/admin/settings/SettingsFieldRow.jsx:136
+#, js-format
+msgid "Learn more about %s (opens in a new tab)"
+msgstr ""
+
+#: assets/src/js/admin/settings/SettingsFieldRow.jsx:149
+msgid "A value is already saved. Enter a new value to replace it."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:123
+msgid "The previous save may have succeeded. Enter the secret again and retry."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:152
+msgid "Save failed. Please try again."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:165
+msgid "Settings saved."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:173
+msgid "Save failed."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:177
+msgid "The save response could not be confirmed. Please retry."
+msgstr ""
+
+#: assets/src/js/admin/SettingsApp.jsx:182
+msgid "The save could not be confirmed and may have succeeded. Please retry."
+msgstr ""
+
+#: assets/src/js/admin/SettingsHeader.jsx:47
+msgid "Perform settings"
+msgstr ""
+
+#: assets/src/js/admin/SettingsHeader.jsx:72
+msgid "Documentation"
+msgstr ""
+
+#: assets/src/js/admin/SettingsHeader.jsx:73
+msgid "Docs"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: assets/src/js/admin/SettingsHeader.jsx:79
+#, js-format
+msgid "Version %s"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:17
+msgid "Needs a separate test"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:44
+msgid "A static page"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:48
+msgid "Latest posts"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:66
+msgid "Refresh inventory"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:66
+msgid "Generate inventory"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:69
+msgid "Generating inventory…"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:74
+msgid "Generating the local site inventory…"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:86
+msgid "The site inventory could not be refreshed."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:111
+msgid "Local diagnostics"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:112
+msgid "Site inventory"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:114
+msgid "Create a private snapshot of this site’s software and content structure so Perform can give context-aware guidance."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:132
+msgid "Private and local"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:134
+msgid "This inventory contains no post content, option values, private URLs, customer data, secrets, or telemetry. It does not change the site."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:156
+msgid "Generate the first inventory"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:158
+msgid "The collection runs only when requested, stays on this WordPress site, and is cached for 24 hours."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:169
+msgid "Site inventory summary"
+msgstr ""
+
+#. translators: %d: installed plugin count.
+#: assets/src/js/admin/SiteInventoryPanel.jsx:177
+#, js-format
+msgid "%d installed"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:183
+msgid "Content types"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:185
+msgid "Registered locally"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:188
+msgid "Inventory cost"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:190
+msgid "Manual bounded collection"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:197
+msgid "Environment"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:199
+msgid "Versions detected through local WordPress and server APIs."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:217
+msgid "Site configuration"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:219
+msgid "Facts describe the site; they are not performance judgments."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:233
+msgid "Multisite"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:237
+msgid "No"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:241
+msgid "Front page"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:245
+msgid "Enabled Perform modules"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:255
+msgid "Measurement coverage"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:257
+msgid "Local facts cannot replace lab or real-user performance data."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:267
+msgid "Site structure"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:271
+msgid "Plugin identity"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:275
+msgid "Lab performance"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:279
+msgid "Core Web Vitals field data"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:290
+msgid "Installed plugins"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:292
+msgid "Visible only to administrators. No plugin is ranked or labelled harmful."
+msgstr ""
+
+#. translators: 1: active count, 2: collected count.
+#: assets/src/js/admin/SiteInventoryPanel.jsx:304
+#, js-format
+msgid "View %1$d active and %2$d collected plugins"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:314
+msgid "Version"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:326
+msgid "Inactive"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:336
+msgid "The plugin list is truncated to keep collection bounded."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:345
+msgid "Registered content types"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:347
+msgid "Aggregate readable counts only. No content or private URLs are collected."
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:359
+msgid "Content type"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:360
+msgid "Items"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:361
+msgid "Visibility"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:372
+msgid "Public"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:373
+msgid "Private"
+msgstr ""
+
+#: assets/src/js/admin/SiteInventoryPanel.jsx:389
+msgid "The content-type list is truncated to keep collection bounded."
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:7
+msgid "Action recommended"
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:20
+msgid "System health"
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:22
+msgid "Local runtime signals with practical guidance. Perform does not change server configuration."
+msgstr ""
+
+#. translators: %d: number of system signals to review.
+#: assets/src/js/admin/SystemHealthPanel.jsx:32
+#, js-format
+msgid "%d to review"
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:35
+msgid "No actions suggested"
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:40
+msgid "System health signals are unavailable in this environment."
+msgstr ""
+
+#: assets/src/js/admin/SystemHealthPanel.jsx:60
+msgid "Paths, credentials, request data, log contents, and private configuration values are intentionally excluded."
+msgstr ""
+
+#. translators: %d: number of settings in this group.
+#: assets/src/js/admin/WorkspaceLayout.jsx:90
+#, js-format
+msgid "%d setting"
+msgid_plural "%d settings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/js/admin/WorkspaceLayout.jsx:111
+msgid "Back to insights"
 msgstr ""

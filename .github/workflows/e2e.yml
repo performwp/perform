@@ -1,6 +1,51 @@
 name: Playwright Smoke
 
 on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'release/[0-9]+.[0-9]+*'
+      - 'hotfix/[0-9]+.[0-9]+*'
+    paths:
+      - 'assets/src/**'
+      - 'src/**'
+      - 'perform.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'postcss.config.js'
+      - 'webpack.config.js'
+      - 'scripts/assert-node-version.cjs'
+      - '.distignore'
+      - 'tests/package/**'
+      - '.nvmrc'
+      - '.node-version'
+      - '.wp-env.json'
+      - 'playwright.config.js'
+      - 'tests/e2e/**'
+      - '.github/workflows/e2e.yml'
+  pull_request:
+    paths:
+      - 'assets/src/**'
+      - 'src/**'
+      - 'perform.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'postcss.config.js'
+      - 'webpack.config.js'
+      - 'scripts/assert-node-version.cjs'
+      - '.distignore'
+      - 'tests/package/**'
+      - '.nvmrc'
+      - '.node-version'
+      - '.wp-env.json'
+      - 'playwright.config.js'
+      - 'tests/e2e/**'
+      - '.github/workflows/e2e.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +63,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7
 
       - name: Install PHP
         uses: shivammathur/setup-php@v2
@@ -28,12 +73,12 @@ jobs:
           tools: composer
 
       - name: Install Composer dependencies
-        uses: ramsey/composer-install@v3
+        uses: ramsey/composer-install@v4
         with:
           composer-options: '--no-dev --prefer-dist --optimize-autoloader'
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6.4.0
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: npm
@@ -44,8 +89,32 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
+      - name: Install the packaged candidate into the test environment
+        run: |
+          npm run plugin-zip
+          node tests/package/validate-package.mjs
+          mkdir -p build/e2e
+          unzip -q perform.zip -d build/e2e
+          node -e 'require("fs").writeFileSync(".wp-env.override.json", JSON.stringify({plugins:["./build/e2e/perform"]}))'
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright smoke tests
+        id: browser
         run: npm run test:e2e:ci
+
+      - name: Verify packaged upgrade and WooCommerce cache behavior
+        if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash tests/e2e/upgrade.sh
+
+      - name: Upload settings UI proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perform-settings-ui-proof
+          path: test-results/proof/
+          if-no-files-found: ignore
+          retention-days: 14

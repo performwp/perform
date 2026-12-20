@@ -3,9 +3,9 @@ Contributors: performwp, mehul0810, ankur0812
 Tags: performance, caching, cdn, assets, optimize
 Donate link: https://www.buymeacoffee.com/mehulgohil
 Requires at least: 4.8
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,7 +15,7 @@ Optimize WordPress performance with asset controls, page caching, CDN rewriting,
 
 Perform helps site owners reduce unnecessary frontend work in WordPress. It combines asset controls, cache features, CDN rewriting, and small cleanup modules in one settings area.
 
-Version 1.7.0 focuses on safer, easier-to-understand controls for real sites: a dashboard overview, dashboard-only runtime diagnostics, page cache exclusion and lifecycle controls, an Assets Manager reset action, consistent settings layouts, and Cache Stats integrated into the main settings tabs.
+Version 1.8.0 saves settings as you edit them. Open Insights to investigate slow admin screens, review scheduled tasks, and see which plugins load assets.
 
 Key capabilities:
 
@@ -42,6 +42,8 @@ How Perform works:
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Go to Settings > Perform to review and enable the modules you want to use.
 
+After updating, open WordPress admin once to complete the page-cache migration. Old generated HTML is removed when the updated plugin first loads; metadata is retained for CDN cleanup. Large existing caches can make this first request take longer. If Perform reports that old files could not be removed, resolve that filesystem blocker before relying on the upgraded cache.
+
 == FAQ ==
 
 = Will Perform break my theme or plugins? =
@@ -56,8 +58,8 @@ Menu Cache is designed for classic themes that render menus through `wp_nav_menu
 = Does Assets Manager scan the whole site? =
 Assets Manager scans the current frontend page while you are logged in as an administrator. Use it page by page for safer asset decisions, then test important templates before applying broad changes.
 
-= Are settings preserved when updating to 1.7.0? =
-Yes. Perform 1.7.0 preserves existing public option keys and migrates legacy settings into the current settings shape where needed.
+= Are settings preserved when updating to 1.8.0? =
+Yes. Perform 1.8.0 preserves existing public option keys and migrates legacy settings into the current settings shape where needed.
 
 == Support ==
 
@@ -66,6 +68,31 @@ For help and troubleshooting, use our WordPress.org support forum: https://wordp
 Contributions and bug reports welcome on GitHub: https://github.com/performwp/perform
 
 == Changelog ==
+
+= 1.8.0 =
+- Added automatic saving with field validation and a visible save status. New edits are kept while earlier changes save.
+- Improved mobile navigation and kept the latest report visible when switching tabs.
+- Connected WooCommerce controls and editor preferences to their runtime settings.
+- Stopped scheduling cache warmup when no queued work remains.
+- Added explicitly confirmed, reversible per-site autoload controls with search, pagination, protected options, and measured byte changes. Requires WordPress 6.4+ and InnoDB.
+- Preserved exact original autoload policies for Undo, with stale-state protection and private option values.
+- Fixed outline icons being filled by WordPress button styles.
+- Preserved numeric cache settings and their established defaults when saving the whole form.
+- Kept the database report within narrow screens with a keyboard-scrollable table.
+- Preserved tab focus during keyboard navigation between settings sections.
+- Bypassed the page cache for WordPress password cookies and commerce AJAX requests.
+- Isolated page-cache entries from earlier request policies when upgrading.
+- Removed older generated page-cache HTML and interrupted-write copies across site cache folders during upgrades while retaining metadata for CDN cleanup.
+- Preserved page-cache warmup requests with expiring worker claims, made CDN queue writes concurrency-safe, and retained shared-root CDN metadata during multisite cleanup.
+- Kept CDN metadata inventory pagination stable when earlier files are removed during a scan.
+- Updated the Freemius WordPress SDK to 2.13.5.
+- Added privacy-conscious site inventory and system-health guidance for performance troubleshooting.
+- Added bounded diagnostics for autoloaded options, object cache status, slow admin screens, scheduled tasks, admin assets, plugin impact, and Action Scheduler queues.
+- Added a performance health dashboard that reports observed evidence without claiming unmeasured savings.
+- Reduced classic Menu Cache key cardinality and hardened purge tracking.
+- Grouped advanced reports under Insights while preserving existing report URLs.
+- Refined dashboard hierarchy, status visuals, responsive layouts, and keyboard navigation.
+- Tested the settings and caching workflows on WordPress 7.2.
 
 = 1.7.0 - 2026-07-26 =
 - Added a dashboard overview for faster at-a-glance site status.
@@ -126,8 +153,8 @@ Contributions and bug reports welcome on GitHub: https://github.com/performwp/pe
 
 == Upgrade Notice ==
 
-= 1.7.0 =
-Review Assets Manager, cache exclusions, Cache Stats, and runtime diagnostics after updating. Cache Stats now appears under Settings > Perform, and its export and clear actions report progress and results.
+= 1.8.0 =
+Your settings and report URLs are preserved. Changes now save automatically. Wait for “All changes saved” before leaving the page.
 
 == Screenshots ==
 

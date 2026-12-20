@@ -229,20 +229,27 @@ class Helpers {
 	 * @return array|null Field definition array or null if not found.
 	 */
 	public static function find_field_by_id( $id ) {
-		$fields = self::get_settings_fields();
-		foreach ( $fields as $tab => $cards ) {
+		return self::index_settings_fields( self::get_settings_fields() )[ $id ] ?? null;
+	}
+
+	/**
+	 * Index one localized schema per operation, not per submitted key.
+	 *
+	 * @param array<string, mixed> $fields Settings grouped by tab and card.
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function index_settings_fields( array $fields ): array {
+		$index = [];
+		foreach ( $fields as $cards ) {
 			foreach ( $cards as $card ) {
-				if ( empty( $card['fields'] ) || ! is_array( $card['fields'] ) ) {
-					continue;
-				}
-				foreach ( $card['fields'] as $field ) {
-					if ( isset( $field['id'] ) && $field['id'] === $id ) {
-						return $field;
+				foreach ( $card['fields'] ?? [] as $field ) {
+					if ( isset( $field['id'], $field['type'] ) ) {
+						$index[ $field['id'] ] = $field;
 					}
 				}
 			}
 		}
-		return null;
+		return $index;
 	}
 
 	/**
@@ -312,8 +319,8 @@ class Helpers {
 						[
 							'id'        => 'enable_ssl',
 							'type'      => 'toggle',
-							'name'      => esc_html__( 'Force SSL', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will force all traffic to use SSL.', 'perform' ),
+							'name'      => esc_html__( 'Redirect visitors to HTTPS', 'perform' ),
+							'desc'      => esc_html__( 'Redirect public page requests from HTTP to HTTPS. Check that your site works over HTTPS before turning this on.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -325,7 +332,7 @@ class Helpers {
 							'id'        => 'enable_navigation_menu_cache',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Enable Menu Cache', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will cache your menu items for better performance.', 'perform' ),
+							'desc'      => esc_html__( 'Reuse the HTML for navigation menus instead of rebuilding them on each eligible page request.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -339,13 +346,13 @@ class Helpers {
 			'bloat'       => [
 				[
 					'title'       => esc_html__( 'Frontend Optimization', 'perform' ),
-					'description' => esc_html__( 'Remove unnecessary frontend scripts and tags that add extra requests or bytes to every page. These optimizations reduce file requests, improve cacheability, and clean up redundant page elements.', 'perform' ),
+					'description' => esc_html__( 'Choose which scripts, styles, and metadata WordPress includes on your public pages.', 'perform' ),
 					'fields'      => [
 						[
 							'id'        => 'disable_emojis',
 							'type'      => 'toggle',
-							'name'      => __( 'Disable Emoji\'s', 'perform' ),
-							'desc'      => __( 'Prevents WordPress from loading the emoji detection script and related styles, reducing one extra HTTP request.', 'perform' ),
+							'name'      => __( 'Disable Emojis', 'perform' ),
+							'desc'      => __( 'Remove WordPress emoji support scripts and styles. Devices can still display the emoji they support.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -357,7 +364,7 @@ class Helpers {
 							'id'        => 'disable_embeds',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Disable Embeds', 'perform' ),
-							'desc'      => esc_html__( 'Removes the WordPress Embed script (wp-embed.min.js) used for embedding posts and media across sites.', 'perform' ),
+							'desc'      => esc_html__( 'Turn off WordPress embed discovery and related scripts. Check any posts or sites that rely on embedded previews.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -369,7 +376,7 @@ class Helpers {
 							'id'        => 'remove_query_strings',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Remove Query Strings', 'perform' ),
-							'desc'      => esc_html__( 'Strips version query strings from static resources (?ver=) to improve caching efficiency on CDNs and browsers.', 'perform' ),
+							'desc'      => esc_html__( 'Remove the version parameter and anything after it from public script and stylesheet URLs. Visitors may keep an older file after an update.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -381,7 +388,7 @@ class Helpers {
 							'id'        => 'remove_jquery_migrate',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Remove jQuery Migrate', 'perform' ),
-							'desc'      => esc_html__( 'Prevents loading of the legacy jquery-migrate.min.js file, used mainly for backward compatibility with outdated scripts.', 'perform' ),
+							'desc'      => esc_html__( 'Stop loading jQuery Migrate on public pages. Test older themes and plugins that rely on it.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -453,7 +460,7 @@ class Helpers {
 				],
 				[
 					'title'       => esc_html__( 'Network Requests and Endpoints', 'perform' ),
-					'description' => esc_html__( 'Disable unused services that generate background or external HTTP requests. Ideal for sites that don\'t rely on remote publishing or REST-based integrations.', 'perform' ),
+					'description' => esc_html__( 'Control XML-RPC publishing and REST API discovery links. Check which integrations your site uses first.', 'perform' ),
 					'fields'      => [
 						[
 							'id'        => 'disable_xmlrpc',
@@ -483,13 +490,13 @@ class Helpers {
 				],
 				[
 					'title'       => esc_html__( 'Feed and Discovery Optimization', 'perform' ),
-					'description' => esc_html__( 'Stop generating feed files and related discovery tags that most modern sites don\'t need. Helps reduce crawl requests and prevents unnecessary feed generation.', 'perform' ),
+					'description' => esc_html__( 'Choose whether readers can subscribe to feeds and whether browsers can discover them.', 'perform' ),
 					'fields'      => [
 						[
 							'id'        => 'disable_rss_feeds',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Disable RSS Feeds', 'perform' ),
-							'desc'      => esc_html__( 'Disables WordPress-generated RSS feeds and redirects feed URLs back to the homepage.', 'perform' ),
+							'desc'      => esc_html__( 'Show a feed-unavailable message instead of a feed. Subscribers will no longer receive updates.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -513,7 +520,7 @@ class Helpers {
 				],
 				[
 					'title'       => esc_html__( 'Editor and Backend Performance', 'perform' ),
-					'description' => esc_html__( 'Limit WordPress background activity during content editing to reduce CPU and database usage. These controls keep your admin fast, reduce CPU cycles, and optimize database performance.', 'perform' ),
+					'description' => esc_html__( 'Adjust background requests, revisions, and autosaves. These changes can affect people editing posts.', 'perform' ),
 					'fields'      => [
 						[
 							'id'        => 'disable_self_pingbacks',
@@ -531,7 +538,7 @@ class Helpers {
 							'id'        => 'disable_password_strength_meter',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Disable Password Strength Meter', 'perform' ),
-							'desc'      => esc_html__( 'Prevents loading of the password strength meter script (zxcvbn.js) on non-essential admin pages.', 'perform' ),
+							'desc'      => esc_html__( 'Stop loading the WordPress password strength meter. Check password forms on your site and in the admin before enabling.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -548,7 +555,7 @@ class Helpers {
 								'disable_everywhere' => esc_html__( 'Disable Everywhere', 'perform' ),
 								'allow_posts'        => esc_html__( 'Only Allow When Editing Posts/Pages', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Stops or limits the WordPress Heartbeat API that sends frequent AJAX requests from the browser to the server.', 'perform' ),
+							'desc'      => esc_html__( 'Heartbeat supports editor autosaves, post locking, and login checks. Disabling it everywhere can interrupt these features.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -561,12 +568,12 @@ class Helpers {
 							'type'      => 'select',
 							'name'      => esc_html__( 'Heartbeat Frequency', 'perform' ),
 							'options'   => [
-								''   => esc_html__( '15 Seconds', 'perform' ) . ' (' . esc_html__( 'Default', 'perform' ) . ')',
+								''   => esc_html__( 'WordPress default', 'perform' ),
 								'30' => esc_html__( '30 Seconds', 'perform' ),
 								'45' => esc_html__( '45 Seconds', 'perform' ),
 								'60' => esc_html__( '60 Seconds', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Adjusts how often the Heartbeat API runs (lower frequency = fewer background requests).', 'perform' ),
+							'desc'      => esc_html__( 'A longer interval sends fewer background requests. The default leaves WordPress in control.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -611,7 +618,7 @@ class Helpers {
 								'240' => esc_html__( '4 Minutes', 'perform' ),
 								'300' => esc_html__( '5 Minutes', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Controls how often posts are autosaved while editing, reducing unnecessary database writes.', 'perform' ),
+							'desc'      => esc_html__( 'Choose how often WordPress saves a draft while you edit. Longer intervals can leave more changes unsaved. A site-defined interval takes precedence.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -631,7 +638,7 @@ class Helpers {
 							'id'        => 'enable_assets_manager',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Enable Assets Manager', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will allow you to manage your assets more effectively.', 'perform' ),
+							'desc'      => esc_html__( 'Choose which scripts and styles to unload on specific pages using the Assets Manager.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -643,7 +650,7 @@ class Helpers {
 							'id'        => 'dns_prefetch',
 							'type'      => 'textarea',
 							'name'      => esc_html__( 'DNS Prefetch', 'perform' ),
-							'desc'      => esc_html__( 'Resolve domain names before a user clicks. Format: //domain.tld (one per line)', 'perform' ),
+							'desc'      => esc_html__( 'Ask browsers to look up external domains early. Enter one domain per line, for example //cdn.example.com.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -655,7 +662,7 @@ class Helpers {
 							'id'        => 'preconnect',
 							'type'      => 'textarea',
 							'name'      => esc_html__( 'Preconnect', 'perform' ),
-							'desc'      => esc_html__( 'Establish a connection to another origin before a user clicks. Format: //domain.tld (one per line)', 'perform' ),
+							'desc'      => esc_html__( 'Ask browsers to connect early to servers your pages use. Enter one origin per line, for example https://cdn.example.com.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -675,7 +682,7 @@ class Helpers {
 							'id'        => 'enable_cdn',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Enable CDN', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will allow you to use a CDN for your static assets.', 'perform' ),
+							'desc'      => esc_html__( 'Rewrite eligible file URLs to use the CDN address below.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -687,7 +694,7 @@ class Helpers {
 							'id'        => 'cdn_url',
 							'type'      => 'text',
 							'name'      => esc_html__( 'CDN URL', 'perform' ),
-							'desc'      => esc_html__( 'Enter the URL of your CDN provider.', 'perform' ),
+							'desc'      => esc_html__( 'Enter the address that serves your files, for example https://cdn.example.com.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -742,7 +749,8 @@ class Helpers {
 						[
 							'id'        => 'page_cache_ttl',
 							'type'      => 'select',
-							'name'      => esc_html__( 'Cache TTL', 'perform' ),
+							'default'   => '3600',
+							'name'      => esc_html__( 'Cache lifetime', 'perform' ),
 							'options'   => [
 								'300'   => esc_html__( '5 Minutes', 'perform' ),
 								'900'   => esc_html__( '15 Minutes', 'perform' ),
@@ -762,7 +770,8 @@ class Helpers {
 						[
 							'id'        => 'page_cache_swr_ttl',
 							'type'      => 'select',
-							'name'      => esc_html__( 'Stale Revalidate Window', 'perform' ),
+							'default'   => '21600',
+							'name'      => esc_html__( 'Serve expired pages for', 'perform' ),
 							'options'   => [
 								'900'   => esc_html__( '15 Minutes', 'perform' ),
 								'1800'  => esc_html__( '30 Minutes', 'perform' ),
@@ -771,7 +780,7 @@ class Helpers {
 								'43200' => esc_html__( '12 Hours', 'perform' ),
 								'86400' => esc_html__( '24 Hours', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Serve stale pages while refreshing them in the background.', 'perform' ),
+							'desc'      => esc_html__( 'After a cached page expires, choose how long visitors can receive the previous copy while it refreshes.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -783,7 +792,7 @@ class Helpers {
 							'id'        => 'cache_separate_query_params',
 							'type'      => 'text',
 							'name'      => esc_html__( 'Separate Query Params', 'perform' ),
-							'desc'      => esc_html__( 'Comma-separated query keys that should generate separate cache entries. Tracking params are ignored automatically.', 'perform' ),
+							'desc'      => esc_html__( 'Comma-separated query keys that should generate separate cache entries. When this list is set, other query keys share the same cache entry. Use query bypass rules for dynamic requests. Tracking params are ignored automatically.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -871,7 +880,7 @@ class Helpers {
 							'id'        => 'enable_cache_preload',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Enable Adaptive Preloader', 'perform' ),
-							'desc'      => esc_html__( 'Preloads cache from sitemap and high-miss URLs using adaptive request rate.', 'perform' ),
+							'desc'      => esc_html__( 'Warm the cache for pages in your sitemap and pages that often miss the cache. Perform adjusts the request rate to server load.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -882,6 +891,7 @@ class Helpers {
 						[
 							'id'        => 'cache_slow_request_threshold_ms',
 							'type'      => 'select',
+							'default'   => '1200',
 							'name'      => esc_html__( 'Slow Request Threshold', 'perform' ),
 							'options'   => [
 								'500'  => esc_html__( '500ms', 'perform' ),
@@ -889,7 +899,7 @@ class Helpers {
 								'1200' => esc_html__( '1200ms', 'perform' ),
 								'2000' => esc_html__( '2000ms', 'perform' ),
 							],
-							'desc'      => esc_html__( 'Tracks uncached requests slower than this value in observability stats.', 'perform' ),
+							'desc'      => esc_html__( 'Show uncached requests that exceed this time in the cache activity report.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -948,10 +958,22 @@ class Helpers {
 					'description' => esc_html__( 'Settings for advanced configurations.', 'perform' ),
 					'fields'      => [
 						[
+							'id'   => 'enable_admin_performance_monitor',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Admin Performance Monitor', 'perform' ),
+							'desc' => esc_html__( 'Record timing, memory use, and database query counts for sampled admin requests on this site.', 'perform' ),
+						],
+						[
+							'id'   => 'enable_admin_asset_audit',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Admin Asset Audit', 'perform' ),
+							'desc' => esc_html__( 'Temporarily inventory script and style handles across sampled WordPress admin screens without disabling anything.', 'perform' ),
+						],
+						[
 							'id'        => 'remove_data_on_uninstall',
 							'type'      => 'toggle',
 							'name'      => esc_html__( 'Remove Data on Uninstall', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will remove all plugin data upon uninstallation.', 'perform' ),
+							'desc'      => esc_html__( 'Delete Perform settings and stored reports when you uninstall the plugin. Deactivating it does not delete them.', 'perform' ),
 							'help_link' => esc_url(
 								add_query_arg(
 									$utm_args,
@@ -965,14 +987,39 @@ class Helpers {
 			'woocommerce' => [
 				[
 					'title'       => esc_html__( 'WooCommerce Settings', 'perform' ),
-					'description' => esc_html__( 'Settings specific to WooCommerce.', 'perform' ),
+					'description' => esc_html__( 'Control WooCommerce scripts, styles, and widgets.', 'perform' ),
 					'fields'      => [
 						[
-							'id'        => 'enable_woocommerce_manager',
-							'type'      => 'toggle',
-							'name'      => esc_html__( 'Enable WooCommerce Manager', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will allow you to manage WooCommerce specific settings.', 'perform' ),
-							'help_link' => esc_url(
+							'id'   => 'disable_woocommerce_assets',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Unload store assets on other pages', 'perform' ),
+							'desc' => esc_html__( 'Remove standard WooCommerce scripts and styles outside store, cart, checkout, and account pages. Leave this off if you use product blocks or shortcodes on other pages.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_cart_fragmentation',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Limit cart fragment updates', 'perform' ),
+							'desc' => esc_html__( 'Stop the cart fragments script outside the cart and checkout. Classic mini-carts may show an outdated total until the page reloads.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_status',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Hide the WooCommerce status widget', 'perform' ),
+							'desc' => esc_html__( 'Remove the store status panel from the WordPress dashboard.', 'perform' ),
+						],
+						[
+							'id'   => 'disable_woocommerce_widgets',
+							'type' => 'toggle',
+							'name' => esc_html__( 'Disable classic WooCommerce widgets', 'perform' ),
+							'desc' => esc_html__( 'Existing classic store widgets may disappear from sidebars and footers. This does not disable WooCommerce blocks.', 'perform' ),
+						],
+						[
+							'id'                => 'enable_woocommerce_manager',
+							'compatibilityOnly' => true,
+							'type'              => 'toggle',
+							'name'              => esc_html__( 'Enable WooCommerce Manager', 'perform' ),
+							'desc'              => esc_html__( 'Saved for compatibility. This switch does not turn on WooCommerce optimizations.', 'perform' ),
+							'help_link'         => esc_url(
 								add_query_arg(
 									$utm_args,
 									'https://performwp.com/docs/woocommerce-manager'
@@ -980,11 +1027,12 @@ class Helpers {
 							),
 						],
 						[
-							'id'        => 'woocommerce_cache',
-							'type'      => 'toggle',
-							'name'      => esc_html__( 'Enable WooCommerce Cache', 'perform' ),
-							'desc'      => esc_html__( 'Enabling this will cache WooCommerce pages for better performance.', 'perform' ),
-							'help_link' => esc_url(
+							'id'                => 'woocommerce_cache',
+							'compatibilityOnly' => true,
+							'type'              => 'toggle',
+							'name'              => esc_html__( 'Enable WooCommerce Cache', 'perform' ),
+							'desc'              => esc_html__( 'Saved for compatibility. To manage page caching, use the Cache tab.', 'perform' ),
+							'help_link'         => esc_url(
 								add_query_arg(
 									$utm_args,
 									'https://performwp.com/docs/woocommerce-cache'

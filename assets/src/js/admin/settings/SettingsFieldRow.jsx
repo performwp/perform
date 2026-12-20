@@ -1,4 +1,5 @@
 import { FormToggle, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
+import { __, sprintf } from '@wordpress/i18n';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 
 const SENSITIVE_KEYS = window.performwpSettings?.sensitiveKeys || [];
@@ -23,7 +24,12 @@ export const normalizeOptions = ( options ) => {
 	}
 
 	if ( 'object' === typeof options ) {
-		return Object.keys( options ).map( ( key ) => ( {
+		const keys = Object.keys( options );
+		if ( keys.includes( '' ) ) {
+			keys.splice( keys.indexOf( '' ), 1 );
+			keys.unshift( '' );
+		}
+		return keys.map( ( key ) => ( {
 			label: options[ key ],
 			value: key,
 		} ) );
@@ -48,7 +54,7 @@ const SettingsFieldRow = ( { field, value, onChange } ) => {
 	const labelId = `${ id }-label`;
 	const descriptionId = `${ id }-description`;
 	const sensitive = SENSITIVE_KEYS.includes( id );
-	const visibleValue = sensitive && value === MASKED_SECRET_VALUE ? '' : value ?? '';
+	const visibleValue = sensitive && value === MASKED_SECRET_VALUE ? '' : ( value ?? '' );
 	const controlProps = {
 		...rest,
 		disabled,
@@ -112,23 +118,32 @@ const SettingsFieldRow = ( { field, value, onChange } ) => {
 			/>
 		);
 	} else {
-		control = <p className="perform-settings-field__unsupported">{ `Unsupported field type: ${ type }` }</p>;
+		control = (
+			<p className="perform-settings-field__unsupported">
+				{ __( 'This setting cannot be edited here.', 'perform' ) }
+			</p>
+		);
 	}
 
 	return (
 		<div className="perform-settings-field" data-control={ type }>
 			<div className="perform-settings-field__copy">
 				<div className="perform-settings-field__title-row">
-					<h4 id={ labelId }>{ name }</h4>
+					<h3 id={ labelId }>{ name }</h3>
 					{ helpLink && (
 						<a
 							href={ helpLink }
 							target="_blank"
 							rel="noopener noreferrer"
 							className="perform-settings-field__learn-more"
+							aria-label={ sprintf(
+								/* translators: %s: setting name. */
+								__( 'Learn more about %s (opens in a new tab)', 'perform' ),
+								name
+							) }
 						>
-							Learn more
-							<ArrowTopRightOnSquareIcon aria-hidden="true" />
+							{ __( 'Learn more', 'perform' ) }
+							<ArrowTopRightOnSquareIcon className="perform-ui-icon" aria-hidden="true" />
 						</a>
 					) }
 				</div>
@@ -136,7 +151,7 @@ const SettingsFieldRow = ( { field, value, onChange } ) => {
 					{ desc }
 					{ sensitive && value === MASKED_SECRET_VALUE && (
 						<span className="perform-settings-field__saved-secret">
-							Existing secret is saved. Enter a new value only to replace it.
+							{ __( 'A value is already saved. Enter a new value to replace it.', 'perform' ) }
 						</span>
 					) }
 				</p>

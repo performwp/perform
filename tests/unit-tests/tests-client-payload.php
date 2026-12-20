@@ -4,6 +4,25 @@ use PHPUnit\Framework\TestCase;
 use Perform\Admin\Settings\ClientPayload;
 
 final class Tests_Client_Payload extends TestCase {
+	public function test_only_declared_fields_are_sent_to_the_browser() {
+		$payload = ClientPayload::sanitize_for_client(
+			[
+				'legacy_private'       => 'not-a-ui-field',
+				'cloudflare_api_token' => [ 'nested-value' ],
+				'cdn_url'              => [ 'invalid' ],
+				'dns_prefetch'         => [ 'first', [], '', '0', 'last' ],
+			]
+		);
+		$this->assertSame(
+			[
+				'cloudflare_api_token' => '',
+				'cdn_url'              => '',
+				'dns_prefetch'         => "first\n0\nlast",
+			],
+			$payload
+		);
+	}
+
 	public function test_masks_sensitive_settings_for_client_payload() {
 		$payload = ClientPayload::sanitize_for_client(
 			[

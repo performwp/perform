@@ -1,8 +1,10 @@
 import SettingsHeader from './SettingsHeader';
 import SettingsNav from './SettingsNav';
 import Footer from './Footer';
-import DiagnosticsPanel from './DiagnosticsPanel';
-import { useState, useEffect, useMemo, useRef } from '@wordpress/element';
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import { isSettingsWorkspace } from './navigation';
+import { buildInitialFieldValues } from './settings/fieldValues';
 
 const SETTINGS = window.performwpSettings || {};
 const SETTINGS_TABS = SETTINGS.tabs || {};
@@ -10,7 +12,16 @@ const SETTINGS_FIELDS = SETTINGS.fields || {};
 const SAVED_SETTINGS = SETTINGS.saved || {};
 const INITIAL_DIAGNOSTICS = SETTINGS.diagnostics || {};
 const DASHBOARD = SETTINGS.dashboard || {};
-const TAB_KEYS = [ 'dashboard', ...Object.keys( SETTINGS_TABS ) ];
+const DATABASE_AUDIT = SETTINGS.databaseAudit || {};
+const SITE_INVENTORY = SETTINGS.siteInventory || {};
+const SYSTEM_HEALTH = SETTINGS.systemHealth || {};
+const ADMIN_PERFORMANCE = SETTINGS.adminPerformance || {};
+const CRON_PRESSURE = SETTINGS.cronPressure || {};
+const ADMIN_ASSET_AUDIT = SETTINGS.adminAssetAudit || {};
+const PLUGIN_IMPACT = SETTINGS.pluginImpact || {};
+const ACTION_SCHEDULER = SETTINGS.actionScheduler || {};
+const TAB_KEYS = [ 'dashboard', 'diagnostics', ...Object.keys( SETTINGS_TABS ) ];
+const AUTOSAVE_DELAY = 600;
 
 const normalizeTab = ( tab ) => ( TAB_KEYS.includes( tab ) ? tab : 'dashboard' );
 
@@ -19,33 +30,49 @@ const getTabFromUrl = () => normalizeTab( new URL( window.location.href ).search
 const SettingsApp = () => {
 	const tabs = SETTINGS_TABS;
 	const fields = SETTINGS_FIELDS;
-	const initialValues = useMemo( () => {
-		// Build a map of field id => saved value (if present) or default value (empty string or false)
-		const values = {};
-		Object.keys( fields ).forEach( ( tab ) => {
-			fields[ tab ].forEach( ( card ) => {
-				( card.fields || [] ).forEach( ( f ) => {
-					const savedVal =
-						SAVED_SETTINGS && Object.prototype.hasOwnProperty.call( SAVED_SETTINGS, f.id )
-							? SAVED_SETTINGS[ f.id ]
-							: undefined;
-					if ( typeof savedVal !== 'undefined' ) {
-						values[ f.id ] = savedVal;
-					} else {
-						values[ f.id ] = f.default ?? ( f.type === 'toggle' ? false : '' );
-					}
-				} );
-			} );
-		} );
-		return values;
-	}, [ fields ] );
+	const initialValues = useMemo( () => buildInitialFieldValues( fields, SAVED_SETTINGS ), [ fields ] );
 
 	const [ fieldValues, setFieldValues ] = useState( initialValues );
+	const [ savedSnapshot, setSavedSnapshot ] = useState( initialValues );
 	const [ saving, setSaving ] = useState( false );
 	const [ message, setMessage ] = useState( null );
+	const [ uncertainKeys, setUncertainKeys ] = useState( [] );
 	const [ diagnostics, setDiagnostics ] = useState( INITIAL_DIAGNOSTICS );
-	const [ activeTab, setActiveTab ] = useState( () => normalizeTab( SETTINGS.activeTab ) );
-	const messageTimerRef = useRef( null );
+	const [ activeTab, setActiveTab ] = useState( getTabFromUrl );
+	const [ insightsNavigation, setInsightsNavigation ] = useState( 0 );
+	const noticesRef = useRef( null );
+	const inFlightRef = useRef( false );
+
+	useLayoutEffect( () => {
+		const page = document.getElementById( 'perform-settings-page' );
+		const noticeSlot = noticesRef.current;
+		if ( ! page || ! noticeSlot ) {
+			return undefined;
+		}
+
+		const movedNotices = [];
+		document
+			.querySelectorAll( '#wpbody-content .notice, #wpbody-content > .updated, #wpbody-content > .error' )
+			.forEach( ( notice ) => {
+				if ( page.contains( notice ) ) {
+					return;
+				}
+				movedNotices.push( {
+					notice,
+					parent: notice.parentNode,
+					nextSibling: notice.nextSibling,
+				} );
+				noticeSlot.appendChild( notice );
+			} );
+
+		return () => {
+			movedNotices.reverse().forEach( ( { notice, parent, nextSibling } ) => {
+				if ( parent ) {
+					parent.insertBefore( notice, nextSibling?.parentNode === parent ? nextSibling : null );
+				}
+			} );
+		};
+	}, [] );
 
 	const handleTabChange = ( tab ) => {
 		const nextTab = normalizeTab( tab );
@@ -60,13 +87,37 @@ const SettingsApp = () => {
 		window.history.pushState( { performTab: nextTab }, '', url );
 	};
 
-	// dirty detection
-
 	const handleFieldChange = ( id, value ) => {
-		setFieldValues( ( prev ) => ( { ...prev, [ id ]: value } ) );
+		setFieldValues( ( prev ) => ( prev[ id ] === value ? prev : { ...prev, [ id ]: value } ) );
+		// An ambiguous response requires an explicit retry, even after another edit.
+		if ( ! uncertainKeys.length ) {
+			setMessage( null );
+		}
 	};
 
-	const handleSave = async () => {
+	const handleSave = useCallback( async () => {
+		if ( inFlightRef.current ) {
+			return;
+		}
+		const submittedSnapshot = { ...fieldValues };
+		const maskedSecret = SETTINGS.maskedSecretValue || '__PERFORM_MASKED_SECRET__';
+		if ( uncertainKeys.some( ( key ) => submittedSnapshot[ key ] === maskedSecret ) ) {
+			setMessage( {
+				type: 'error',
+				text: __( 'The previous save may have succeeded. Enter the secret again and retry.', 'perform' ),
+			} );
+			return;
+		}
+		// Submit only edits: rendering a default must not persist it or rewrite unrelated legacy values.
+		const changedValues = Object.fromEntries(
+			Object.entries( submittedSnapshot ).filter(
+				( [ key, value ] ) => value !== savedSnapshot[ key ] || uncertainKeys.includes( key )
+			)
+		);
+		if ( ! Object.keys( changedValues ).length ) {
+			return;
+		}
+		inFlightRef.current = true;
 		setSaving( true );
 		setMessage( null );
 		try {
@@ -78,85 +129,72 @@ const SettingsApp = () => {
 				body: new URLSearchParams( {
 					action: 'perform_save_settings',
 					nonce: SETTINGS.nonce || '',
-					data: JSON.stringify( fieldValues ),
+					data: JSON.stringify( changedValues ),
 				} ),
 			} );
+			if ( res.ok === false ) {
+				throw new Error( __( 'Save failed. Please try again.', 'perform' ) );
+			}
 			const json = await res.json();
-			if ( json && json.success ) {
-				setMessage( { text: json.data?.message || 'Settings saved.', type: 'success' } );
+			if ( json?.success === true ) {
+				// Later edits remain dirty until their own submission is acknowledged.
+				setSavedSnapshot( ( previous ) => ( {
+					...previous,
+					...changedValues,
+				} ) );
+				setUncertainKeys( ( previous ) =>
+					previous.filter( ( key ) => ! Object.prototype.hasOwnProperty.call( changedValues, key ) )
+				);
+				setMessage( {
+					text: json.data?.message || __( 'Settings saved.', 'perform' ),
+					type: 'success',
+				} );
 				if ( json.data?.diagnostics ) {
 					setDiagnostics( json.data.diagnostics );
 				}
-				// update initialValues snapshot
-				// mutate initialValues object won't update memo, so reset by rebuild: setFieldValues equals current, but we need to reset initialValues - simplest approach: set initial snapshot to current by resetting via a state.
-				// We'll set the initialValues by replacing the state used for comparison: emulate by setting all initialValues to current values via a ref - but here we'll just clear dirty by resetting initialValues via resetting fieldValues baseline.
-				// For simplicity, update initialValues by assigning to window.performwpSettings._initial = fieldValues (not ideal), but we can update local initialValues via a small trick: setFieldValues to same and update a savedSnapshot state.
-				// Implement savedSnapshot state instead.
+			} else if ( json?.success === false ) {
+				setMessage( {
+					text: ( json && json.data && json.data.message ) || __( 'Save failed.', 'perform' ),
+					type: 'error',
+				} );
 			} else {
-				setMessage( { text: ( json && json.data && json.data.message ) || 'Save failed.', type: 'error' } );
+				throw new Error( __( 'The save response could not be confirmed. Please retry.', 'perform' ) );
 			}
-		} catch ( e ) {
-			setMessage( { text: e.message || 'Save failed.', type: 'error' } );
+		} catch {
+			setUncertainKeys( ( previous ) => [ ...new Set( [ ...previous, ...Object.keys( changedValues ) ] ) ] );
+			setMessage( {
+				text: __( 'The save could not be confirmed and may have succeeded. Please retry.', 'perform' ),
+				type: 'error',
+			} );
 		} finally {
+			inFlightRef.current = false;
 			setSaving( false );
 		}
-	};
+	}, [ fieldValues, savedSnapshot, uncertainKeys ] );
 
-	// Add a savedSnapshot state to serve as baseline for dirty calculation
-	const [ savedSnapshot, setSavedSnapshot ] = useState( initialValues );
-
-	useEffect( () => {
-		// when initialValues changes (first render) set snapshot
-		setSavedSnapshot( initialValues );
-		setFieldValues( initialValues );
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [ initialValues ] );
-
-	// recompute dirty based on savedSnapshot
 	const isDirty = useMemo( () => {
 		return Object.keys( fieldValues ).some( ( k ) => fieldValues[ k ] !== savedSnapshot[ k ] );
 	}, [ fieldValues, savedSnapshot ] );
 
-	// update savedSnapshot on successful save by watching message success
 	useEffect( () => {
-		if ( message && message.type === 'success' ) {
-			setSavedSnapshot( fieldValues );
+		if ( ! isDirty || saving || uncertainKeys.length || 'error' === message?.type ) {
+			return undefined;
 		}
-	}, [ message, fieldValues ] );
+		const timer = setTimeout( handleSave, AUTOSAVE_DELAY );
+		return () => clearTimeout( timer );
+	}, [ handleSave, isDirty, saving, message, uncertainKeys ] );
 
-	// Auto-dismiss message after 5 seconds
 	useEffect( () => {
-		if ( ! message || ! message.text ) {
-			return;
+		if ( ! isDirty && ! saving && ! uncertainKeys.length ) {
+			return undefined;
 		}
-		// Clear previous timer
-		if ( messageTimerRef.current ) {
-			clearTimeout( messageTimerRef.current );
-			messageTimerRef.current = null;
-		}
-		messageTimerRef.current = setTimeout( () => {
-			setMessage( null );
-			messageTimerRef.current = null;
-		}, 5000 );
-
-		return () => {
-			if ( messageTimerRef.current ) {
-				clearTimeout( messageTimerRef.current );
-				messageTimerRef.current = null;
-			}
+		const warnBeforeUnload = ( event ) => {
+			event.preventDefault();
+			event.returnValue = '';
 		};
-	}, [ message ] );
-
-	// Clear timer on unmount
-	useEffect(
-		() => () => {
-			if ( messageTimerRef.current ) {
-				clearTimeout( messageTimerRef.current );
-				messageTimerRef.current = null;
-			}
-		},
-		[]
-	);
+		window.addEventListener( 'beforeunload', warnBeforeUnload );
+		return () => window.removeEventListener( 'beforeunload', warnBeforeUnload );
+	}, [ isDirty, saving, uncertainKeys ] );
 
 	useEffect( () => {
 		const handlePopState = () => setActiveTab( getTabFromUrl() );
@@ -167,20 +205,46 @@ const SettingsApp = () => {
 
 	return (
 		<>
-			<SettingsHeader />
+			<SettingsHeader
+				activeTab={ activeTab }
+				onTabChange={ ( tab ) => {
+					if ( 'inventory' === tab ) {
+						setInsightsNavigation( ( previous ) => previous + 1 );
+					}
+					handleTabChange( tab );
+				} }
+			/>
+			<div ref={ noticesRef } className="perform-settings-notices" />
 			<SettingsNav
 				fields={ fields }
 				tabs={ tabs }
-				dashboard={ DASHBOARD }
+				dashboard={ { ...DASHBOARD, pageCacheEnabled: savedSnapshot.enable_page_cache } }
 				diagnostics={ diagnostics }
+				databaseAudit={ DATABASE_AUDIT }
+				siteInventory={ SITE_INVENTORY }
+				systemHealth={ SYSTEM_HEALTH }
+				adminPerformance={ ADMIN_PERFORMANCE }
+				cronPressure={ CRON_PRESSURE }
+				adminAssetAudit={ ADMIN_ASSET_AUDIT }
+				pluginImpact={ PLUGIN_IMPACT }
+				actionScheduler={ ACTION_SCHEDULER }
 				activeTab={ activeTab }
+				insightsNavigation={ insightsNavigation }
 				onTabChange={ handleTabChange }
 				fieldValues={ fieldValues }
 				onFieldChange={ handleFieldChange }
 			/>
-			{ 'dashboard' === activeTab && <DiagnosticsPanel diagnostics={ diagnostics } /> }
-			{ 'cache-stats' !== activeTab && (
-				<Footer dirty={ isDirty } saving={ saving } message={ message } onSave={ handleSave } />
+			{ ( ( isSettingsWorkspace( activeTab ) && 'cache-stats' !== activeTab ) ||
+				isDirty ||
+				saving ||
+				'error' === message?.type ) && (
+				<Footer
+					dirty={ isDirty || 0 < uncertainKeys.length }
+					saving={ saving }
+					uncertain={ 0 < uncertainKeys.length }
+					message={ message }
+					onRetry={ handleSave }
+				/>
 			) }
 		</>
 	);

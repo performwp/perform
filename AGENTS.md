@@ -4,12 +4,33 @@ Guidance for AI coding agents working on the Perform WordPress plugin.
 
 ## Project Snapshot
 - Plugin: `Perform`
-- Current public line: `1.5.1`
-- Active release branch in this workspace: `release/1.6.0`
 - Stack:
   - PHP (WordPress plugin, PSR-4 autoload `Perform\\` -> `src/`)
   - JS/CSS via `@wordpress/scripts` + webpack output in `assets/dist`
   - Freemius SDK via Composer
+
+## Branch And Release Workflow
+- `develop` is the default integration branch for workflow-policy and documentation changes unless current release evidence proves a different base.
+- Release-scoped work uses `release/<milestone>` branches. Verify the live branch list each run instead of hardcoding a single active release branch here.
+- If an issue or milestone maps to an existing `release/<milestone>` branch, create the work branch from that release branch and set the PR base explicitly.
+- Verify the current public version and release line from live repo metadata such as `readme.txt`, GitHub releases, and WordPress.org signals rather than relying on a static value in this file.
+- Release-readiness checks are project-specific: evaluate minor releases on a 30-day cadence and patch releases on a 7-day cadence within the same minor line.
+- Treat `x.9.x` as the pre-major rollover boundary: if that line is exhausted, the next planned release target should become `(x+1).0.0`.
+- At cadence checkpoints, verify the active milestone due date and latest public release live, then flag owner approval when a patch or minor candidate is justified by security, regression, compatibility, packaging, or high-impact stability/performance needs.
+
+## Live Rehydration Checklist
+- Start every task with `git status --short --branch` and `git rev-parse --show-toplevel`; stop or switch context if the checkout is dirty, detached, or not the Perform repo.
+- Fetch the remote branch list before choosing a base branch, then verify whether the target milestone has an existing `release/<milestone>` branch.
+- Check `perform.php`, `readme.txt`, the latest GitHub release, open PRs, open issues, and the active milestone before editing or reporting release status.
+- Confirm local Git identity is `Mehul Gohil <hello@mehulgohil.com>` before creating commits.
+- Keep the final report tied to verified sources: branch/base, issue or PR URLs, validation run, and any intentionally skipped gates.
+
+## Contributor PR Compatibility
+- When a task references a contributor PR, issue, branch, or URL, inspect that exact item before broad queue scans or inferred replacement work.
+- Treat human contributor PRs separately from bot/dependency PRs; review their diff scope, base branch, conflicts, CI, and current-code relevance before deciding next action.
+- Prefer actionable review comments before closure: note what is useful, what blocks merge, what proof is missing, and what change would make the PR acceptable.
+- If maintainer replacement work is needed, create the replacement PR first, reference the contributor PR, preserve credit where appropriate, and close only with a clear reason and replacement link.
+- Do not merge dirty, failing, stale-base, or broad-churn contributor PRs without first reconciling conflicts, validation, and compatibility against the current codebase.
 
 ## Non-Negotiable Compatibility Rules
 - Do not rename existing option/meta keys used by released versions.
@@ -72,7 +93,7 @@ Guidance for AI coding agents working on the Perform WordPress plugin.
 
 ## Build, Lint, and Analysis Commands
 - Node runtime:
-  - Use Node.js 24.x (`.nvmrc` and `.node-version` are authoritative for this release line)
+  - Use Node.js >=24.22.1 <25.0.0 (`.nvmrc` and `.node-version` pin 24.22.1 for this release line)
 - JS/CSS dev build:
   - `npm run start`
 - JS/CSS prod build:
@@ -101,7 +122,7 @@ Guidance for AI coding agents working on the Perform WordPress plugin.
   - verify save flow still works via `perform_save_settings` ajax
   - verify the settings page script path matches built artifact names
 - For tooling/CI changes:
-  - preserve the Node 24 Active LTS policy unless the release plan changes
+  - preserve the Node >=24.22.1 <25.0.0 tooling policy unless the release plan changes
   - keep GitHub Actions on maintained action versions
   - run or document any unrun Composer, npm, PHPUnit, and Playwright validation gates
 

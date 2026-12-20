@@ -8,6 +8,8 @@
 
 namespace Perform\Admin\Settings;
 
+use Perform\Includes\Helpers;
+
 // Bailout, if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -33,92 +35,43 @@ final class ClientPayload {
 	/**
 	 * Sanitize stored settings before localizing to JS.
 	 *
-	 * @param array<string, mixed> $settings Stored settings.
-	 *
+	 * @param array<string, mixed>      $settings Stored settings.
+	 * @param array<string, mixed>|null $fields   Optional grouped settings schema.
 	 * @return array<string, mixed>
 	 */
-	public static function sanitize_for_client( array $settings ) {
-		$settings = self::normalize_textarea_values_for_client( $settings );
-
-		foreach ( self::get_sensitive_keys() as $key ) {
-			if ( ! array_key_exists( $key, $settings ) ) {
-				continue;
+	public static function sanitize_for_client( array $settings, ?array $fields = null ) {
+		$index = Helpers::index_settings_fields( $fields ?? Helpers::get_settings_fields() );
+		// Extension and legacy values stay in storage, not in the settings page source.
+		$payload = array_intersect_key( $settings, $index );
+		foreach ( $payload as $key => $value ) {
+			if ( in_array( $key, self::get_sensitive_keys(), true ) ) {
+				$payload[ $key ] = is_scalar( $value ) && '' !== trim( (string) $value ) ? self::MASKED_SECRET : '';
+			} elseif ( 'textarea' === $index[ $key ]['type'] ) {
+				$payload[ $key ] = self::textarea_value( $value );
+			} elseif ( ! is_scalar( $value ) ) {
+				$payload[ $key ] = '';
 			}
-
-			$value = $settings[ $key ];
-			if ( ! is_scalar( $value ) ) {
-				$settings[ $key ] = '';
-				continue;
-			}
-
-			$settings[ $key ] = '' !== trim( (string) $value ) ? self::MASKED_SECRET : '';
 		}
-
-		return $settings;
+		return $payload;
 	}
 
 	/**
-	 * Normalize stored textarea arrays to strings for React textarea controls.
+	 * Use the same multiline representation when rendering and comparing legacy lists.
 	 *
-	 * @param array<string, mixed> $settings Stored settings.
-	 *
-	 * @return array<string, mixed>
+	 * @param mixed $value Stored textarea or list.
 	 */
-	private static function normalize_textarea_values_for_client( array $settings ) {
-		$textarea_keys = self::get_textarea_field_keys();
-
-		foreach ( $textarea_keys as $key ) {
-			if ( empty( $settings[ $key ] ) || ! is_array( $settings[ $key ] ) ) {
-				continue;
-			}
-
-			$settings[ $key ] = implode(
-				"\n",
-				array_filter(
-					array_map(
-						static function ( $value ) {
-							return is_scalar( $value ) ? (string) $value : '';
-						},
-						$settings[ $key ]
-					),
-					static function ( $value ) {
-						return '' !== $value;
-					}
-				)
-			);
+	public static function textarea_value( $value ): string {
+		if ( ! is_array( $value ) ) {
+			return is_scalar( $value ) ? (string) $value : '';
 		}
 
-		return $settings;
-	}
-
-	/**
-	 * Get field ids for textarea controls.
-	 *
-	 * @return array<int, string>
-	 */
-	private static function get_textarea_field_keys() {
-		$keys   = [];
-		$fields = \Perform\Includes\Helpers::get_settings_fields();
-
-		foreach ( $fields as $cards ) {
-			if ( ! is_array( $cards ) ) {
-				continue;
-			}
-
-			foreach ( $cards as $card ) {
-				if ( empty( $card['fields'] ) || ! is_array( $card['fields'] ) ) {
-					continue;
-				}
-
-				foreach ( $card['fields'] as $field ) {
-					if ( isset( $field['id'], $field['type'] ) && 'textarea' === $field['type'] ) {
-						$keys[] = (string) $field['id'];
-					}
-				}
+		$lines = [];
+		foreach ( $value as $line ) {
+			if ( is_scalar( $line ) && '' !== (string) $line ) {
+				$lines[] = (string) $line;
 			}
 		}
-
-		return array_values( array_unique( $keys ) );
+		return implode( "\n", $lines );
 	}
 
 	/**
