@@ -101,9 +101,11 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright smoke tests
+        id: browser
         run: npm run test:e2e:ci
 
       - name: Verify packaged upgrade and WooCommerce cache behavior
+        if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: bash tests/e2e/upgrade.sh

@@ -89,6 +89,7 @@ test( 'settings save, Assets Manager, and page cache smoke paths work', async ( 
 	await page.reload();
 	await expect( page.getByRole( 'combobox', { name: 'Cache lifetime' } ) ).toHaveValue( '3600' );
 	await expect( page.getByRole( 'combobox', { name: 'Serve expired pages for' } ) ).toHaveValue( '21600' );
+	await page.locator( '.perform-settings-group > summary' ).filter( { hasText: 'Performance thresholds' } ).click();
 	await expect( page.getByRole( 'combobox', { name: 'Slow Request Threshold' } ) ).toHaveValue( '1200' );
 
 	await page.goto( '/?perform' );
