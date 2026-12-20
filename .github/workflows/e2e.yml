@@ -103,6 +103,11 @@ jobs:
       - name: Run Playwright smoke tests
         run: npm run test:e2e:ci
 
+      - name: Verify packaged upgrade and WooCommerce cache behavior
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash tests/e2e/upgrade.sh
+
       - name: Upload settings UI proof
         if: always()
         uses: actions/upload-artifact@v4

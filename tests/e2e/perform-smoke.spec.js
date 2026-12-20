@@ -87,9 +87,9 @@ test( 'settings save, Assets Manager, and page cache smoke paths work', async ( 
 	await expect( autosaveState( page ) ).toHaveText( 'All changes saved' );
 	await expect( page ).toHaveURL( /[?&]tab=cache(?:&|$)/ );
 	await page.reload();
-	await expect( page.getByLabel( 'Cache lifetime' ) ).toHaveValue( '3600' );
-	await expect( page.getByLabel( 'Serve expired pages for' ) ).toHaveValue( '21600' );
-	await expect( page.getByLabel( 'Slow Request Threshold' ) ).toHaveValue( '1200' );
+	await expect( page.getByRole( 'combobox', { name: 'Cache lifetime' } ) ).toHaveValue( '3600' );
+	await expect( page.getByRole( 'combobox', { name: 'Serve expired pages for' } ) ).toHaveValue( '21600' );
+	await expect( page.getByRole( 'combobox', { name: 'Slow Request Threshold' } ) ).toHaveValue( '1200' );
 
 	await page.goto( '/?perform' );
 	await expect( page.locator( '#perform-assets-manager' ) ).toBeVisible();
@@ -367,7 +367,7 @@ test( 'Plugin impact report separates measured local evidence from unavailable a
 	await expect( workspace( page, 'Insights' ) ).toHaveAttribute( 'aria-current', 'page' );
 	await expect( page.getByRole( 'button', { name: 'Back to insights' } ) ).toBeVisible();
 	await expect( page.getByText( 'Evidence, not a plugin ranking' ) ).toBeVisible();
-	await expect( page.getByText( /does not attribute query, callback, or memory cost/ ) ).toBeVisible();
+	await expect( page.getByText( /does not measure a plugin’s query, callback, or memory costs/ ) ).toBeVisible();
 	await expect( page.getByText( /Zero means not observed in this sample/ ) ).toBeVisible();
 	await expect( page.getByText( 'Database query contribution by plugin' ) ).toBeVisible();
 	await expect( page.getByText( 'Callback execution time by plugin' ) ).toBeVisible();
