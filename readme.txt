@@ -5,7 +5,7 @@ Donate link: https://www.buymeacoffee.com/mehulgohil
 Requires at least: 4.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0-beta.2
+Stable tag: 1.8.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,7 +15,7 @@ Optimize WordPress performance with asset controls, page caching, CDN rewriting,
 
 Perform helps site owners reduce unnecessary frontend work in WordPress. It combines asset controls, cache features, CDN rewriting, and small cleanup modules in one settings area.
 
-Version 1.8.0 adds privacy-conscious diagnostics for overloaded WordPress admin environments, clearer performance guidance, and a calmer settings navigation hierarchy.
+Version 1.8.0 saves settings as you edit them. Open Insights to investigate slow admin screens, review scheduled tasks, and see which plugins load assets.
 
 Key capabilities:
 
@@ -69,18 +69,14 @@ Contributions and bug reports welcome on GitHub: https://github.com/performwp/pe
 
 == Changelog ==
 
-= 1.8.0-beta.2 =
+= 1.8.0 =
+- Added automatic saving with field validation and a visible save status. New edits are kept while earlier changes save.
+- Improved mobile navigation and kept the latest report visible when switching tabs.
+- Connected WooCommerce controls and editor preferences to their runtime settings.
+- Stopped scheduling cache warmup when no queued work remains.
 - Added explicitly confirmed, reversible per-site autoload controls with search, pagination, protected options, and measured byte changes. Requires WordPress 6.4+ and InnoDB.
 - Preserved exact original autoload policies for Undo, with stale-state protection and private option values.
 - Fixed outline icons being filled by WordPress button styles.
-- Beta for staging evaluation only; not a stable-channel release.
-
-= 1.8.0-beta.1 =
-- First 1.8.0 beta for staging evaluation. Not a stable-channel release.
-- Includes the reviewed 1.8.0 candidate features and fixes listed below.
-
-= 1.8.0 =
-- Preserved unsaved settings edits during saving and success notifications.
 - Preserved numeric cache settings and their established defaults when saving the whole form.
 - Kept the database report within narrow screens with a keyboard-scrollable table.
 - Preserved tab focus during keyboard navigation between settings sections.
@@ -94,7 +90,7 @@ Contributions and bug reports welcome on GitHub: https://github.com/performwp/pe
 - Added bounded diagnostics for autoloaded options, object cache status, slow admin screens, scheduled tasks, admin assets, plugin impact, and Action Scheduler queues.
 - Added a performance health dashboard that reports observed evidence without claiming unmeasured savings.
 - Reduced classic Menu Cache key cardinality and hardened purge tracking.
-- Simplified settings navigation by grouping advanced reports under Diagnostics while preserving existing report URLs.
+- Grouped advanced reports under Insights while preserving existing report URLs.
 - Refined dashboard hierarchy, status visuals, responsive layouts, and keyboard navigation.
 - Confirmed compatibility with WordPress 7.1.
 
@@ -158,7 +154,7 @@ Contributions and bug reports welcome on GitHub: https://github.com/performwp/pe
 == Upgrade Notice ==
 
 = 1.8.0 =
-Review the new diagnostics and dashboard guidance after updating. Perform 1.8.0 keeps existing settings and report URLs while adding read-only evidence for troubleshooting overloaded WordPress admin environments.
+Your settings and report URLs are preserved. Changes now save automatically. Wait for “All changes saved” before leaving the page.
 
 == Screenshots ==
 
