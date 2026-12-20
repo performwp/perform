@@ -30,6 +30,10 @@ const testedVersion = core.match( /^https:\/\/wordpress\.org\/wordpress-(\d+\.\d
 assert.ok( testedVersion, 'Smoke tests must pin an official WordPress release' );
 assert.equal( readEntry( 'readme.txt' ).match( /^Tested up to:\s*(\S+)/m )[ 1 ], testedVersion[ 1 ] );
 assert.equal( readEntry( 'readme.txt' ).match( /^Requires PHP:\s*(\S+)/m )[ 1 ], '7.4' );
+for ( const script of [ 'perform-settings.js', 'perform.min.js' ] ) {
+	const bundle = readEntry( 'assets/dist/js/' + script );
+	assert.doesNotMatch( bundle, /Symbol\.for\(["']react\.(?:transitional\.)?element["']\)/, script + ' embeds React or its JSX runtime' );
+}
 const dependencies = JSON.parse( readEntry( 'vendor/composer/installed.json' ) );
 assert.equal( dependencies.dev, false, 'Development Composer install was packaged' );
 assert.deepEqual( dependencies.packages.map( ( dependency ) => dependency.name ).sort(), [ 'composer/installers', 'freemius/wordpress-sdk' ] );
