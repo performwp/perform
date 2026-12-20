@@ -9,7 +9,12 @@ mkdir "$fixture/packages"
 cp perform.zip "$fixture/packages/"
 node -e '
 	const { core, phpVersion } = require("./.wp-env.json");
-	console.log(JSON.stringify({ core, phpVersion, port: 8891, plugins: [], mappings: { packages: "./packages" } }));
+	console.log(JSON.stringify({
+		core, phpVersion, port: 8891, plugins: [],
+		mappings: { packages: "./packages" },
+		// WooCommerce loads the REST controllers when rebuilding rewrite rules.
+		config: { WP_MEMORY_LIMIT: "256M" },
+	}));
 ' > "$fixture/.wp-env.json"
 cd "$fixture"
 curl -fsSL --retry 3 https://downloads.wordpress.org/plugin/perform.1.7.0.zip -o packages/perform.1.7.0.zip
@@ -32,7 +37,7 @@ wp eval '
 	}
 	echo "Perform 1.7.0 -> 1.8.0: cache enabled, TTL 900";
 '
-wp plugin install woocommerce --activate
+wp plugin install woocommerce --version=11.4.1 --activate
 wp plugin is-active woocommerce
 wp plugin verify-checksums woocommerce
 wp plugin get woocommerce --field=version

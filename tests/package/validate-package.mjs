@@ -25,7 +25,10 @@ for ( const path of [
 assert.equal( readEntry( 'perform.php' ).match( /\* Version:\s*(\S+)/ )[ 1 ], version );
 assert.equal( readEntry( 'config/constants.php' ).match( /'PERFORM_VERSION',\s*'([^']+)'/ )[ 1 ], version );
 assert.equal( readEntry( 'readme.txt' ).match( /^Stable tag:\s*(\S+)/m )[ 1 ], version );
-assert.equal( readEntry( 'readme.txt' ).match( /^Tested up to:\s*(\S+)/m )[ 1 ], '7.1' );
+const core = JSON.parse( readFileSync( '.wp-env.json', 'utf8' ) ).core;
+const testedVersion = core.match( /^https:\/\/wordpress\.org\/wordpress-(\d+\.\d+)(?:\.\d+)?\.zip$/ );
+assert.ok( testedVersion, 'Smoke tests must pin an official WordPress release' );
+assert.equal( readEntry( 'readme.txt' ).match( /^Tested up to:\s*(\S+)/m )[ 1 ], testedVersion[ 1 ] );
 assert.equal( readEntry( 'readme.txt' ).match( /^Requires PHP:\s*(\S+)/m )[ 1 ], '7.4' );
 const dependencies = JSON.parse( readEntry( 'vendor/composer/installed.json' ) );
 assert.equal( dependencies.dev, false, 'Development Composer install was packaged' );

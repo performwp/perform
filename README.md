@@ -61,7 +61,7 @@ That's it. You're now ready to start development.
 
 ### Runtime vs Tooling Baselines
 
-The published plugin currently targets WordPress `4.8+`, PHP `7.4+`, and is tested through WordPress `7.0`, matching the public plugin readme and current released plugin metadata.
+Perform targets WordPress `4.8+` and PHP `7.4+`. See [readme.txt](readme.txt) for the tested WordPress version and [.wp-env.json](.wp-env.json) for the exact release used in browser tests.
 
 Local contributor tooling intentionally uses newer runtimes for build and validation work:
 
